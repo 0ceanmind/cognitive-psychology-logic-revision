@@ -3,7 +3,7 @@
   --font: "InterVar", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
   --bg: #000; --surface: #141417; --surface-2: #1c1c21; --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.24);
   --text: #f5f5f7; --muted: #a1a1a6; --faint: #6e6e73;
-  --blue: #2997ff; --purple: #bf5af2; --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --yellow: #ffd60a; --teal: #64d2ff; --pink: #ff375f;
+  --blue: #2997ff; --purple: #bf5af2; --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --yellow: #ffd60a; --teal: #64d2ff; --pink: #ff375f; --rose: #ff5c9e;
   --accent: var(--blue);
   --ease: cubic-bezier(.22,.8,.2,1);
   --fs: clamp(17px, 1.05vw + 8px, 30px);
@@ -11,7 +11,7 @@
 :root[data-theme="light"] {
   --bg: #f5f5f7; --surface: #fff; --surface-2: #ececf0; --line: rgba(0,0,0,.1); --line-2: rgba(0,0,0,.22);
   --text: #1d1d1f; --muted: #55555b; --faint: #86868b;
-  --blue: #0071e3; --purple: #8944ab; --green: #1f9d45; --orange: #d97100; --red: #e0352b; --yellow: #b38f00; --teal: #0a84c2; --pink: #d70f4b;
+  --blue: #0071e3; --purple: #8944ab; --green: #1f9d45; --orange: #d97100; --red: #e0352b; --yellow: #b38f00; --teal: #0a84c2; --pink: #d70f4b; --rose: #c9186f;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; font-size: var(--fs); }

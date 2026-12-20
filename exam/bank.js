@@ -1,10 +1,10 @@
-// ATM00201 Cognitive Psychology and Logic - revision question bank (Chapters 1-4).
+// ATM00201 Cognitive Psychology and Logic - revision question bank (Chapters 1-5).
 // Built only from the lecture decks. Generated file.
 window.QUESTION_BANK = {
  "meta": {
   "searchedOnline": true,
   "onlineSourcesFound": [],
-  "note": "Web searches (about 10 queries) found no public past papers, quizzes or question sets for ATM00201 or its predecessors; every question here is built only from the four lecture decks."
+  "note": "Web searches (about 10 queries) found no public past papers, quizzes or question sets for ATM00201 or its predecessors; every question here is built only from the five lecture decks."
  },
  "mcq": [
   {
@@ -3926,6 +3926,918 @@ window.QUESTION_BANK = {
    "explain": "Forgetting clears out detail we do not need.",
    "src": "Ch4 slide 'Forgetting from long-term memory'",
    "origin": "professor"
+  },
+  {
+   "id": "c5-m01",
+   "ch": 5,
+   "topic": "What is thinking",
+   "q": "Chapter 5 defines thinking as the mental process of:",
+   "options": [
+    "working with information to form concepts, solve problems, make decisions and reflect",
+    "drawing conclusions and making inferences from the information that is available",
+    "making a prediction, collecting data and deciding whether the evidence supports it",
+    "identifying a problem, generating solutions, evaluating options and carrying out an answer"
+   ],
+   "answer": 0,
+   "explain": "The slide defines thinking as the mental process of working with information to form concepts, solve problems, make decisions and reflect. The other options define reasoning, hypothesis testing and problem-solving.",
+   "src": "Ch5 slide 'What is thinking?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m02",
+   "ch": 5,
+   "topic": "Types of thinking",
+   "q": "Which activity does Chapter 5 give as its example of logical thinking?",
+   "options": [
+    "Checking if a news post is true",
+    "Designing a new app feature",
+    "Debugging code line by line",
+    "Inventing an original game idea"
+   ],
+   "answer": 2,
+   "explain": "Logical thinking is based on facts, rules and reasoning, and the slide's example is debugging code line by line. Checking a news post is critical thinking; designing a new app feature is creative thinking.",
+   "src": "Ch5 slide 'What is thinking?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m03",
+   "ch": 5,
+   "topic": "Types of thinking",
+   "q": "Before sharing an online article, Huda analyses its claims and judges how good the evidence behind them is. Which type of thinking is she mainly using?",
+   "options": [
+    "Creative thinking",
+    "Critical thinking",
+    "Logical thinking",
+    "Insight"
+   ],
+   "answer": 1,
+   "explain": "Critical thinking is analysing and judging ideas and evidence, as in checking if a news post is true.",
+   "src": "Ch5 slide 'What is thinking?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m04",
+   "ch": 5,
+   "topic": "Problem space",
+   "q": "In a problem space, what are the operators?",
+   "options": [
+    "The place where you are now",
+    "The allowed moves or actions",
+    "The place where you want to be",
+    "The people who solve the problem"
+   ],
+   "answer": 1,
+   "explain": "The slide describes operators as the allowed moves or actions. The initial state is where you are now and the goal state is where you want to be.",
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m05",
+   "ch": 5,
+   "topic": "Problem space",
+   "q": "A robot stands at the entrance of a maze. It can move forward, left or right, and it must reach the exit. In problem space terms, what is being at the exit?",
+   "options": [
+    "The initial state",
+    "An operator",
+    "A constraint",
+    "The goal state"
+   ],
+   "answer": 3,
+   "explain": "The goal state is where you want to be, which here is the exit. The entrance is the initial state and the permitted movements are the operators.",
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m06",
+   "ch": 5,
+   "topic": "Problem-solving stages",
+   "q": "Which order of problem-solving stages matches the budget trip example in Chapter 5?",
+   "options": [
+    "Identify, understand, generate, select, implement and evaluate",
+    "Understand, generate, identify, select, implement and evaluate",
+    "Identify, generate, select, understand, implement and evaluate",
+    "Generate, identify, understand, select, implement and evaluate"
+   ],
+   "answer": 0,
+   "explain": "The trip example runs: identify (money and time are limited), understand (list constraints and causes), generate (bus, shared car, cheap hotels), select (the best option), then implement and evaluate (travel, then review).",
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m07",
+   "ch": 5,
+   "topic": "AI link",
+   "q": "According to the AI link in Chapter 5, how do search algorithms explore a problem space?",
+   "options": [
+    "By working from the goal state to the initial state",
+    "By working from the initial state to the goal state",
+    "By waiting for a solution to appear all at once",
+    "By removing the operators from the problem space"
+   ],
+   "answer": 1,
+   "explain": "The slide says search algorithms explore a problem space in exactly this way, from initial state to goal state.",
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m08",
+   "ch": 5,
+   "topic": "Tower of Hanoi rules",
+   "q": "In the Tower of Hanoi, each disc named below is the top disc on its peg. Which move breaks the rules?",
+   "options": [
+    "Moving the small disc to an empty peg",
+    "Moving the small disc onto the large disc",
+    "Moving the medium disc onto the large disc",
+    "Moving the medium disc onto the small disc"
+   ],
+   "answer": 3,
+   "explain": "The rule is never to put a larger disc on a smaller one, so the medium disc cannot go on the small disc. The other three moves are allowed.",
+   "src": "Ch5 slide 'Problem space in action: the Tower of Hanoi'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m09",
+   "ch": 5,
+   "topic": "Means-end analysis",
+   "q": "Which strategy does Chapter 5 say is used to solve the Tower of Hanoi, where the main goal needs a subgoal first?",
+   "options": [
+    "Means-end analysis",
+    "Trial and error",
+    "Analogical problem solving",
+    "Incubation"
+   ],
+   "answer": 0,
+   "explain": "The slide states that the strategy used is means-end analysis: the main goal (move the big disc to C) needs a subgoal first.",
+   "src": "Ch5 slide 'Problem space in action: the Tower of Hanoi'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m10",
+   "ch": 5,
+   "topic": "Subgoals",
+   "q": "In the three-disc Tower of Hanoi, which subgoal must be reached before the large disc can move from A to C?",
+   "options": [
+    "Move the large disc onto peg B",
+    "Clear the two small discs onto C",
+    "Clear the two small discs onto B",
+    "Return the two small discs to A"
+   ],
+   "answer": 2,
+   "explain": "The main goal of moving the big disc to C needs a subgoal first, which is to clear the two small discs onto B.",
+   "src": "Ch5 slide 'Problem space in action: the Tower of Hanoi'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m11",
+   "ch": 5,
+   "topic": "Minimum moves",
+   "q": "What is the minimum number of moves for the three-disc Tower of Hanoi, and which calculation gives it?",
+   "options": [
+    "6 moves, from 2 × 3",
+    "7 moves, from 2³ − 1",
+    "8 moves, from 2³",
+    "9 moves, from 3²"
+   ],
+   "answer": 1,
+   "explain": "The slide gives the minimum moves as 2³ − 1 = 7.",
+   "src": "Ch5 slide 'Tower of Hanoi: solution in 7 moves'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m12",
+   "ch": 5,
+   "topic": "Seven-move solution",
+   "q": "All three discs start on peg A and must finish on peg C. What is the first move in the seven-move solution?",
+   "options": [
+    "Small disc from A to C",
+    "Small disc from A to B",
+    "Medium disc from A to B",
+    "Large disc from A to C"
+   ],
+   "answer": 0,
+   "explain": "The first of the seven legal moves is the small disc from A to C. The medium disc then goes from A to B, and the large disc does not move until move 4.",
+   "src": "Ch5 slide 'Tower of Hanoi: solution in 7 moves'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m13",
+   "ch": 5,
+   "topic": "Gestalt approach",
+   "q": "What did Gestalt psychologists argue about problem-solving?",
+   "options": [
+    "It is always a matter of slow trial and error.",
+    "It succeeds only when the problem is familiar.",
+    "It must follow a fixed step-by-step procedure.",
+    "It often needs a new way of seeing the whole problem."
+   ],
+   "answer": 3,
+   "explain": "Gestalt psychologists argued that problem-solving is not only slow trial and error; it often needs a new way of seeing the whole problem.",
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m14",
+   "ch": 5,
+   "topic": "Restructuring",
+   "q": "In the Gestalt approach, what does restructuring mean?",
+   "options": [
+    "Taking a break from the problem so that an answer can appear",
+    "Changing how the problem is represented in the mind",
+    "Breaking the main goal into a series of smaller subgoals",
+    "Repeating an old method even when it is unsuitable"
+   ],
+   "answer": 1,
+   "explain": "The slide defines restructuring as changing how the problem is represented in the mind. Taking a break is incubation.",
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m15",
+   "ch": 5,
+   "topic": "Insight",
+   "q": "Salim stares at a puzzle and makes no progress. Then, in one \"aha!\" moment, the complete solution comes to him. What is this moment called?",
+   "options": [
+    "Incubation",
+    "Evaluation",
+    "Insight",
+    "Imagining"
+   ],
+   "answer": 2,
+   "explain": "Insight is when the solution appears suddenly and all at once, the \"aha!\" moment described by the Gestalt approach.",
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m16",
+   "ch": 5,
+   "topic": "Incubation",
+   "q": "Maryam is stuck on a problem, so she stops and goes for a walk. The time away helps the answer to appear. Which Gestalt idea explains why the walk helped?",
+   "options": [
+    "Restructuring",
+    "Means-end analysis",
+    "Incubation",
+    "Critical thinking"
+   ],
+   "answer": 2,
+   "explain": "Incubation means that a break from the problem can help the answer appear.",
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m17",
+   "ch": 5,
+   "topic": "Nine-dot problem",
+   "q": "Which of these is a stated rule of the nine-dot problem?",
+   "options": [
+    "You must not lift your pen while drawing.",
+    "You must stay inside the square of dots.",
+    "You must use a separate line for each dot.",
+    "You must begin from the dot in the centre."
+   ],
+   "answer": 0,
+   "explain": "The task is to join all nine dots with four connected straight lines, without lifting your pen or retracing a line. Staying inside the square is only an assumption, not a rule.",
+   "src": "Ch5 slide 'Nine-dot problem: the four-line solution'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m18",
+   "ch": 5,
+   "topic": "Nine-dot problem",
+   "q": "What is the key insight that makes the four-line solution to the nine-dot problem possible?",
+   "options": [
+    "The pen can be lifted between two of the lines.",
+    "The same line can be drawn over more than once.",
+    "The lines can be curved to reach the corner dots.",
+    "The lines can extend beyond the square of dots."
+   ],
+   "answer": 3,
+   "explain": "The key insight is that the lines can extend beyond the square formed by the dots. Restructuring here means removing the assumed boundary to see a new solution.",
+   "src": "Ch5 slide 'Nine-dot problem: the four-line solution'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m19",
+   "ch": 5,
+   "topic": "Role of experience",
+   "q": "According to Chapter 5, how does experience help problem-solving?",
+   "options": [
+    "It lets us solve familiar problems fast and spot useful analogies.",
+    "It guarantees a correct solution to every new problem we meet.",
+    "It removes our old habits so that each problem looks new to us.",
+    "It lets us skip understanding and move straight into solving."
+   ],
+   "answer": 0,
+   "explain": "The slide says prior knowledge lets us solve familiar problems fast and spot useful analogies. Experts rely on this.",
+   "src": "Ch5 slide 'The role of experience: help or hindrance?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m20",
+   "ch": 5,
+   "topic": "Mental set",
+   "q": "Salim has always fixed one kind of error with the same method. He meets a new error, the method clearly does not suit it, and he keeps repeating it anyway. Which trap of experience is this?",
+   "options": [
+    "Functional fixedness",
+    "Automaticity",
+    "Mental set",
+    "Insight"
+   ],
+   "answer": 2,
+   "explain": "Chapter 5 names mental set as one of two classic traps where old habits narrow our thinking. It means repeating an old method even when it is unsuitable.",
+   "src": "Ch5 slide 'The role of experience: help or hindrance?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m21",
+   "ch": 5,
+   "topic": "Functional fixedness",
+   "q": "Papers are blowing off a desk. Huda has a heavy mug beside her but thinks of it only as something to drink from, so she says she has nothing to hold them down. What does this show?",
+   "options": [
+    "Mental set",
+    "Functional fixedness",
+    "Domain-specific expertise",
+    "Trial and error"
+   ],
+   "answer": 1,
+   "explain": "Functional fixedness is seeing an object only in its usual function. Chapter 5 lists it with mental set as a classic trap where experience hinders.",
+   "src": "Ch5 slide 'The role of experience: help or hindrance?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m22",
+   "ch": 5,
+   "topic": "Trial and error",
+   "q": "A technician has four unlabelled cables. She plugs in one after another until the screen turns on. Which problem-solving strategy is she using?",
+   "options": [
+    "Algorithm",
+    "Insight",
+    "Heuristic",
+    "Trial and error"
+   ],
+   "answer": 3,
+   "explain": "Trial and error means trying options until one works, like trying keys in a lock. It is simple when options are few.",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m23",
+   "ch": 5,
+   "topic": "Algorithm",
+   "q": "Which description fits an algorithm rather than any other problem-solving strategy?",
+   "options": [
+    "A step-by-step procedure that guarantees a solution",
+    "A rule of thumb that acts as a mental shortcut",
+    "A sudden restructuring of the whole problem",
+    "A series of options tried until one works"
+   ],
+   "answer": 0,
+   "explain": "The strategies table defines an algorithm as a step-by-step procedure that guarantees a solution, such as a formula or sorting a list.",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m24",
+   "ch": 5,
+   "topic": "Heuristic",
+   "q": "Which pair gives the strength and the weakness of a heuristic?",
+   "options": [
+    "Accurate and logical, but slow for large problems",
+    "Simple when options are few, but slow for complex problems",
+    "Fast and practical, but can lead to errors or bias",
+    "Solves \"stuck\" problems, but cannot be forced"
+   ],
+   "answer": 2,
+   "explain": "A heuristic is a rule of thumb or mental shortcut. The table lists it as fast and practical, but able to lead to errors or bias.",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m25",
+   "ch": 5,
+   "topic": "Heuristic examples",
+   "q": "Means-end analysis and working backward are given in Chapter 5 as examples of which strategy?",
+   "options": [
+    "Algorithm",
+    "Heuristic",
+    "Insight",
+    "Trial and error"
+   ],
+   "answer": 1,
+   "explain": "In the strategies table, the example column for heuristic reads \"Means-end analysis, working backward\".",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m26",
+   "ch": 5,
+   "topic": "Choosing a strategy",
+   "q": "Which statement matches what Chapter 5 says about who or what each strategy suits?",
+   "options": [
+    "Algorithms suit people; heuristics suit only simple computers.",
+    "Heuristics suit computers; algorithms suit people facing huge problem spaces.",
+    "Algorithms and heuristics suit people, but neither suits AI systems.",
+    "Algorithms suit computers; heuristics suit people and many AI systems."
+   ],
+   "answer": 3,
+   "explain": "The slide concludes that algorithms suit computers, while heuristics suit people and many AI systems facing huge problem spaces.",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m27",
+   "ch": 5,
+   "topic": "Insight",
+   "q": "A manager tells her team to solve a \"stuck\" problem by having an insight before 3 pm. Which weakness of insight does her plan ignore?",
+   "options": [
+    "It cannot be forced.",
+    "It needs a fixed procedure.",
+    "It suits only familiar problems.",
+    "It is slow when options are many."
+   ],
+   "answer": 0,
+   "explain": "Insight is a sudden restructuring of the problem. It solves \"stuck\" problems, but its listed weakness is that it cannot be forced.",
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m28",
+   "ch": 5,
+   "topic": "Source and target",
+   "q": "In analogical problem solving, what is the target?",
+   "options": [
+    "The similar past problem that was solved before",
+    "The solution structure that is transferred",
+    "The new problem that is still unsolved",
+    "The surface feature that two problems share"
+   ],
+   "answer": 2,
+   "explain": "The target is the new, unsolved problem. The source is the similar past problem whose solution structure is transferred to it.",
+   "src": "Ch5 slide 'Analogical problem solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m29",
+   "ch": 5,
+   "topic": "Steps of analogy",
+   "q": "Maryam has already realised that an old timetable problem is related to her new delivery problem. She is now pairing lessons with parcels and classrooms with vans. Which step is she on?",
+   "options": [
+    "Noticing",
+    "Mapping",
+    "Applying",
+    "Chunking"
+   ],
+   "answer": 1,
+   "explain": "Mapping means matching parts of the source to parts of the target. Noticing came earlier, and applying the source solution comes next.",
+   "src": "Ch5 slide 'Analogical problem solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m30",
+   "ch": 5,
+   "topic": "Hard step",
+   "q": "Which step of analogical problem solving is the hard part, and why?",
+   "options": [
+    "Mapping, because the source and the target share no structure",
+    "Applying, because the source problem has not been solved yet",
+    "Noticing, because people focus on structural features",
+    "Noticing, because people focus on surface features"
+   ],
+   "answer": 3,
+   "explain": "The slide says the hard part is noticing. People focus on surface features (what it looks like) rather than structural features (how it works).",
+   "src": "Ch5 slide 'Analogical problem solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m31",
+   "ch": 5,
+   "topic": "Deep structure",
+   "q": "Two problems look completely different, yet the solution to one can be used to solve the other. What makes this possible?",
+   "options": [
+    "They share a deep structure.",
+    "They share surface features.",
+    "They are both still unsolved.",
+    "They both need trial and error."
+   ],
+   "answer": 0,
+   "explain": "The source and target share a deep structure, even if they look different, so the solution structure can be transferred.",
+   "src": "Ch5 slide 'Analogical problem solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m32",
+   "ch": 5,
+   "topic": "Automaticity",
+   "q": "An experienced programmer types routine commands without effort, which leaves her working memory free for the difficult part of the task. Which feature of expertise is this?",
+   "options": [
+    "Chunking",
+    "Automaticity",
+    "Better representation",
+    "Domain-specific skill"
+   ],
+   "answer": 1,
+   "explain": "Automaticity means routine steps run without effort, freeing working memory.",
+   "src": "Ch5 slide 'Expertise in problem-solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m33",
+   "ch": 5,
+   "topic": "Domain-specific",
+   "q": "An expert in physics problems starts solving problems in an unrelated area for the first time. What does Chapter 5 lead you to expect?",
+   "options": [
+    "Excellent performance, because expertise covers all areas",
+    "Excellent performance, because routine steps need no effort",
+    "Ordinary performance, because expertise is domain-specific",
+    "Ordinary performance, because experts see only surface features"
+   ],
+   "answer": 2,
+   "explain": "Expertise is domain-specific: the expert is excellent in one area and ordinary in others.",
+   "src": "Ch5 slide 'Expertise in problem-solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m34",
+   "ch": 5,
+   "topic": "Chunking",
+   "q": "In Chapter 5, what does chunking allow an expert to do?",
+   "options": [
+    "Run routine steps without any effort",
+    "See deep principles instead of surface features",
+    "Perform equally well in unrelated areas",
+    "Group information into large meaningful units"
+   ],
+   "answer": 3,
+   "explain": "Chunking is listed as a feature of expertise: experts group information into large meaningful chunks.",
+   "src": "Ch5 slide 'Expertise in problem-solving'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m35",
+   "ch": 5,
+   "topic": "Sorting problems",
+   "q": "A student puts two physics problems in the same group because \"they both have a pulley in the picture\". What does this way of sorting suggest?",
+   "options": [
+    "A novice, sorting by surface",
+    "A novice, sorting by principle",
+    "An expert, sorting by surface",
+    "An expert, sorting by principle"
+   ],
+   "answer": 0,
+   "explain": "Novices sort by surface (\"these both have a slope\"), while experts sort by principle (\"these both use conservation of energy\").",
+   "src": "Ch5 slide 'How experts and novices differ'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m36",
+   "ch": 5,
+   "topic": "Direction of work",
+   "q": "How do experts and novices differ in the direction in which they work?",
+   "options": [
+    "Experts work backward from the question; novices work forward from principles.",
+    "Experts work forward from known principles; novices work backward from the question.",
+    "Both work forward from known principles, but experts make fewer errors.",
+    "Both work backward from the question, but novices take more steps."
+   ],
+   "answer": 1,
+   "explain": "In the comparison table, the novice works backward from the question and the expert works forward from known principles.",
+   "src": "Ch5 slide 'How experts and novices differ'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m37",
+   "ch": 5,
+   "topic": "Expert behaviour",
+   "q": "Four students tackle the same hard problem. Whose behaviour best matches the expert column in Chapter 5?",
+   "options": [
+    "Ali starts solving at once and checks his progress as he goes.",
+    "Sara starts solving at once and never looks back at her steps.",
+    "Omar studies the problem for a while but never checks his steps.",
+    "Noor studies the problem for a while, then corrects herself as she goes."
+   ],
+   "answer": 3,
+   "explain": "Experts spend longer understanding the problem first, and they check and correct along the way. Novices rush into solving and rarely check their own progress.",
+   "src": "Ch5 slide 'How experts and novices differ'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m38",
+   "ch": 5,
+   "topic": "Becoming an expert",
+   "q": "According to Chapter 5 (Ericsson, 1993), how does a person become an expert?",
+   "options": [
+    "Through many years of time spent in the same job",
+    "Through natural talent that appears without practice",
+    "Through years of deliberate practice with feedback",
+    "Through short periods of practice without feedback"
+   ],
+   "answer": 2,
+   "explain": "The slide says expertise comes from years of deliberate practice with feedback, not just time spent (Ericsson, 1993).",
+   "src": "Ch5 slide 'How experts and novices differ'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m39",
+   "ch": 5,
+   "topic": "What is reasoning",
+   "q": "Chapter 5 defines reasoning as the cognitive process of:",
+   "options": [
+    "identifying a problem, generating solutions and evaluating options",
+    "making a prediction and then collecting data to check it",
+    "drawing conclusions and making inferences from available information",
+    "producing new and original ideas, such as a new app feature"
+   ],
+   "answer": 2,
+   "explain": "The slide defines reasoning as the cognitive process of drawing conclusions and making inferences from available information.",
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m40",
+   "ch": 5,
+   "topic": "Deductive reasoning",
+   "q": "\"All students in this lab must wear a badge. Sara is a student in this lab. Therefore Sara must wear a badge.\" Which type of reasoning is this?",
+   "options": [
+    "Deductive reasoning",
+    "Inductive reasoning",
+    "Informal reasoning",
+    "Analogical problem solving"
+   ],
+   "answer": 0,
+   "explain": "Deductive reasoning goes from general rules to a specific conclusion. Here a rule about all students is applied to one student.",
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m41",
+   "ch": 5,
+   "topic": "Inductive reasoning",
+   "q": "An engineer checks 200 batteries from one factory. Each lasts over ten hours, so she forms the general rule that the factory's batteries last over ten hours. Which type of reasoning is she using?",
+   "options": [
+    "Deductive, because a general rule is applied to one case",
+    "Deductive, because the conclusion must be true",
+    "Inductive, because the conclusion is fully certain",
+    "Inductive, because specific cases lead to a general rule"
+   ],
+   "answer": 3,
+   "explain": "Inductive reasoning goes from specific cases to a general rule, and its conclusion is probable, not certain.",
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m42",
+   "ch": 5,
+   "topic": "Certainty of conclusions",
+   "q": "Assuming the premises are true, how certain are the conclusions of deductive and inductive reasoning?",
+   "options": [
+    "Deductive: probable. Inductive: must be true.",
+    "Deductive: must be true. Inductive: probable.",
+    "Deductive: must be true. Inductive: must be true.",
+    "Deductive: probable. Inductive: probable."
+   ],
+   "answer": 1,
+   "explain": "In deduction, if the premises are true, the conclusion must be true. In induction, the conclusion is probable, not certain.",
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m43",
+   "ch": 5,
+   "topic": "Types of reasoning",
+   "q": "Which type of reasoning relies on beliefs and experience and is open to emotion, bias and uncertainty?",
+   "options": [
+    "Deductive reasoning",
+    "Inductive reasoning",
+    "Informal reasoning",
+    "Formal hypothesis testing"
+   ],
+   "answer": 2,
+   "explain": "The slide describes informal reasoning as everyday reasoning with beliefs and experience, open to emotion, bias and uncertainty.",
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m44",
+   "ch": 5,
+   "topic": "Informal reasoning",
+   "q": "Informal reasoning rarely has certain answers. What do we do instead, according to Chapter 5?",
+   "options": [
+    "We judge how strong or weak an argument is.",
+    "We prove that the conclusion must be true.",
+    "We follow steps that guarantee a solution.",
+    "We reject every argument that is uncertain."
+   ],
+   "answer": 0,
+   "explain": "The slide says informal reasoning rarely has certain answers, so we judge how strong or weak an argument is.",
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m45",
+   "ch": 5,
+   "topic": "Uses of informal reasoning",
+   "q": "Which of these is an example of informal reasoning?",
+   "options": [
+    "Sorting a list with an algorithm",
+    "Using a formula to get an exact answer",
+    "Testing a null hypothesis on sample data",
+    "Deciding which phone to buy"
+   ],
+   "answer": 3,
+   "explain": "The slide lists choosing a career or major, deciding which phone to buy and judging a social media claim as places where we use informal reasoning.",
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m46",
+   "ch": 5,
+   "topic": "Weak arguments",
+   "q": "\"My cousin got a great job after studying AI, so AI graduates always find jobs.\" Which common weakness does this argument show most clearly?",
+   "options": [
+    "Trusting a claim because everyone says so",
+    "Overgeneralising from one or two cases",
+    "Explaining away evidence against a belief",
+    "Letting strong emotion replace evidence"
+   ],
+   "answer": 1,
+   "explain": "The argument rests on one case, the cousin. The slide lists overgeneralising from one or two cases as a common weakness and asks whether one case is enough evidence.",
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m47",
+   "ch": 5,
+   "topic": "Checking an argument",
+   "q": "Chapter 5 suggests three questions for checking an everyday argument. Which question is NOT one of them?",
+   "options": [
+    "Is the evidence enough?",
+    "Is there another explanation?",
+    "How many people already agree?",
+    "What evidence would change my mind?"
+   ],
+   "answer": 2,
+   "explain": "The three checks are whether the evidence is enough, whether there is another explanation and what evidence would change my mind. \"Everyone says so\" is listed as a weakness, not a check.",
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m48",
+   "ch": 5,
+   "topic": "Common weaknesses",
+   "q": "Ali accepts a social media claim without looking for any evidence. His only reason is that everybody he knows repeats it. Which weakness of informal reasoning is this?",
+   "options": [
+    "Relying on \"everyone says so\"",
+    "Overgeneralising from one case",
+    "Explaining away contrary evidence",
+    "Looking for another explanation"
+   ],
+   "answer": 0,
+   "explain": "The slide lists emotion and \"everyone says so\" among the common weaknesses of informal reasoning.",
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m49",
+   "ch": 5,
+   "topic": "Hypothesis testing steps",
+   "q": "In the green tea example, what is the correct order of the steps in hypothesis testing?",
+   "options": [
+    "Predict, Hypothesis, Evaluate, Collect",
+    "Collect, Evaluate, Hypothesis, Predict",
+    "Hypothesis, Collect, Predict, Evaluate",
+    "Hypothesis, Predict, Collect, Evaluate"
+   ],
+   "answer": 3,
+   "explain": "The slide moves from the hypothesis (green tea improves my concentration) to a prediction, then collecting data for two weeks, then evaluating the evidence.",
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m50",
+   "ch": 5,
+   "topic": "Confirmation bias",
+   "q": "Maryam believes green tea improves concentration. She searches online only for articles that say it works. Which error is she making?",
+   "options": [
+    "Overgeneralisation",
+    "Falsification neglect",
+    "Confirmation bias",
+    "Functional fixedness"
+   ],
+   "answer": 2,
+   "explain": "Confirmation bias is searching only for evidence that supports your belief.",
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m51",
+   "ch": 5,
+   "topic": "Falsification neglect",
+   "q": "Khalid's focus scores are lower on tea days. He says, \"Those days do not count, I was just tired,\" and keeps his belief that tea helps. Which error is this?",
+   "options": [
+    "Confirmation bias",
+    "Falsification neglect",
+    "Overgeneralisation",
+    "Mental set"
+   ],
+   "answer": 1,
+   "explain": "Falsification neglect is ignoring or explaining away evidence against your belief. Khalid already has the contrary evidence and explains it away.",
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m52",
+   "ch": 5,
+   "topic": "Popper's advice",
+   "q": "According to Karl Popper's advice, what does a good test of a hypothesis try to do?",
+   "options": [
+    "Prove the hypothesis wrong",
+    "Prove the hypothesis right",
+    "Collect many confirmations",
+    "Avoid any clear failure"
+   ],
+   "answer": 0,
+   "explain": "The slide gives Popper's advice as: a good test tries to prove your hypothesis wrong.",
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m53",
+   "ch": 5,
+   "topic": "Confirming and disproving",
+   "q": "A rule has passed 500 tests, and then one test clearly fails. What follows from Popper's view?",
+   "options": [
+    "The 500 passes prove the rule, so the failure can be ignored.",
+    "The one clear failure can disprove the rule.",
+    "The rule is proved once another 500 tests pass.",
+    "The rule can be neither supported nor disproved."
+   ],
+   "answer": 1,
+   "explain": "Many confirmations cannot prove a rule; one clear failure can disprove it.",
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m54",
+   "ch": 5,
+   "topic": "Null hypothesis",
+   "q": "A team tests whether a new keyboard layout affects typing speed. Which statement is the null hypothesis (H0)?",
+   "options": [
+    "Students using the new layout type faster.",
+    "Students using the new layout type more slowly.",
+    "The new layout is better than the old one.",
+    "The new layout makes no difference to typing speed."
+   ],
+   "answer": 3,
+   "explain": "The null hypothesis states \"no difference\", as in the slide's example that the new study app makes no difference to quiz scores.",
+   "src": "Ch5 slide 'From everyday to formal hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m55",
+   "ch": 5,
+   "topic": "Test stage",
+   "q": "Scores have been collected from users and non-users of a study app. Which question is asked at the Test stage?",
+   "options": [
+    "Do most students already believe the app works?",
+    "Can we find more scores that support our idea?",
+    "Is the difference bigger than chance would produce?",
+    "Which hypothesis would we prefer to be true?"
+   ],
+   "answer": 2,
+   "explain": "At the Test stage the slide asks whether the difference is bigger than chance would produce.",
+   "src": "Ch5 slide 'From everyday to formal hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m56",
+   "ch": 5,
+   "topic": "Decide stage",
+   "q": "In formal hypothesis testing, what are the two possible outcomes at the Decide stage?",
+   "options": [
+    "Reject H0 or fail to reject it",
+    "Prove H0 or prove H1",
+    "Prove H1 or fail to prove it",
+    "Accept H1 or rewrite it"
+   ],
+   "answer": 0,
+   "explain": "The slide gives the decision as: reject H0 or fail to reject it. The procedure does not set out to prove our idea.",
+   "src": "Ch5 slide 'From everyday to formal hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-m57",
+   "ch": 5,
+   "topic": "Falsification in formal form",
+   "q": "Why does Chapter 5 describe formal hypothesis testing as Popper's falsification in formal form?",
+   "options": [
+    "It tries to prove our own idea by collecting many confirmations.",
+    "It removes the need for reasoning once the data are collected.",
+    "It changes the hypothesis until it agrees with the sample data.",
+    "It tries to reject \"no difference\" rather than prove our own idea."
+   ],
+   "answer": 3,
+   "explain": "The slide notes that we try to reject \"no difference\" rather than prove our idea, and calls this Popper's falsification in formal form.",
+   "src": "Ch5 slide 'From everyday to formal hypothesis testing'",
+   "origin": "professor"
   }
  ],
  "defs": [
@@ -5551,6 +6463,690 @@ window.QUESTION_BANK = {
     ]
    ],
    "src": "Ch4 slide 'Long-term memory: what kinds of things we keep'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-d01",
+   "ch": 5,
+   "term": "Thinking",
+   "q": "Define thinking and list any two types of thinking.",
+   "model": "Thinking is the mental process of working with information to form concepts, solve problems, make decisions and reflect. Two types are logical thinking (based on facts, rules and reasoning) and creative thinking (producing new and original ideas); critical thinking (analysing and judging ideas and evidence) is also accepted.",
+   "keywords": [
+    [
+     "mental process",
+     "cognitive process",
+     "process of the mind",
+     "mental activity"
+    ],
+    [
+     "working with information",
+     "information",
+     "concept",
+     "solve problem",
+     "solving problem",
+     "decision",
+     "reflect"
+    ],
+    [
+     "logical thinking",
+     "logical",
+     "creative"
+    ],
+    [
+     "critical thinking",
+     "critical",
+     "creative"
+    ]
+   ],
+   "src": "Ch5 slide 'What is thinking?'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d02",
+   "ch": 5,
+   "term": "Problem-solving",
+   "q": "What is problem-solving? Name its first two stages.",
+   "model": "Problem-solving is the process of identifying a problem, generating solutions, evaluating options and carrying out an answer. Its first two stages are Identify (recognise the problem, e.g. money and time are limited) and Understand (list the constraints and causes).",
+   "keywords": [
+    [
+     "identify the problem",
+     "identif"
+    ],
+    [
+     "understand the problem",
+     "understand",
+     "constraint",
+     "causes"
+    ],
+    [
+     "generate solutions",
+     "generat"
+    ],
+    [
+     "evaluate options",
+     "evaluat"
+    ],
+    [
+     "carry out an answer",
+     "carry",
+     "carrie",
+     "implement"
+    ]
+   ],
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d03",
+   "ch": 5,
+   "term": "Insight",
+   "q": "What is insight in the Gestalt approach to problem-solving?",
+   "model": "Insight is the sudden \"aha!\" moment when the solution appears suddenly and all at once. It comes from restructuring, a new way of seeing the whole problem, rather than from slow trial and error.",
+   "keywords": [
+    [
+     "sudden solution",
+     "sudden",
+     "all at once",
+     "aha"
+    ],
+    [
+     "restructuring",
+     "restructur",
+     "new way",
+     "represent",
+     "differently"
+    ],
+    [
+     "the whole problem",
+     "whole"
+    ],
+    [
+     "not slow trial and error",
+     "trial and error",
+     "trial-and-error",
+     "slow"
+    ]
+   ],
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d04",
+   "ch": 5,
+   "term": "Heuristics",
+   "q": "Define heuristics with one example.",
+   "model": "A heuristic is a rule of thumb or mental shortcut. It is fast and practical but can lead to errors or bias. Examples are means-end analysis and working backward.",
+   "keywords": [
+    [
+     "rule of thumb",
+     "rules of thumb",
+     "shortcut",
+     "short cut",
+     "short-cut"
+    ],
+    [
+     "fast and practical",
+     "fast",
+     "quick",
+     "practical"
+    ],
+    [
+     "errors or bias",
+     "error",
+     "bias",
+     "mistake"
+    ],
+    [
+     "means-end analysis",
+     "means-end",
+     "means end",
+     "working backward",
+     "work backward",
+     "works backward"
+    ]
+   ],
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d05",
+   "ch": 5,
+   "term": "Analogical problem solving",
+   "q": "What is analogical problem solving?",
+   "model": "Analogical problem solving solves a new problem (the target) by using the solution to a similar past problem (the source). The two share a deep structure even if they look different, and the steps are noticing, mapping and applying.",
+   "keywords": [
+    [
+     "target (new problem)",
+     "target",
+     "new problem",
+     "unsolved",
+     "current problem"
+    ],
+    [
+     "source (past problem)",
+     "source",
+     "past",
+     "previous",
+     "earlier",
+     "solved before",
+     "old problem"
+    ],
+    [
+     "shared deep structure",
+     "structur",
+     "similar"
+    ],
+    [
+     "noticing, mapping, applying",
+     "notic",
+     "mapping",
+     "match",
+     "transfer",
+     "apply"
+    ]
+   ],
+   "src": "Ch5 slide 'Analogical problem solving'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d06",
+   "ch": 5,
+   "term": "Characteristics of experts",
+   "q": "Mention any two characteristics of expert problem solvers.",
+   "model": "Experts have a better representation, seeing deep principles rather than surface features, and they use chunking, grouping information into large meaningful chunks. Also accepted: automaticity (routine steps run without effort, freeing working memory) and being domain-specific (excellent in one area, ordinary in others).",
+   "keywords": [
+    [
+     "principle",
+     "represent",
+     "deep",
+     "surface",
+     "forward",
+     "chunk",
+     "group"
+    ],
+    [
+     "automat",
+     "effort",
+     "routine",
+     "longer",
+     "domain",
+     "one area",
+     "monitor",
+     "check",
+     "progress"
+    ],
+    [
+     "principle",
+     "represent",
+     "deep",
+     "surface",
+     "forward",
+     "automat",
+     "effort",
+     "routine",
+     "longer"
+    ],
+    [
+     "chunk",
+     "group",
+     "domain",
+     "one area",
+     "monitor",
+     "check",
+     "progress"
+    ],
+    [
+     "principle",
+     "represent",
+     "deep",
+     "surface",
+     "forward",
+     "domain",
+     "one area",
+     "monitor",
+     "check",
+     "progress"
+    ],
+    [
+     "chunk",
+     "group",
+     "automat",
+     "effort",
+     "routine",
+     "longer"
+    ]
+   ],
+   "src": "Ch5 slide 'Expertise in problem-solving'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d07",
+   "ch": 5,
+   "term": "Trial and error vs algorithm",
+   "q": "Differentiate between trial and error and algorithm.",
+   "model": "Trial and error means trying options until one works; it is simple when options are few but slow for complex problems (e.g. trying keys in a lock). An algorithm is a step-by-step procedure that guarantees a solution; it is accurate and logical but slow for large problems (e.g. a formula or sorting a list).",
+   "keywords": [
+    [
+     "try options until one works",
+     "try",
+     "tries",
+     "until one works"
+    ],
+    [
+     "step-by-step procedure",
+     "step-by-step",
+     "step by step",
+     "procedure"
+    ],
+    [
+     "guarantees a solution",
+     "guarantee",
+     "accura"
+    ],
+    [
+     "strength or weakness",
+     "slow",
+     "simple",
+     "few",
+     "complex",
+     "large problem"
+    ],
+    [
+     "example such as keys or sorting",
+     "key",
+     "lock",
+     "formula",
+     "sort"
+    ]
+   ],
+   "src": "Ch5 slide 'Problem-solving strategies'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d08",
+   "ch": 5,
+   "term": "Functional fixedness",
+   "q": "What is functional fixedness in problem-solving?",
+   "model": "Functional fixedness is seeing an object only in its usual function. It is a classic trap in which experience hinders problem-solving, because old habits narrow our thinking.",
+   "keywords": [
+    [
+     "usual function",
+     "usual",
+     "normal use",
+     "normal function",
+     "typical",
+     "common use",
+     "one function",
+     "one use"
+    ],
+    [
+     "object",
+     "tool",
+     "item"
+    ],
+    [
+     "experience hinders",
+     "hinder",
+     "habit",
+     "narrow",
+     "barrier",
+     "trap",
+     "block",
+     "prevent",
+     "stop"
+    ]
+   ],
+   "src": "Ch5 slide 'The role of experience: help or hindrance?'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d09",
+   "ch": 5,
+   "term": "Deductive reasoning",
+   "q": "Define deductive reasoning with an example.",
+   "model": "Deductive reasoning goes from general rules to a specific conclusion; if the premises are true, the conclusion must be true. Example: if a patient has condition X, then test Y should be considered; the patient has condition X; so test Y should be considered.",
+   "keywords": [
+    [
+     "general rule",
+     "general",
+     "rule"
+    ],
+    [
+     "specific conclusion",
+     "specific",
+     "particular"
+    ],
+    [
+     "conclusion must be true",
+     "must be true",
+     "certain",
+     "premise",
+     "guarantee"
+    ],
+    [
+     "worked example",
+     "example",
+     "e.g",
+     "condition x",
+     "test y",
+     "patient",
+     "therefore"
+    ]
+   ],
+   "src": "Ch5 slide 'What is reasoning?'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d10",
+   "ch": 5,
+   "term": "Confirmation bias",
+   "q": "What is confirmation bias in hypothesis testing?",
+   "model": "Confirmation bias is the common error of searching only for evidence that supports your belief. A good test does the opposite and tries to prove the hypothesis wrong.",
+   "keywords": [
+    [
+     "searching for evidence",
+     "search",
+     "look",
+     "seek",
+     "evidence",
+     "collect"
+    ],
+    [
+     "only what supports it",
+     "support",
+     "agree",
+     "favour",
+     "favor"
+    ],
+    [
+     "your own belief",
+     "belief",
+     "believe",
+     "hypothesis",
+     "opinion",
+     "prediction"
+    ]
+   ],
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d11",
+   "ch": 5,
+   "term": "Informal reasoning example",
+   "q": "Give an example of a real-life informal reasoning situation.",
+   "model": "One example is judging whether a social media claim is true; others are choosing a career or university major, or deciding which phone to buy. This is everyday reasoning that rarely has certain answers, so we judge how strong or weak the argument is.",
+   "keywords": [
+    [
+     "real-life situation",
+     "social media",
+     "career",
+     "major",
+     "phone",
+     "cousin",
+     "buy",
+     "job"
+    ],
+    [
+     "judging, choosing or deciding",
+     "judg",
+     "choos",
+     "choice",
+     "decid",
+     "decision"
+    ],
+    [
+     "everyday reasoning",
+     "everyday",
+     "daily",
+     "belief",
+     "experience",
+     "certain"
+    ],
+    [
+     "strong or weak argument",
+     "strong",
+     "strength",
+     "weak",
+     "argument",
+     "evidence"
+    ]
+   ],
+   "src": "Ch5 slide 'Informal reasoning'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d12",
+   "ch": 5,
+   "term": "Overgeneralisation",
+   "q": "Explain the term \"overgeneralization\" with an example.",
+   "model": "Overgeneralisation is drawing big conclusions from a small sample, such as one or two cases. Example: deciding that AI graduates always find jobs because one cousin got a great job after studying AI.",
+   "keywords": [
+    [
+     "big conclusion",
+     "conclusion",
+     "conclud",
+     "general rule",
+     "everyone",
+     "always"
+    ],
+    [
+     "small sample",
+     "small",
+     "one or two",
+     "one case",
+     "few",
+     "single",
+     "limited"
+    ],
+    [
+     "example such as the cousin's job",
+     "example",
+     "e.g",
+     "cousin",
+     "graduate"
+    ]
+   ],
+   "src": "Ch5 slide 'Hypothesis testing'",
+   "origin": "lecture-review"
+  },
+  {
+   "id": "c5-d13",
+   "ch": 5,
+   "term": "Problem space",
+   "q": "Name and explain the three parts of a problem space.",
+   "model": "The initial state is where you are now, the operators are the allowed moves or actions, and the goal state is where you want to be. Search algorithms in AI explore a problem space in the same way, from initial state to goal state.",
+   "keywords": [
+    [
+     "initial state",
+     "initial",
+     "start"
+    ],
+    [
+     "operators",
+     "operator"
+    ],
+    [
+     "allowed moves or actions",
+     "move",
+     "action"
+    ],
+    [
+     "goal state",
+     "goal"
+    ],
+    [
+     "where you are and want to be",
+     "where you",
+     "where we",
+     "want to be",
+     "are now"
+    ]
+   ],
+   "src": "Ch5 slide 'Problem-solving and the problem space'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-d14",
+   "ch": 5,
+   "term": "Means-end analysis",
+   "q": "Explain how means-end analysis is used to solve the Tower of Hanoi.",
+   "model": "Means-end analysis deals with a subgoal that must be met before the main goal. To move the large disc to peg C, you first clear the two small discs onto peg B; then you move the large disc to C and finally move the two small discs from B onto C.",
+   "keywords": [
+    [
+     "subgoal first",
+     "subgoal",
+     "sub-goal",
+     "sub goal",
+     "smaller goal"
+    ],
+    [
+     "main goal",
+     "main aim",
+     "final goal",
+     "overall goal",
+     "the goal"
+    ],
+    [
+     "clear the two small discs",
+     "small disc",
+     "smaller disc",
+     "two disc",
+     "small disk",
+     "smaller disk",
+     "two disk",
+     "clear"
+    ],
+    [
+     "large disc to peg c",
+     "large",
+     "big",
+     "biggest"
+    ],
+    [
+     "onto peg b",
+     "peg b",
+     "onto b",
+     "on b and",
+     "on b then",
+     "to b and",
+     "to b then",
+     "to b first",
+     "to b so",
+     "to b before"
+    ]
+   ],
+   "src": "Ch5 slide 'Problem space in action: the Tower of Hanoi'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-d15",
+   "ch": 5,
+   "term": "Restructuring and incubation",
+   "q": "In the Gestalt approach, what is the difference between restructuring and incubation?",
+   "model": "Restructuring is changing how the problem is represented in the mind, as when you remove the assumed boundary in the nine-dot problem. Incubation is taking a break from the problem, which can help the answer appear.",
+   "keywords": [
+    [
+     "change the representation",
+     "represent",
+     "new way",
+     "see the problem",
+     "seeing the problem",
+     "view",
+     "boundary"
+    ],
+    [
+     "in the mind",
+     "mind",
+     "mental",
+     "think"
+    ],
+    [
+     "a break from the problem",
+     "break",
+     "resting",
+     "rest from",
+     "time away",
+     "step away",
+     "pause",
+     "leav"
+    ],
+    [
+     "the answer appears",
+     "appear",
+     "answer",
+     "solution",
+     "insight",
+     "aha"
+    ]
+   ],
+   "src": "Ch5 slide 'The Gestalt approach: insight'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-d16",
+   "ch": 5,
+   "term": "Null vs alternative hypothesis",
+   "q": "Differentiate between the null hypothesis and the alternative hypothesis, using the study app example.",
+   "model": "The null hypothesis (H0) states that there is no difference: the new study app makes no difference to quiz scores. The alternative hypothesis (H1) states that there is an effect: students using the app score higher. After testing sample data, we either reject H0 or fail to reject it.",
+   "keywords": [
+    [
+     "no difference",
+     "no effect",
+     "not make a difference",
+     "not make any difference",
+     "does not change"
+    ],
+    [
+     "students score higher",
+     "higher",
+     "improve",
+     "increase",
+     "better"
+    ],
+    [
+     "study app and quiz scores",
+     "app",
+     "quiz",
+     "score"
+    ],
+    [
+     "reject or fail to reject h0",
+     "reject"
+    ]
+   ],
+   "src": "Ch5 slide 'From everyday to formal hypothesis testing'",
+   "origin": "professor"
+  },
+  {
+   "id": "c5-d17",
+   "ch": 5,
+   "term": "Inductive reasoning",
+   "q": "What is inductive reasoning, and how certain is its conclusion?",
+   "model": "Inductive reasoning goes from specific cases to a general rule. Its conclusion is probable, not certain, unlike deductive reasoning, where the conclusion must be true if the premises are true.",
+   "keywords": [
+    [
+     "specific cases",
+     "specific",
+     "particular",
+     "cases",
+     "examples",
+     "observation"
+    ],
+    [
+     "general rule",
+     "general"
+    ],
+    [
+     "probable",
+     "probabl",
+     "likely",
+     "not certain",
+     "uncertain",
+     "not guaranteed"
+    ]
+   ],
+   "src": "Ch5 slide 'What is reasoning?'",
    "origin": "professor"
   }
  ]

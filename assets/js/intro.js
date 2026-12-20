@@ -54,6 +54,7 @@
               <span class="pill" style="--accent:var(--purple)">Ch 2 · Intelligence</span>
               <span class="pill" style="--accent:var(--green)">Ch 3 · Cognitive Psychology</span>
               <span class="pill" style="--accent:var(--orange)">Ch 4 · Memory</span>
+              <span class="pill" style="--accent:var(--rose)">Ch 5 · Reasoning</span>
             </div>
             <p class="rise d4" style="margin-top:56px;font-size:30px;color:var(--muted)">Developed by <b style="color:var(--text);font-weight:650">Faisal Albusaidi</b></p>
             <p class="small faint rise d4" style="margin-top:14px">Interactive revision · press <b class="accent">→</b> to begin · <b class="accent">M</b> for contents</p>
@@ -74,19 +75,20 @@
         title: 'Roadmap',
         html: `
           <div class="eyebrow">Roadmap</div>
-          <h2>Four chapters. One question: <span class="grad-2">how do we think?</span></h2>
-          <div class="grid-4 stagger" style="margin-top:64px;flex:1">
+          <h2>Five chapters. One question: <span class="grad-2">how do we think?</span></h2>
+          <div class="grid-5 stagger" style="margin-top:64px;flex:1">
             ${[
             ['01', 'var(--blue)', 'Cognition and AI', 'How humans and computers process information.', ['Perception', 'Attention', 'Memory & learning', 'Problem-solving', 'History of AI']],
             ['02', 'var(--purple)', 'Human Intelligence', 'Forms of intelligence and four approaches to AI.', ['Gardner’s 8 intelligences', 'Emotional & social', 'Turing test', 'Rational agent']],
             ['03', 'var(--green)', 'Cognitive Psychology', 'The processes, the brain and computer models.', ['Language', 'Memory techniques', 'Decision-making', 'Neuroscience']],
             ['04', 'var(--orange)', 'Memory', 'How memory is built, kept — and lost.', ['Multi-store model', 'Working memory', 'Levels of processing', 'Forgetting']],
+            ['05', 'var(--rose)', 'Thinking and Reasoning', 'How we solve problems, reason and test beliefs.', ['Insight', 'Strategies', 'Analogy', 'Expertise', 'Hypothesis testing']],
           ].map((c, i) => `
-              <div class="card clickable" data-jump="${i}" style="--accent:${c[1]};display:flex;flex-direction:column;padding:40px">
+              <div class="card clickable" data-jump="${i}" style="--accent:${c[1]};display:flex;flex-direction:column;padding:34px 30px">
                 <div style="font-size:110px;font-weight:800;letter-spacing:-.05em;color:var(--accent);line-height:1">${c[0]}</div>
-                <h3 style="margin-top:26px">${c[2]}</h3>
+                <h3 style="margin-top:26px;font-size:38px">${c[2]}</h3>
                 <p style="margin-top:10px">${c[3]}</p>
-                <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:28px">${c[4].map(t => `<span class="pill" style="font-size:19px">${t}</span>`).join('')}</div>
+                <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:28px">${c[4].map(t => `<span class="pill" style="font-size:18px;padding:7px 13px;white-space:nowrap">${t}</span>`).join('')}</div>
               </div>`).join('')}
           </div>`,
         enter(c) {

@@ -212,7 +212,7 @@
     const s = slides[cur];
     const total = slides.length;
     const frac = (cur + (s.steps ? step / (s.steps + 1) : 0)) / (total - 1 || 1);
-    const accentVar = { ch1: '--blue', ch2: '--purple', ch3: '--green', ch4: '--orange' }[s.chapter.id] || '--blue';
+    const accentVar = { ch1: '--blue', ch2: '--purple', ch3: '--green', ch4: '--orange', ch5: '--rose' }[s.chapter.id] || '--blue';
     document.documentElement.style.setProperty('--hud-accent', 'var(' + accentVar + ')');
     document.getElementById('progress').style.width = (frac * 100) + '%';
     document.getElementById('hud-count').textContent = (cur + 1) + ' / ' + total;
@@ -221,7 +221,7 @@
   }
   function buildMenu() {
     const m = document.getElementById('menu');
-    const accents = { ch1: 'var(--blue)', ch2: 'var(--purple)', ch3: 'var(--green)', ch4: 'var(--orange)' };
+    const accents = { ch1: 'var(--blue)', ch2: 'var(--purple)', ch3: 'var(--green)', ch4: 'var(--orange)', ch5: 'var(--rose)' };
     let html = '<div class="m-head"><h3>Contents</h3><div style="display:flex;gap:10px"><a class="btn sm" href="exam.html" style="text-decoration:none">Mock exam</a><button class="btn sm" data-close>Close</button></div></div><div class="m-chaps">';
     chapters.filter(ch => slides.some(s => s.chapter === ch)).forEach(ch => {
       html += '<div class="m-chap"><h4 style="color:' + (accents[ch.id] || 'var(--blue)') + '">' + ch.label + '</h4><p class="m-title">' + ch.title + '</p><ol>';
@@ -338,7 +338,7 @@
     return s.split(/'\s*(?:and|,)\s*'/).map(x => x.replace(/^['\s]+|['\s]+$/g, '')).filter(Boolean);
   }
   function locate(o) {
-    const pool = slides.filter(s => (!o.ch || s.chapter.id === 'ch' + o.ch) && !/quick check|true or false|opener|^title$|roadmap|learning outcomes|the big idea|mock exam/i.test(s.def.title || ''));
+    const pool = slides.filter(s => (!o.ch || s.chapter.id === 'ch' + o.ch) && !/quick check|true or false|opener|^title$|roadmap|learning outcomes|the big idea|mock exam|review questions/i.test(s.def.title || ''));
     const a = toks(o.a), q = toks(o.q), titles = srcTitles(o.src).map(toks);
     let best = null, bs = -1;
     pool.forEach(s => {

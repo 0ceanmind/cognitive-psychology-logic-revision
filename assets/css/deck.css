@@ -33,6 +33,7 @@
   --teal: #64d2ff;
   --pink: #ff375f;
   --indigo: #5e5ce6;
+  --rose: #ff5c9e;
 
   --accent: var(--blue);
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -64,6 +65,7 @@
   --teal: #0a84c2;
   --pink: #d70f4b;
   --indigo: #4b49c9;
+  --rose: #c9186f;
 }
 
 * { box-sizing: border-box; }
@@ -89,6 +91,7 @@ button { font-family: inherit; }
 .chapter-ch2 { --accent: var(--purple); }
 .chapter-ch3 { --accent: var(--green); }
 .chapter-ch4 { --accent: var(--orange); }
+.chapter-ch5 { --accent: var(--rose); }
 .chapter-intro, .chapter-outro { --accent: var(--blue); }
 
 /* ambient glow behind every slide */

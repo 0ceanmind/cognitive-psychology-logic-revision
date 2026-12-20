@@ -7,8 +7,8 @@
   const app = document.getElementById('app');
   const bar = document.querySelector('#bar i');
   const B = window.QUESTION_BANK;
-  const COL = { all: 'var(--blue)', 1: 'var(--blue)', 2: 'var(--purple)', 3: 'var(--green)', 4: 'var(--orange)' };
-  const CH = { 1: 'Cognition and AI', 2: 'Human Intelligence', 3: 'Cognitive Psychology', 4: 'Memory' };
+  const COL = { all: 'var(--blue)', 1: 'var(--blue)', 2: 'var(--purple)', 3: 'var(--green)', 4: 'var(--orange)', 5: 'var(--rose)' };
+  const CH = { 1: 'Cognition and AI', 2: 'Human Intelligence', 3: 'Cognitive Psychology', 4: 'Memory', 5: 'Thinking and Reasoning' };
   const ORIGIN = { 'lecture-review': 'Lecture review question', 'professor': 'Professor question', 'past-paper': 'Past paper' };
   const N_MCQ = 10, N_DEF = 5;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -106,7 +106,7 @@
         <h1 class="x-h">Prove you <span class="grad">really know it.</span></h1>
         <p class="x-lead"><b>10 multiple-choice questions</b> (1 mark each) and <b>5 short definitions</b> (2 marks each), drawn at random. Instant feedback, the lecture's own model answers, and a full review at the end.</p>
         <div style="margin-top:2em" class="x-row">
-          <div class="x-seg" id="chs">${['all', 1, 2, 3, 4].map(c => `<button data-c="${c}" class="${String(state.ch) === String(c) ? 'on' : ''}" style="${String(state.ch) === String(c) ? 'background:' + COL[c] : ''}">${c === 'all' ? 'All chapters' : 'Chapter ' + c}</button>`).join('')}</div>
+          <div class="x-seg" id="chs">${['all', 1, 2, 3, 4, 5].map(c => `<button data-c="${c}" class="${String(state.ch) === String(c) ? 'on' : ''}" style="${String(state.ch) === String(c) ? 'background:' + COL[c] : ''}">${c === 'all' ? 'All chapters' : 'Chapter ' + c}</button>`).join('')}</div>
         </div>
         <div class="x-setup-grid">
           <div class="x-card x-stat"><b>${cnt.m}</b><span>MCQs in the bank${state.ch === 'all' ? '' : ' · ' + CH[state.ch]}</span></div>
@@ -114,7 +114,7 @@
           <div class="x-card x-stat"><b>${b == null ? '—' : b + '%'}</b><span>your best score here</span></div>
         </div>
         <div class="x-row"><button class="x-btn primary" id="start" style="font-size:1em">Start exam →</button><span class="x-hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> continue</span></div>
-        <p class="x-note">Every question is written from the ATM00201 lecture decks for Chapters 1–4 (Semester A 2026–27) and cites the slide it comes from. Questions tagged “Lecture review question” appear in the decks' own review slides; “Professor question” items were written from the slide content in the same exam style.${online.length ? ' Some items come from public past papers, listed in the bank.' : ' No public past papers for this module were found online, so none are labelled as past-paper questions.'}</p>
+        <p class="x-note">Every question is written from the ATM00201 lecture decks for Chapters 1–5 (Semester A 2026–27) and cites the slide it comes from. Questions tagged “Lecture review question” appear in the decks' own review slides; “Professor question” items were written from the slide content in the same exam style.${online.length ? ' Some items come from public past papers, listed in the bank.' : ' No public past papers for this module were found online, so none are labelled as past-paper questions.'}</p>
       </div>`;
     app.querySelectorAll('#chs button').forEach(bt => bt.onclick = () => { state.ch = bt.dataset.c === 'all' ? 'all' : +bt.dataset.c; setup(); });
     document.getElementById('start').onclick = start;
