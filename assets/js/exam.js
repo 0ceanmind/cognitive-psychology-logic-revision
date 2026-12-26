@@ -1,6 +1,6 @@
 /* =========================================================
-   Mock exam — 10 MCQs (1 mark) + 5 short definitions (2 marks)
-   Bank: exam/bank.js  →  window.QUESTION_BANK
+   Mock exam: 10 MCQs (1 mark) + 5 short definitions (2 marks)
+   Bank: exam/bank.js, read as window.QUESTION_BANK
    ========================================================= */
 (function () {
   'use strict';
@@ -8,6 +8,7 @@
   const bar = document.querySelector('#bar i');
   const B = window.QUESTION_BANK;
   const COL = { all: 'var(--blue)', 1: 'var(--blue)', 2: 'var(--purple)', 3: 'var(--green)', 4: 'var(--orange)', 5: 'var(--rose)' };
+  const INK = { all: 'var(--ink)', 1: 'var(--ch1)', 2: 'var(--ch2)', 3: 'var(--ch3)', 4: 'var(--ch4)', 5: 'var(--ch5)' };
   const CH = { 1: 'Cognition and AI', 2: 'Human Intelligence', 3: 'Cognitive Psychology', 4: 'Memory', 5: 'Thinking and Reasoning' };
   const ORIGIN = { 'lecture-review': 'Lecture review question', 'professor': 'Professor question', 'past-paper': 'Past paper' };
   const N_MCQ = 10, N_DEF = 5;
@@ -15,7 +16,7 @@
 
   let state = { ch: 'all', items: [], i: 0 };
 
-  /* ---------- "where is the answer?" — preview + open in deck ---------- */
+  /* ---------- "where is the answer?" preview + open in deck ---------- */
   function answerText(it) {
     if (it.type === 'def') return it.q.model;
     const ex = String(it.q.explain || '').replace(/\([^)]*\)\s*\.?$/, '');
@@ -33,11 +34,11 @@
     const m = document.createElement('div');
     m.className = 'x-modal'; m.id = 'peek';
     m.innerHTML = `<div class="x-mcard" role="dialog" aria-label="Where the answer is">
-      <div class="x-mhead"><div><div class="x-eyebrow">Where the answer is · Chapter ${it.q.ch}</div><div class="x-mtitle" id="peekTitle">Finding the slide…</div></div>
-        <button class="x-ghost" id="peekClose" aria-label="Close">Close ✕</button></div>
+      <div class="x-mhead"><div><div class="x-mtitle" id="peekTitle">Finding the slide…</div></div>
+        <button class="x-ghost" id="peekClose" >Close</button></div>
       <div class="x-frame"><div class="x-load">Opening the presentation…</div><iframe title="Slide preview" src="${esc(deckURL(it, true))}"></iframe></div>
       <div class="x-mfoot"><div class="x-ans"><span>Answer</span>${esc(it.type === 'mcq' ? it.options[it.answer] : it.q.model)}</div>
-        <a class="x-btn primary" href="${esc(deckURL(it, false))}" target="_blank" rel="noopener">Open full presentation ↗</a></div></div>`;
+        <a class="x-btn primary" href="${esc(deckURL(it, false))}" target="_blank" rel="noopener">Open full presentation</a></div></div>`;
     document.body.appendChild(m);
     requestAnimationFrame(() => m.classList.add('open'));
     m.addEventListener('click', e => { if (e.target === m) closePeek(); });
@@ -56,7 +57,7 @@
     r.dataset.theme = t; try { localStorage.setItem('cpl-theme', t); } catch (e) { }
   };
 
-  function setAccent(c) { document.documentElement.style.setProperty('--accent', COL[c] || COL.all); }
+  function setAccent(c) { const r = document.documentElement; r.style.setProperty('--accent', COL[c] || COL.all); r.style.setProperty('--own', INK[c] || INK.all); r.dataset.ch = c; }
   function progress(f) { bar.style.width = (f * 100) + '%'; }
 
   /* ---------- storage (optional) ---------- */
@@ -101,20 +102,20 @@
     const cnt = counts(state.ch), b = best(state.ch);
     const online = (B.meta && B.meta.onlineSourcesFound) || [];
     app.innerHTML = `
-      <div class="fade-in">
-        <div class="x-eyebrow">ATM00201 · Mock exam</div>
-        <h1 class="x-h">Prove you <span class="grad">really know it.</span></h1>
+      <div class="fade-in x-setup">
+        <div class="x-art">${Paper.head()}</div>
+        <h1 class="x-h">Prove you really know it.</h1>
         <p class="x-lead"><b>10 multiple-choice questions</b> (1 mark each) and <b>5 short definitions</b> (2 marks each), drawn at random. Instant feedback, the lecture's own model answers, and a full review at the end.</p>
-        <div style="margin-top:2em" class="x-row">
-          <div class="x-seg" id="chs">${['all', 1, 2, 3, 4, 5].map(c => `<button data-c="${c}" class="${String(state.ch) === String(c) ? 'on' : ''}" style="${String(state.ch) === String(c) ? 'background:' + COL[c] : ''}">${c === 'all' ? 'All chapters' : 'Chapter ' + c}</button>`).join('')}</div>
+        <div>
+          <div class="x-chs" id="chs">${['all', 1, 2, 3, 4, 5].map(c => `<button data-c="${c}" class="${String(state.ch) === String(c) ? 'on' : ''}" style="--c:${INK[c]}">${c === 'all' ? 'All chapters<b>Chapters 1 to 5</b>' : `${CH[c]}<b>Chapter ${c}</b>`}</button>`).join('')}</div>
         </div>
         <div class="x-setup-grid">
           <div class="x-card x-stat"><b>${cnt.m}</b><span>MCQs in the bank${state.ch === 'all' ? '' : ' · ' + CH[state.ch]}</span></div>
           <div class="x-card x-stat"><b>${cnt.d}</b><span>definition questions</span></div>
-          <div class="x-card x-stat"><b>${b == null ? '—' : b + '%'}</b><span>your best score here</span></div>
+          <div class="x-card x-stat"><b>${b == null ? 'None' : b + '%'}</b><span>${b == null ? 'yet for your best score' : 'your best score here'}</span></div>
         </div>
-        <div class="x-row"><button class="x-btn primary" id="start" style="font-size:1em">Start exam →</button><span class="x-hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> continue</span></div>
-        <p class="x-note">Every question is written from the ATM00201 lecture decks for Chapters 1–5 (Semester A 2026–27) and cites the slide it comes from. Questions tagged “Lecture review question” appear in the decks' own review slides; “Professor question” items were written from the slide content in the same exam style.${online.length ? ' Some items come from public past papers, listed in the bank.' : ' No public past papers for this module were found online, so none are labelled as past-paper questions.'}</p>
+        <div class="x-row"><button class="x-btn primary" id="start">Start exam</button><span class="x-hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> continue</span></div>
+        <p class="x-note">Every question is written from the ATM00201 lecture decks for Chapters 1 to 5 (Semester A 2026-27) and cites the slide it comes from. Questions tagged “Lecture review question” appear in the decks' own review slides; “Professor question” items were written from the slide content in the same exam style.${online.length ? ' Some items come from public past papers, listed in the bank.' : ' No public past papers for this module were found online, so none are labelled as past-paper questions.'}</p>
       </div>`;
     app.querySelectorAll('#chs button').forEach(bt => bt.onclick = () => { state.ch = bt.dataset.c === 'all' ? 'all' : +bt.dataset.c; setup(); });
     document.getElementById('start').onclick = start;
@@ -141,17 +142,24 @@
   function header(it) {
     const q = it.q;
     setAccent(q.ch);
-    return `<div class="x-eyebrow">Question ${state.i + 1} of ${state.items.length}
+    return `<div class="x-meta"><b>Question ${state.i + 1} of ${state.items.length}</b>
       <span class="x-pill">${it.type === 'mcq' ? 'Multiple choice · 1 mark' : 'Definition · 2 marks'}</span>
       <span class="x-pill n">Ch ${q.ch} · ${esc(q.topic || q.term || CH[q.ch])}</span>
       <span class="x-pill n">${ORIGIN[q.origin] || 'Professor question'}</span></div>${dots()}`;
+  }
+
+  // after an answer grows the page, bring Next back into view
+  function showNext() {
+    const n = app.querySelector('.x-nav'); if (!n) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => n.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }));
   }
 
   function render() {
     const it = state.items[state.i];
     progress(state.i / state.items.length);
     if (it.type === 'mcq') renderMCQ(it); else renderDef(it);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function renderMCQ(it) {
@@ -160,7 +168,7 @@
       <h2 class="x-q">${esc(it.q.q)}</h2>
       <div class="x-opts ${it.picked != null ? 'locked' : ''}" id="opts">${it.options.map((o, k) => `<button class="x-opt" data-k="${k}"><span class="k">${keys[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="x-feedback" id="fb"></div>
-      <div class="x-nav"><button class="x-btn" id="back" ${state.i ? '' : 'disabled'}>← Back</button><span class="x-hint">Tap an option or press <kbd>1</kbd>–<kbd>4</kbd></span><button class="x-btn primary" id="next" ${it.picked == null ? 'disabled' : ''}>${state.i === state.items.length - 1 ? 'See results' : 'Next →'}</button></div></div>`;
+      <div class="x-nav"><button class="x-btn" id="back" ${state.i ? '' : 'disabled'}>Back</button><span class="x-hint">Tap an option or press <kbd>1</kbd>–<kbd>4</kbd></span><button class="x-btn primary" id="next" ${it.picked == null ? 'disabled' : ''}>${state.i === state.items.length - 1 ? 'See results' : 'Next'}</button></div></div>`;
     const opts = app.querySelectorAll('.x-opt');
     const showResult = (animate) => {
       const ok = it.picked === it.answer;
@@ -168,7 +176,7 @@
       app.querySelector('#opts').classList.add('locked');
       const fb = app.querySelector('#fb');
       fb.className = 'x-feedback show ' + (ok ? 'good' : 'bad');
-      fb.innerHTML = `<h4>${ok ? 'Correct' : 'Not quite — the answer is ' + 'ABCD'[it.answer]}</h4><p>${esc(it.q.explain || '')}</p><div class="src">Source: ${esc(it.q.src || 'Chapter ' + it.q.ch)}</div>${ok ? '' : '<div class="x-row" style="margin-top:1em">' + peekBtn(state.i) + '</div>'}`;
+      fb.innerHTML = `<h4>${ok ? 'Correct' : 'Not quite. The answer is ' + 'ABCD'[it.answer]}</h4><p>${esc(it.q.explain || '')}</p><div class="src">Source: ${esc(it.q.src || 'Chapter ' + it.q.ch)}</div>${ok ? '' : '<div class="x-row" style="margin-top:1em">' + peekBtn(state.i) + '</div>'}`;
       app.querySelector('#next').disabled = false;
       app.querySelector('.x-dots').outerHTML = dots();
     };
@@ -176,6 +184,8 @@
       if (it.picked != null) return;
       it.picked = +o.dataset.k; it.score = it.picked === it.answer ? 1 : 0;
       showResult(true);
+      app.querySelector('#next').focus({ preventScroll: true }); // Enter continues, however the answer was picked
+      showNext();
     });
     if (it.picked != null) showResult(false);
     app.querySelector('#next').onclick = next;
@@ -187,10 +197,10 @@
       <h2 class="x-q">${esc(it.q.q)}</h2>
       <textarea class="x-ta" id="ta" placeholder="Write your definition in one or two sentences…" ${it.checked ? 'readonly' : ''}>${esc(it.text)}</textarea>
       <div id="out"></div>
-      <div class="x-nav"><button class="x-btn" id="back">← Back</button>
+      <div class="x-nav"><button class="x-btn" id="back">Back</button>
         <span class="x-hint">${it.checked ? 'Adjust the mark if you disagree' : '<kbd>Ctrl</kbd> + <kbd>Enter</kbd> to check'}</span>
         <div class="x-row"><button class="x-btn ${it.checked ? '' : 'primary'}" id="check" ${it.checked ? 'style="display:none"' : ''}>Check answer</button>
-        <button class="x-btn primary" id="next" ${it.checked ? '' : 'style="display:none"'}>${state.i === state.items.length - 1 ? 'See results' : 'Next →'}</button></div></div></div>`;
+        <button class="x-btn primary" id="next" ${it.checked ? '' : 'style="display:none"'}>${state.i === state.items.length - 1 ? 'See results' : 'Next'}</button></div></div></div>`;
     const ta = app.querySelector('#ta');
     if (!it.checked) setTimeout(() => ta.focus(), 50);
     ta.oninput = () => { it.text = ta.value; };
@@ -200,11 +210,11 @@
         <div class="x-feedback show ${it.score === 2 ? 'good' : it.score === 0 ? 'bad' : ''}" style="margin-top:1.2em">
           <h4 style="color:var(--accent)">Model answer</h4>
           <p class="x-model">${esc(it.q.model)}</p>
-          <div style="margin-top:1em;font-size:.7em;color:var(--muted);font-weight:650;letter-spacing:.08em;text-transform:uppercase">Key ideas your answer should contain</div>
+          <div style="margin-top:1em;font-size:.7em;color:var(--muted);font-weight:650;">Key ideas your answer should contain</div>
           ${new Set(labels).size === labels.length
-            ? `<div class="x-kw">${labels.map((l, k) => `<span class="${it.hits[k] ? 'hit' : ''}">${it.hits[k] ? '✓ ' : ''}${esc(l)}</span>`).join('')}</div>`
+            ? `<div class="x-kw">${labels.map((l, k) => `<span class="${it.hits[k] ? 'hit' : ''}">${esc(l)}</span>`).join('')}</div>`
             : `<div class="x-kw"><span class="${it.hits.every(Boolean) ? 'hit' : ''}">${it.hits.filter(Boolean).length} of ${it.hits.length} key ideas found</span></div>`}
-          <div class="x-mark"><span class="lbl">Suggested mark ${it.suggest}/2 — your mark:</span>
+          <div class="x-mark"><span class="lbl">Suggested mark ${it.suggest}/2. Your mark:</span>
             <div class="x-seg" id="mk">${[0, 1, 2].map(v => `<button data-v="${v}" class="${it.score === v ? 'on' : ''}">${v} / 2</button>`).join('')}</div></div>
           <div class="src">Source: ${esc(it.q.src || 'Chapter ' + it.q.ch)}</div>
           ${it.score < 2 ? '<div class="x-row" style="margin-top:1em">' + peekBtn(state.i) + '</div>' : ''}
@@ -218,7 +228,7 @@
       app.querySelector('#check').style.display = 'none';
       app.querySelector('#next').style.display = '';
       app.querySelector('.x-hint').textContent = 'Adjust the mark if you disagree';
-      showOut(); app.querySelector('.x-dots').outerHTML = dots();
+      showOut(); app.querySelector('.x-dots').outerHTML = dots(); showNext();
     };
     app.querySelector('#check').onclick = check;
     ta.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!it.checked) check(); } };
@@ -236,33 +246,32 @@
     const mS = mcq.reduce((a, x) => a + (x.score || 0), 0), dS = def.reduce((a, x) => a + (x.score || 0), 0);
     const total = mS + dS, max = mcq.length + def.length * 2, pct = Math.round(total / max * 100);
     saveBest(state.ch, pct);
-    const msg = pct >= 85 ? 'Outstanding — exam ready.' : pct >= 70 ? 'Strong. Polish the gaps below.' : pct >= 50 ? 'A pass — but revise the red items.' : 'Not yet. Review the slides for the red items, then retry.';
+    const msg = pct >= 85 ? 'Outstanding. You are exam ready.' : pct >= 70 ? 'Strong. Polish the gaps below.' : pct >= 50 ? 'A pass. Now revise the red items.' : 'Not yet. Review the slides for the red items, then retry.';
     const byCh = {}; state.items.forEach(x => { const c = x.q.ch; byCh[c] = byCh[c] || [0, 0]; byCh[c][0] += x.score || 0; byCh[c][1] += x.type === 'mcq' ? 1 : 2; });
     const C = 2 * Math.PI * 88;
     app.innerHTML = `<div class="fade-in">
-      <div class="x-eyebrow">Results${state.ch === 'all' ? ' · All chapters' : ' · Chapter ' + state.ch}</div>
-      <h1 class="x-h">${msg.split(' — ')[0].split('.')[0]}<span class="grad">.</span></h1>
+            <h1 class="x-h">${msg.split('.')[0]}.</h1>
       <div class="x-res">
-        <div class="x-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface-2)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="${pct >= 50 ? 'var(--green)' : 'var(--red)'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.6s cubic-bezier(.22,.8,.2,1)"/></svg>
+        <div class="x-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface-2)" stroke-width="22"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="${pct >= 50 ? 'var(--p-green)' : 'var(--p-pink)'}" stroke-width="22" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.6s cubic-bezier(.22,.8,.2,1)"/></svg>
           <div class="v"><b id="pc">0%</b><span>${total} / ${max} marks</span></div></div>
         <div>
-          <p class="x-lead" style="margin-bottom:1.2em">${msg}</p>
+          <p class="x-lead" style="margin-bottom:1.2em">${msg.slice(msg.indexOf('.') + 1).trim()} ${state.ch === 'all' ? 'All chapters.' : 'Chapter ' + state.ch + '.'}</p>
           <div class="x-bars">
-            <div class="b"><span>MCQs</span><div class="t"><i style="background:var(--blue)" data-w="${mS / mcq.length * 100}"></i></div><span class="n">${mS}/${mcq.length}</span></div>
-            <div class="b"><span>Definitions</span><div class="t"><i style="background:var(--purple)" data-w="${def.length ? dS / (def.length * 2) * 100 : 0}"></i></div><span class="n">${dS}/${def.length * 2}</span></div>
-            ${Object.keys(byCh).sort().map(c => `<div class="b"><span>Chapter ${c}</span><div class="t"><i style="background:${COL[c]}" data-w="${byCh[c][0] / byCh[c][1] * 100}"></i></div><span class="n">${byCh[c][0]}/${byCh[c][1]}</span></div>`).join('')}
+            <div class="b"><span>MCQs</span><div class="t"><i style="background:var(--p-blue)" data-w="${mS / mcq.length * 100}"></i></div><span class="n">${mS}/${mcq.length}</span></div>
+            <div class="b"><span>Definitions</span><div class="t"><i style="background:var(--p-orange)" data-w="${def.length ? dS / (def.length * 2) * 100 : 0}"></i></div><span class="n">${dS}/${def.length * 2}</span></div>
+            ${Object.keys(byCh).sort().map(c => `<div class="b"><span>Chapter ${c}</span><div class="t"><i style="background:var(--ch${c})" data-w="${byCh[c][0] / byCh[c][1] * 100}"></i></div><span class="n">${byCh[c][0]}/${byCh[c][1]}</span></div>`).join('')}
           </div>
         </div>
       </div>
-      <div class="x-row"><button class="x-btn primary" id="again">New exam →</button><button class="x-btn" id="mist">Show mistakes only</button><button class="x-btn" id="change">Change chapter</button><a class="x-btn" href="index.html">Back to presentation</a></div>
-      <h2 style="margin:2.2em 0 .3em;font-size:1.3em;letter-spacing:-.02em">Review</h2>
+      <div class="x-row"><button class="x-btn primary" id="again">New exam</button><button class="x-btn" id="mist">Show mistakes only</button><button class="x-btn" id="change">Change chapter</button><a class="x-btn" href="index.html">Back to presentation</a></div>
+      <h2 class="x-q" style="margin:2em 0 .3em">Review</h2>
       <div class="x-review" id="rev"></div></div>`;
     const rev = only => {
       app.querySelector('#rev').innerHTML = state.items.filter(x => !only || (x.score || 0) < (x.type === 'mcq' ? 1 : 2)).map(x => {
         const cls = x.type === 'mcq' ? (x.score ? 'ok' : 'bad') : (x.score === 2 ? 'ok' : x.score === 1 ? 'part' : 'bad');
         const a = x.type === 'mcq'
-          ? `Your answer: <b>${x.picked == null ? '—' : esc(x.options[x.picked])}</b> · Correct: <b>${esc(x.options[x.answer])}</b><br>${esc(x.q.explain || '')}`
-          : `Your answer: <b>${x.text ? esc(x.text) : '—'}</b> (${x.score || 0}/2)<br>Model: ${esc(x.q.model)}`;
+          ? `Your answer: <b>${x.picked == null ? 'none' : esc(x.options[x.picked])}</b> · Correct: <b>${esc(x.options[x.answer])}</b><br>${esc(x.q.explain || '')}`
+          : `Your answer: <b>${x.text ? esc(x.text) : 'none'}</b> (${x.score || 0}/2)<br>Model: ${esc(x.q.model)}`;
         const k = state.items.indexOf(x);
         return `<div class="it ${cls}"><div class="q">Ch ${x.q.ch} · ${esc(x.q.q)}</div><div class="a">${a}</div>${cls !== 'ok' ? '<div style="margin-top:.6em">' + peekBtn(k).replace('x-btn x-peek', 'x-btn x-peek sm') + '</div>' : ''}</div>`;
       }).join('') || '<p class="x-lead">No mistakes. Well done.</p>';
@@ -283,6 +292,7 @@
 
   document.addEventListener('keydown', e => {
     if (document.getElementById('peek')) { if (e.key === 'Escape') closePeek(); return; }
+    if (e.key === 'Enter' && document.activeElement && document.activeElement.closest('button, a')) return;
     if (!state.items.length || !app.querySelector('.x-opt, .x-ta')) {
       if (e.key === 'Enter' && document.getElementById('start')) start();
       return;

@@ -1,0 +1,72 @@
+/* =========================================================
+   Moving Cut Paper: colours and type shared by the deck and the exam.
+   Paper keeps its colour; the theme changes the sheet it lies on.
+   ========================================================= */
+@font-face { font-family: "Gabarito"; src: url("../fonts/gabarito-latin.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Gabarito"; src: url("../fonts/gabarito-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
+
+:root {
+  --font: "Atkinson Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Gabarito", "Atkinson Next", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  /* the paper drawer: the same sheets in both themes */
+  --ink: #14264a;
+  --p-yellow: #ffcf3f;
+  --p-orange: #ff8a1f;
+  --p-blue: #2f6bff;
+  --p-sky: #7cc4ff;
+  --p-pink: #ff5277;
+  --p-green: #18a86b;
+  --p-mint: #6fd9a0;
+  --p-violet: #9a56e0;
+  --lit-key: #1f4cc2; /* accent text on yellow paper */
+  --p-lilac: #b9a2ff;
+  --p-rose: #ff9fb4;
+  --p-aqua: #7fdbe0;
+  --sheet-w: #ffffff;
+
+  /* one solid colour per chapter: openers, strips, bands */
+  --ch1: #2456d6; --ch2: #7a3cc0; --ch3: #0d7a4c; --ch4: #b85300; --ch5: #c92a52;
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+
+  /* hand-cut outlines, drawn 6px outside the box they back */
+  --cut-a: polygon(2px 5px, 27% 1px, 61% 4px, calc(100% - 4px) 1px, calc(100% - 1px) 36%, calc(100% - 5px) 71%, calc(100% - 1px) calc(100% - 3px), 68% calc(100% - 1px), 34% calc(100% - 5px), 4px calc(100% - 1px), 1px 63%, 5px 29%);
+  --cut-b: polygon(5px 1px, 38% 5px, 72% 1px, calc(100% - 1px) 4px, calc(100% - 5px) 31%, calc(100% - 1px) 66%, calc(100% - 4px) calc(100% - 1px), 59% calc(100% - 5px), 26% calc(100% - 1px), 1px calc(100% - 4px), 5px 70%, 1px 34%);
+  --cut-c: polygon(1px 2px, 45% 1px, 80% 5px, calc(100% - 2px) 2px, calc(100% - 4px) 48%, calc(100% - 1px) 82%, calc(100% - 5px) calc(100% - 4px), 74% calc(100% - 1px), 41% calc(100% - 2px), 5px calc(100% - 5px), 2px 52%, 4px 18%);
+}
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #bfe0e6; --sheet: #ffffff; --head: #14264a;
+  --text: #14264a; --muted: #3d4c74; --faint: #4e5c82;
+  --line: rgba(20, 38, 74, .16); --line-2: rgba(20, 38, 74, .36);
+  --blue: #1f4cc2; --purple: #6b2fb0; --green: #0a6540; --orange: #974300; --rose: #b01f45;
+  --red: #b3261e; --yellow: #7a5600; --teal: #0a6176; --pink: #b01f45; --indigo: #3f3bb5;
+  --on-accent: #ffffff; --eye: #ffffff;
+  --t-sky: #cfe5ff; --t-butter: #ffeaa6; --t-mint: #c6f0d6; --t-peach: #ffdcbf; --t-lilac: #e6d8fc; --t-pink: #ffd7df;
+  --lit: #ffe071; --note: #14264a; --note-text: #ffffff; --note-key: #ffcf3f;
+  --shade: 0 2px 3px rgba(20, 38, 74, .14), 0 9px 18px -4px rgba(20, 38, 74, .24);
+  --shade-up: 0 3px 5px rgba(20, 38, 74, .14), 0 20px 34px -8px rgba(20, 38, 74, .34);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #14264a; --sheet: #263f74; --head: #f4f7ff;
+  --text: #f4f7ff; --muted: #c6d2ee; --faint: #b9c6e4;
+  --line: rgba(255, 255, 255, .18); --line-2: rgba(255, 255, 255, .42);
+  --blue: #9cc2ff; --purple: #d3b2ff; --green: #86e3b0; --orange: #ffbd72; --rose: #ffa3b8;
+  --red: #ff9f92; --yellow: #ffd55c; --teal: #86dcec; --pink: #ffa3b8; --indigo: #b7b6ff;
+  --on-accent: #14264a; --eye: #14264a;
+  --t-sky: #23467f; --t-butter: #524112; --t-mint: #194f3c; --t-peach: #663a1c; --t-lilac: #482f74; --t-pink: #6a2541;
+  --lit: #ffd95e; --note: #ffe9a8; --note-text: #14264a; --note-key: #8a2c00;
+  --shade: 0 2px 3px rgba(0, 0, 0, .3), 0 10px 20px -4px rgba(0, 0, 0, .42);
+  --shade-up: 0 3px 5px rgba(0, 0, 0, .3), 0 22px 36px -8px rgba(0, 0, 0, .55);
+}

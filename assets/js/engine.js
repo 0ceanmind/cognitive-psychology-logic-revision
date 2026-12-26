@@ -1,5 +1,5 @@
 /* =========================================================
-   Deck engine — fixed 1920×1080 stage, progressive steps,
+   Deck engine: fixed 1920×1080 stage, progressive steps,
    per-slide lifecycle (enter / step / leave) with auto-cleanup.
    ========================================================= */
 (function () {
@@ -97,7 +97,17 @@
     });
   }
 
+  /* ---------------- Chapter opener (shared by every chapter) ---------------- */
+  function opener(num, title, sub, topics) {
+    return {
+      title: 'Chapter ' + num + ' opener', cls: 'opener',
+      html: Paper.opener(num) + '<h1>' + title + '</h1><p class="num">Chapter ' + num + '</p><p class="lead">' + sub + '</p>' +
+        '<div class="topics">' + topics.map(t => '<span class="pill">' + t + '</span>').join('') + '</div>',
+    };
+  }
+
   /* ---------------- Registration ---------------- */
+  const OWN = { ch1: 'ch1', ch2: 'ch2', ch3: 'ch3', ch4: 'ch4', ch5: 'ch5' };
   function chapter(def) { chapters.push(def); }
 
   /* ---------------- Context (auto-cleaned) ---------------- */
@@ -111,7 +121,7 @@
       interval(fn, ms) { const id = setInterval(fn, ms); disposers.push(() => clearInterval(id)); return id; },
       loop(fn) {
         let id, t0 = performance.now(), alive = true;
-        const tick = now => { if (!alive) return; fn(now - t0); id = requestAnimationFrame(tick); };
+        const tick = now => { if (!alive) return; fn(Math.max(0, now - t0)); id = requestAnimationFrame(tick); };
         id = requestAnimationFrame(tick);
         const stop = () => { alive = false; cancelAnimationFrame(id); };
         disposers.push(stop); return stop;
@@ -132,6 +142,7 @@
         const el = document.createElement('section');
         el.className = 'slide chapter-' + ch.id + (def.cls ? ' ' + def.cls : '');
         el.innerHTML = def.html;
+        if (!/\b(opener|cover)\b/.test(def.cls || '')) el.insertAdjacentHTML('afterbegin', Paper.corner(i + ch.slides.length, OWN[ch.id] || 'ch1'));
         if (def.src) { const s = document.createElement('div'); s.className = 'src'; s.textContent = def.src; el.appendChild(s); }
         el.setAttribute('aria-label', def.title || ch.title);
         stage.appendChild(el);
@@ -212,8 +223,7 @@
     const s = slides[cur];
     const total = slides.length;
     const frac = (cur + (s.steps ? step / (s.steps + 1) : 0)) / (total - 1 || 1);
-    const accentVar = { ch1: '--blue', ch2: '--purple', ch3: '--green', ch4: '--orange', ch5: '--rose' }[s.chapter.id] || '--blue';
-    document.documentElement.style.setProperty('--hud-accent', 'var(' + accentVar + ')');
+    document.documentElement.style.setProperty('--hud-own', 'var(--' + (OWN[s.chapter.id] || 'ch1') + ')');
     document.getElementById('progress').style.width = (frac * 100) + '%';
     document.getElementById('hud-count').textContent = (cur + 1) + ' / ' + total;
     document.getElementById('hud-chap').textContent = s.chapter.label;
@@ -221,14 +231,13 @@
   }
   function buildMenu() {
     const m = document.getElementById('menu');
-    const accents = { ch1: 'var(--blue)', ch2: 'var(--purple)', ch3: 'var(--green)', ch4: 'var(--orange)', ch5: 'var(--rose)' };
-    let html = '<div class="m-head"><h3>Contents</h3><div style="display:flex;gap:10px"><a class="btn sm" href="exam.html" style="text-decoration:none">Mock exam</a><button class="btn sm" data-close>Close</button></div></div><div class="m-chaps">';
+    let html = '<div class="m-head"><h3>Contents</h3><div class="row" style="gap:14px"><a class="btn sm ghost" href="exam.html">Mock exam</a><button class="btn sm" data-close>Close</button></div></div><div class="m-chaps">';
     chapters.filter(ch => slides.some(s => s.chapter === ch)).forEach(ch => {
-      html += '<div class="m-chap"><h4 style="color:' + (accents[ch.id] || 'var(--blue)') + '">' + ch.label + '</h4><p class="m-title">' + ch.title + '</p><ol>';
-      slides.filter(s => s.chapter === ch).forEach(s => { html += '<li><button data-i="' + s.index + '">' + (s.def.title || '—') + '</button></li>'; });
+      html += '<div class="m-chap" style="--c:var(--' + (OWN[ch.id] || 'ink') + ')"><div class="m-top"><h4 class="m-title">' + ch.title + '</h4><p class="m-lab">' + ch.label + '</p></div><ol>';
+      slides.filter(s => s.chapter === ch).forEach(s => { html += '<li><button data-i="' + s.index + '">' + (s.def.title || ch.title) + '</button></li>'; });
       html += '</ol></div>';
     });
-    html += '</div><div class="keys"><span><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next</span><span><kbd>←</kbd> <kbd>PgUp</kbd> back</span><span><kbd>F</kbd> fullscreen</span><span><kbd>M</kbd> contents</span><span><kbd>L</kbd> light / dark</span><span><kbd>B</kbd> blackout</span><span><kbd>E</kbd> mock exam</span><span><kbd>Home</kbd>/<kbd>End</kbd> first / last</span><span style="margin-left:auto">Developed by <b style="color:var(--text)">Faisal Albusaidi</b></span></div>';
+    html += '</div><div class="keys"><span><kbd>Right</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next</span><span><kbd>Left</kbd> <kbd>PgUp</kbd> back</span><span><kbd>F</kbd> fullscreen</span><span><kbd>M</kbd> contents</span><span><kbd>L</kbd> light / dark</span><span><kbd>B</kbd> blackout</span><span><kbd>E</kbd> mock exam</span><span><kbd>Home</kbd>/<kbd>End</kbd> first / last</span><span class="by">Developed by <b>Faisal Albusaidi</b></span></div>';
     m.innerHTML = html;
     m.addEventListener('click', e => {
       const b = e.target.closest('button[data-i]');
@@ -263,6 +272,8 @@
     const k = e.key;
     if (k === 'Escape') { if (menuOpen) toggleMenu(false); else if (document.getElementById('blackout').classList.contains('on')) blackout(); return; }
     if (menuOpen && k !== 'm' && k !== 'M') return;
+    // a focused button or link keeps Enter and Space for itself
+    if ((k === 'Enter' || k === ' ') && document.activeElement && document.activeElement.closest('button, a')) return;
     switch (k) {
       case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
       case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
@@ -284,11 +295,17 @@
   }
   function blackout() { document.getElementById('blackout').classList.toggle('on'); }
 
-  let idleT;
-  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2600); }
+  // the controls hide while presenting with a mouse, and stay put on a touch screen
+  let idleT, touched = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); if (!touched) idleT = setTimeout(() => document.body.classList.add('idle'), 2600); }
 
   let tx = null, ty = null;
-  function touchStart(e) { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }
+  function touchStart(e) {
+    touched = true; wake();
+    // a second finger, the contents page, typing and drawing are not swipes
+    if (e.touches.length > 1 || e.target.closest('#menu, input, textarea, .c5-nd svg')) { tx = null; return; }
+    const t = e.touches[0]; tx = t.clientX; ty = t.clientY;
+  }
   function touchEnd(e) {
     if (tx == null) return;
     const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
@@ -302,6 +319,8 @@
     build(); fit();
     window.addEventListener('resize', fit);
     document.addEventListener('keydown', onKey);
+    // a mouse or finger click never holds focus, so Space still moves on for a presenter
+    document.addEventListener('click', e => { const a = document.activeElement; if (e.detail > 0 && a && a.closest('button')) a.blur(); });
     document.addEventListener('mousemove', wake);
     document.addEventListener('touchstart', touchStart, { passive: true });
     document.addEventListener('touchend', touchEnd, { passive: true });
@@ -313,6 +332,7 @@
     const start = parseInt((location.hash || '').replace('#', ''), 10);
     const shot = /[?&]shot/.test(location.search); // static capture mode (testing)
     if (/[?&]light/.test(location.search)) document.documentElement.dataset.theme = 'light';
+    if (/[?&]dark/.test(location.search)) document.documentElement.dataset.theme = 'dark';
     if (shot) {
       const s = document.createElement('style');
       s.textContent = '*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}#hud,#progress{display:none!important}';
@@ -400,5 +420,5 @@
     try { parent !== window && parent.postMessage({ type: 'cpl-found', index: s.index + 1, title: s.def.title, chapter: s.chapter.label }, '*'); } catch (e) { }
   }
 
-  window.Deck = { chapter, icon, qc, go, next, prev, boot, slides, chapters, scale: 1, locate, showAnswer };
+  window.Deck = { chapter, opener, icon, qc, go, next, prev, boot, slides, chapters, scale: 1, locate, showAnswer };
 })();

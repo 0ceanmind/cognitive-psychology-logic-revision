@@ -9,17 +9,13 @@
   css.textContent = `
   /* tints follow the local accent (the root tokens resolve to blue) */
   .chapter-ch5, .chapter-ch5 * { --accent-soft:color-mix(in srgb, var(--accent) 16%, transparent); --accent-line:color-mix(in srgb, var(--accent) 45%, transparent); }
-  .c5-opener { justify-content:center; }
-  .c5-opener .c5-bignum { font-size:420px; font-weight:800; letter-spacing:-.06em; line-height:.8; color:transparent; -webkit-text-stroke:3px var(--accent); position:absolute; right:110px; top:150px; opacity:.9; }
-  .c5-opener h1 { font-size:128px; max-width:1200px; }
-  .c5-topics { display:flex; flex-wrap:wrap; gap:14px; margin-top:54px; max-width:1300px; }
   .c5-ico { width:56px; height:56px; color:var(--accent); flex:none; display:inline-block; vertical-align:middle; }
   .c5-ico.sm { width:36px; height:36px; }
   .c5-ico.lg { width:76px; height:76px; }
-  .c5-lab { font-size:22px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .c5-lab { font-size:25px; font-weight:700;  color:var(--accent); }
   .chapter-ch5 svg { overflow:visible; }
-  .c5-t { font-size:24px; font-weight:650; fill:var(--text); }
-  .c5-s { font-size:22px; fill:var(--muted); }
+  .c5-t { font-size:26px; font-weight:650; fill:var(--text); }
+  .c5-s { font-size:25px; fill:var(--muted); }
 
   /* stage flow (chevrons) */
   .c5-flow { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:10px; }
@@ -27,12 +23,12 @@
   .c5-flow .st p { font-size:25px; line-height:1.3; color:var(--muted); text-align:center; margin-top:12px; padding:0 18px; opacity:.45; transition:opacity .5s, color .5s; }
   .c5-flow .st.done b { background:color-mix(in srgb, var(--accent) 26%, var(--surface)); color:var(--text); }
   .c5-flow .st.done p { opacity:1; }
-  .c5-flow .st.lit b { background:var(--accent); color:#fff; }
+  .c5-flow .st.lit b { background:var(--lit); color:var(--ink); }
   .c5-flow .st.lit p { opacity:1; color:var(--text); }
 
   /* thinking */
   .c5-think .card { padding:26px 30px 30px; }
-  .c5-think svg { width:100%; height:236px; display:block; border-radius:18px; background:var(--bg-2); }
+  .c5-think svg { width:100%; height:236px; display:block; border-radius:4px; background:var(--bg-2); }
   .c5-think h3 { margin:24px 0 8px; }
   .c5-think .ln { animation:c5scan 5s infinite; }
   @keyframes c5scan { 0%, 12% { opacity:1; } 18%, 100% { opacity:.28; } }
@@ -50,7 +46,7 @@
   @keyframes c5vd { 0%, 20% { opacity:0; } 28%, 92% { opacity:1; } 100% { opacity:0; } }
   .c5-chips { display:grid; grid-template-columns:auto 1fr; gap:14px 26px; align-items:center; margin-top:30px; }
   .c5-chips .set { display:flex; gap:12px; flex-wrap:wrap; }
-  .c5-chips .set span { padding:10px 22px; border-radius:999px; background:var(--surface-2); font-size:26px; font-weight:600; }
+  .c5-chips .set span { padding:10px 22px; border-radius:4px 7px 5px 8px; background:var(--surface-2); font-size:26px; font-weight:600; }
 
   /* problem space */
   .c5-space { display:grid; grid-template-columns:290px 1fr 290px; gap:30px; align-items:center; margin-top:26px; }
@@ -85,14 +81,14 @@
   .c5-map circle.vis { fill:var(--accent); }
   .c5-map .me { fill:var(--text); stroke:var(--accent); stroke-width:6; transition:cx .5s var(--ease), cy .5s var(--ease); }
   .c5-moves { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:7px; }
-  .c5-moves li { display:flex; gap:18px; align-items:center; padding:10px 20px; border-radius:14px; font-size:29px; color:var(--muted); transition:background .4s var(--ease), color .4s, opacity .4s; opacity:.55; }
+  .c5-moves li { display:flex; gap:18px; align-items:center; padding:10px 20px; border-radius:4px; font-size:29px; color:var(--muted); transition:background .4s var(--ease), color .4s, opacity .4s; opacity:.55; }
   .c5-moves li i { font-style:normal; font-weight:750; width:28px; color:var(--accent); }
   .c5-moves li.done { opacity:1; color:var(--text); }
-  .c5-moves li.lit { opacity:1; background:var(--accent); color:#fff; font-weight:650; }
-  .c5-moves li.lit i { color:#fff; }
+  .c5-moves li.lit { opacity:1; background:var(--lit); color:var(--ink); font-weight:650; }
+  .c5-moves li.lit i { color:var(--ink); }
   .c5-phase { display:grid; grid-template-columns:3fr 2fr 3fr; gap:12px; margin-top:18px; }
-  .c5-phase div { border-radius:16px; padding:22px 22px; font-size:28px; line-height:1.3; background:var(--surface-2); color:var(--muted); transition:background .5s var(--ease), color .5s; }
-  .c5-phase div b { display:block; font-size:21px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px; }
+  .c5-phase div { border-radius:4px; padding:22px 22px; font-size:28px; line-height:1.3; background:var(--surface-2); color:var(--muted); transition:background .5s var(--ease), color .5s; }
+  .c5-phase div b { display:block; font-size:25px;  margin-bottom:4px; }
   .c5-phase div.done { color:var(--text); }
   .c5-phase div.lit { background:var(--accent-soft); color:var(--text); box-shadow:inset 0 0 0 2px var(--accent); }
   .c5-form { font-size:92px; font-weight:800; letter-spacing:-.035em; line-height:1; }
@@ -115,8 +111,8 @@
   .c5-nd svg { flex:1; min-height:0; width:100%; cursor:crosshair; touch-action:none; }
   .c5-nd .dot, .c5-sol .dot { fill:var(--text); transition:fill .3s; }
   .c5-nd .dot.on, .c5-sol .dot.on { fill:var(--accent); }
-  .c5-nd .ln, .c5-sol .ln { stroke:var(--yellow); stroke-width:9; stroke-linecap:round; fill:none; }
-  .c5-nd .gh { stroke:var(--yellow); stroke-width:5; stroke-dasharray:4 14; stroke-linecap:round; }
+  .c5-nd .ln, .c5-sol .ln { stroke:var(--p-orange); stroke-width:9; stroke-linecap:round; fill:none; }
+  .c5-nd .gh { stroke:var(--p-orange); stroke-width:5; stroke-dasharray:4 14; stroke-linecap:round; }
 
   /* nine-dot solution */
   .c5-sol { display:grid; grid-template-columns:960px 1fr; gap:56px; flex:1; margin-top:30px; min-height:0; }
@@ -141,22 +137,14 @@
   const slides = [];
 
   /* 1: opener */
-  slides.push({
-    title: 'Chapter 5 opener', cls: 'c5-opener',
-    html: `
-      <div class="c5-bignum rise">05</div>
-      <div class="eyebrow rise">Chapter 5</div>
-      <h1 class="rise d1">Thinking and <span class="grad">reasoning</span></h1>
-      <p class="lead rise d2" style="max-width:1150px">How we search for solutions, why some answers arrive suddenly, and how to test what we believe.</p>
-      <div class="c5-topics rise d3">${['Problem space', 'Insight', 'Experience', 'Strategies', 'Analogy', 'Expertise', 'Reasoning', 'Hypothesis testing'].map(t => `<span class="pill">${t}</span>`).join('')}</div>`,
-  });
+  slides.push(Deck.opener(5, 'Thinking and reasoning', 'How we search for solutions, why some answers arrive suddenly, and how to test what we believe.',
+    ['Problem space', 'Insight', 'Experience', 'Strategies', 'Analogy', 'Expertise', 'Reasoning', 'Hypothesis testing']));
 
   /* 2: what is thinking */
   const codeW = [210, 160, 240, 130, 190];
   slides.push({
     title: 'What is thinking?',
     html: `
-      <div class="eyebrow">Definition</div>
       <h2>What is thinking?</h2>
       <p class="lead" style="max-width:1680px">The mental process of <b>working with information</b> to form concepts, solve problems, make decisions and reflect.</p>
       <div class="grid-3 c5-think stagger" style="margin-top:34px">
@@ -170,7 +158,7 @@
         <div class="card" style="--accent:var(--yellow)">
           <svg viewBox="0 0 480 250" aria-hidden="true">
             <rect x="172" y="16" width="136" height="218" rx="22" fill="none" stroke="var(--line-2)" stroke-width="4"/>
-            ${[[188, 38, -130, 10, -24], [246, 38, 120, -8, 18], [188, 96, -110, 70, 30], [188, 154, 130, 30, -16]].map((t, i) => `<rect class="tile" x="${t[0]}" y="${t[1]}" width="46" height="46" rx="11" fill="${['var(--teal)', 'var(--purple)', 'var(--green)', 'var(--orange)'][i]}" style="--x:${t[2]}px;--y:${t[3]}px;--r:${t[4]}deg"/>`).join('')}
+            ${[[188, 38, -130, 10, -24], [246, 38, 120, -8, 18], [188, 96, -110, 70, 30], [188, 154, 130, 30, -16]].map((t, i) => `<rect class="tile" x="${t[0]}" y="${t[1]}" width="46" height="46" rx="11" fill="${['var(--p-sky)', 'var(--p-lilac)', 'var(--p-green)', 'var(--p-orange)'][i]}" style="--x:${t[2]}px;--y:${t[3]}px;--r:${t[4]}deg"/>`).join('')}
             <g class="newt"><rect x="246" y="96" width="46" height="104" rx="11" fill="var(--accent)"/><path d="M269 132v32M253 148h32" stroke="#000" stroke-width="5" stroke-linecap="round"/></g>
           </svg>
           <h3>Creative thinking</h3><p>Producing new and original ideas</p><div class="ex">Designing a new app feature</div>
@@ -178,7 +166,7 @@
         <div class="card">
           <svg viewBox="0 0 480 250" aria-hidden="true">
             <rect x="70" y="24" width="290" height="202" rx="20" fill="var(--surface-2)"/>
-            ${[0, 1, 2].map(i => `<g><rect x="96" y="${56 + i * 56}" width="${[176, 206, 150][i]}" height="14" rx="7" fill="var(--muted)"/><g class="vd" style="animation-delay:${i * 1.5}s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">${i === 1 ? `<path d="M396 ${52 + i * 56}l22 22m0-22l-22 22" stroke="var(--red)"/>` : `<path d="M394 ${64 + i * 56}l10 10 20-22" stroke="var(--green)"/>`}</g></g>`).join('')}
+            ${[0, 1, 2].map(i => `<g><rect x="96" y="${56 + i * 56}" width="${[176, 206, 150][i]}" height="14" rx="7" fill="var(--muted)"/><g class="vd" style="animation-delay:${i * 1.5}s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">${i === 1 ? `<path d="M396 ${52 + i * 56}l22 22m0-22l-22 22" stroke="var(--p-pink)"/>` : `<path d="M394 ${64 + i * 56}l10 10 20-22" stroke="var(--p-green)"/>`}</g></g>`).join('')}
             <g class="lens"><circle cx="130" cy="64" r="34" fill="color-mix(in srgb, var(--accent) 22%, transparent)" stroke="var(--accent)" stroke-width="6"/><path d="M155 89l26 26" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/></g>
           </svg>
           <h3>Critical thinking</h3><p>Analysing and judging ideas and evidence</p><div class="ex">Checking if a news post is true</div>
@@ -197,7 +185,6 @@
   slides.push({
     title: 'Problem-solving and the problem space', steps: 6,
     html: `
-      <div class="eyebrow">Definition</div>
       <h2>Problem-solving and the problem space</h2>
       <p class="lead" style="max-width:1680px">The process of <b>identifying</b> a problem, <b>generating</b> solutions, <b>evaluating</b> options and <b>carrying out</b> an answer.</p>
       <div class="c5-space">
@@ -223,13 +210,13 @@
         es.forEach((l, i) => {
           const e = SE[i], on = SPATH[e[0]] === e[1] && SPATH[e[0] + 1] === e[2], found = k > 5.4;
           l.setAttribute('stroke-dashoffset', 1 - clamp(k - e[0], 0, 1));
-          l.setAttribute('stroke', found && on ? 'var(--yellow)' : 'var(--accent)');
+          l.setAttribute('stroke', found && on ? 'var(--p-orange)' : 'var(--accent)');
           l.setAttribute('stroke-width', found && on ? 8 : 3);
           l.setAttribute('opacity', found && !on ? .22 : on ? 1 : .6);
         });
         Object.keys(ns).forEach(id => {
           const [l, n] = id.split('-').map(Number), on = SPATH[l] === n && k > 5.4;
-          ns[id].setAttribute('fill', on ? 'var(--yellow)' : k >= l ? 'var(--accent)' : 'var(--surface-2)');
+          ns[id].setAttribute('fill', on ? 'var(--p-yellow)' : k >= l ? 'var(--accent)' : 'var(--surface-2)');
         });
       });
     },
@@ -237,7 +224,7 @@
   });
 
   /* ---------- Tower of Hanoi kit ---------- */
-  const PX = [180, 500, 820], DW = [130, 200, 270], DC = ['var(--accent)', 'var(--teal)', 'var(--yellow)'], DN = ['Small disc', 'Medium disc', 'Large disc'], PN = 'ABC';
+  const PX = [180, 500, 820], DW = [130, 200, 270], DC = ['var(--p-pink)', 'var(--p-sky)', 'var(--p-yellow)'], DN = ['Small disc', 'Medium disc', 'Large disc'], PN = 'ABC';
   const board = hits => `<svg class="c5-board" viewBox="0 24 1000 410" role="img" aria-label="Tower of Hanoi with pegs A, B and C">
       ${PX.map((x, i) => `${hits ? `<rect class="hit" data-peg="${i}" x="${x - 155}" y="20" width="310" height="410" rx="24"/>` : ''}<rect class="peg" x="${x - 7}" y="90" width="14" height="280" rx="7" pointer-events="none"/><text class="pl" x="${x}" y="424" text-anchor="middle" pointer-events="none">${PN[i]}</text>`).join('')}
       <rect class="peg" x="20" y="366" width="960" height="14" rx="7" pointer-events="none"/>
@@ -271,7 +258,7 @@
   slides.push({
     title: 'Try it: Tower of Hanoi',
     html: `
-      <div class="eyebrow">Problem space in action <span class="pill neutral">Tap a peg to lift, tap another to drop</span></div>
+      <div class="tip">Tap a peg to lift, tap another to drop</div>
       <h2>The Tower of Hanoi</h2>
       <div class="c5-hrow">
         <div>
@@ -287,7 +274,7 @@
             <svg class="c5-map" viewBox="0 0 600 340" aria-hidden="true" style="margin-top:10px">
               ${HEDGE.map(e => `<line data-h="${e[0]}-${e[1]}" x1="${HPOS[e[0]][0]}" y1="${HPOS[e[0]][1]}" x2="${HPOS[e[1]][0]}" y2="${HPOS[e[1]][1]}"/>`).join('')}
               ${Object.keys(HPOS).map(k => `<circle class="st" data-s="${k}" cx="${HPOS[k][0]}" cy="${HPOS[k][1]}" r="8"/>`).join('')}
-              <circle cx="540" cy="290" r="18" fill="none" stroke="var(--yellow)" stroke-width="5"/>
+              <circle cx="540" cy="290" r="18" fill="none" stroke="var(--p-orange)" stroke-width="5"/>
               <circle class="me" r="13" cx="60" cy="290"/>
               <text class="c5-t" x="60" y="336" text-anchor="middle">Initial state</text><text class="c5-t" x="540" y="336" text-anchor="middle" style="fill:var(--yellow)">Goal state</text>
             </svg>
@@ -337,7 +324,7 @@
   slides.push({
     title: 'Tower of Hanoi: 7 moves', steps: 7,
     html: `
-      <div class="eyebrow">Solution <span class="pill neutral">Press → for each move</span></div>
+      <div class="tip">Press Next for each move</div>
       <h2>Tower of Hanoi: solution in 7 moves</h2>
       <div class="c5-hrow">
         <div>
@@ -379,14 +366,13 @@
   slides.push({
     title: 'The Gestalt approach: insight',
     html: `
-      <div class="eyebrow">Gestalt psychology</div>
       <h2>The Gestalt approach: insight</h2>
       <p class="lead" style="max-width:1680px">Problem-solving is not only slow trial and error. It often needs a <b>new way of seeing the whole problem</b>, which produces a sudden "aha!" moment called <b>insight</b>.</p>
       <div class="c5-ges">
         <div class="col stagger" style="gap:14px">
-          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true">${[0, 1, 2, 3].map(i => `<rect class="q" x="${8 + i * 48}" y="43" width="40" height="40" rx="9" fill="${i % 2 ? 'var(--teal)' : 'var(--accent)'}" style="--x:${[48, 48, -48, -48][i]}px;--y:${[-24, -24, 24, 24][i]}px"/>`).join('')}</svg><div><h3>Restructuring</h3><p>Change how the problem is represented in the mind</p></div></div>
-          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M8 116H194" stroke="var(--line-2)" stroke-width="3"/><path class="jump" pathLength="1" d="M8 106 L110 102 L122 18 L192 16" fill="none" stroke="var(--yellow)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h3>Insight</h3><p>The solution appears suddenly and all at once</p></div></div>
-          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true"><g transform="translate(64 2) scale(3)" fill="none" stroke="var(--line-2)" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></g><g class="glow" transform="translate(64 2) scale(3)"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z" fill="var(--yellow)"/></g><rect x="20" y="104" width="160" height="10" rx="5" fill="var(--surface-2)"/><rect class="rest" x="20" y="104" width="160" height="10" rx="5" fill="var(--accent)"/></svg><div><h3>Incubation</h3><p>A break from the problem can help the answer appear</p></div></div>
+          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true">${[0, 1, 2, 3].map(i => `<rect class="q" x="${8 + i * 48}" y="43" width="40" height="40" rx="9" fill="${i % 2 ? 'var(--p-sky)' : 'var(--accent)'}" style="--x:${[48, 48, -48, -48][i]}px;--y:${[-24, -24, 24, 24][i]}px"/>`).join('')}</svg><div><h3>Restructuring</h3><p>Change how the problem is represented in the mind</p></div></div>
+          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M8 116H194" stroke="var(--line-2)" stroke-width="3"/><path class="jump" pathLength="1" d="M8 106 L110 102 L122 18 L192 16" fill="none" stroke="var(--p-orange)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h3>Insight</h3><p>The solution appears suddenly and all at once</p></div></div>
+          <div class="card c5-gi"><svg viewBox="0 0 200 126" aria-hidden="true"><g transform="translate(64 2) scale(3)" fill="none" stroke="var(--line-2)" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></g><g class="glow" transform="translate(64 2) scale(3)"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z" fill="var(--p-yellow)"/></g><rect x="20" y="104" width="160" height="10" rx="5" fill="var(--surface-2)"/><rect class="rest" x="20" y="104" width="160" height="10" rx="5" fill="var(--accent)"/></svg><div><h3>Incubation</h3><p>A break from the problem can help the answer appear</p></div></div>
         </div>
         <div class="card c5-nd">
           <div class="row" style="justify-content:space-between;gap:16px"><div><h3 style="font-size:36px;margin:0">Try it: the nine-dot problem</h3><p style="font-size:25px;margin-top:6px">Join all 9 dots with 4 straight lines, without lifting your pen or retracing.</p></div><button class="btn sm c5-re">Restart</button></div>
@@ -426,7 +412,7 @@
   slides.push({
     title: 'Nine-dot problem: solution', steps: 4,
     html: `
-      <div class="eyebrow">Solution <span class="pill neutral">Press → for each line</span></div>
+      <div class="tip">Press Next for each line</div>
       <h2>Nine-dot problem: the four-line solution</h2>
       <div class="c5-sol">
         <div class="card stage"><svg viewBox="60 30 640 480" aria-hidden="true">
@@ -478,7 +464,7 @@
   .c5-ana svg { width:100%; height:256px; display:block; }
   .c5-ana .ed { stroke:var(--line); stroke-width:4; transition:stroke .6s, stroke-width .6s; }
   .c5-ana.s1 .ed { stroke:var(--text); stroke-width:6; }
-  .c5-ana .mp { fill:none; stroke:var(--yellow); stroke-width:3.5; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s var(--ease-io), opacity .6s; }
+  .c5-ana .mp { fill:none; stroke:var(--p-orange); stroke-width:3.5; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s var(--ease-io), opacity .6s; }
   .c5-ana.s2 .mp { stroke-dashoffset:0; }
   .c5-ana.s3 .mp { opacity:.18; }
   .c5-ana .so { stroke:var(--green); stroke-width:13; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
@@ -489,13 +475,13 @@
   .c5-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:22px; }
   .c5-3 .card { padding:12px 30px; opacity:.5; }
   .c5-3 .card h3 { font-size:36px; margin-bottom:6px; }
-  .c5-3 .card.lit { opacity:1; border-color:var(--accent); background:var(--accent-soft); }
+  .c5-3 .card.lit { opacity:1; background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c5-3 .card.done { opacity:1; }
 
   /* expertise */
   .c5-ext { margin-top:40px; flex:1; min-height:0; }
   .c5-ext .card { padding:24px 26px 30px; display:flex; flex-direction:column; }
-  .c5-ext svg { width:100%; height:322px; flex:none; display:block; border-radius:18px; background:var(--bg-2); margin-bottom:24px; }
+  .c5-ext svg { width:100%; height:322px; flex:none; display:block; border-radius:4px; background:var(--bg-2); margin-bottom:24px; }
   .c5-ext .card h3 { font-size:36px; }
   .c5-ext .mv { animation:c5mv 6s var(--ease-io) infinite; }
   @keyframes c5mv { 0%, 22% { transform:translate(var(--x), var(--y)); } 48%, 90% { transform:none; } 100% { transform:translate(var(--x), var(--y)); } }
@@ -526,14 +512,13 @@
   slides.push({
     title: 'Experience: help or hindrance?',
     html: `
-      <div class="eyebrow">The role of experience</div>
       <h2>Experience: help or hindrance?</h2>
       <div class="c5-exp">
         <div class="card help">
           <svg viewBox="0 0 500 360" aria-hidden="true">
-            ${[0, 1, 2].map(i => `<g transform="translate(330 ${30 + i * 108})"><rect width="150" height="88" rx="18" fill="var(--surface-2)" stroke="${i === 1 ? 'var(--green)' : 'var(--line-2)'}" stroke-width="${i === 1 ? 5 : 2}"/>${['<circle cx="75" cy="44" r="22" fill="var(--muted)"/>', '<path d="M75 18l28 50H47z" fill="var(--green)"/>', '<rect x="54" y="23" width="42" height="42" rx="6" fill="var(--muted)"/>'][i]}</g>`).join('')}
-            <path d="M70 138l34 62H36z" fill="var(--green)"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="2.4s" repeatCount="indefinite" additive="sum"/></path>
-            <path d="M128 174H318" stroke="var(--green)" stroke-width="6" class="flow-dash"/>
+            ${[0, 1, 2].map(i => `<g transform="translate(330 ${30 + i * 108})"><rect width="150" height="88" rx="18" fill="var(--surface-2)" stroke="${i === 1 ? 'var(--green)' : 'var(--line-2)'}" stroke-width="${i === 1 ? 5 : 2}"/>${['<circle cx="75" cy="44" r="22" fill="var(--muted)"/>', '<path d="M75 18l28 50H47z" fill="var(--p-green)"/>', '<rect x="54" y="23" width="42" height="42" rx="6" fill="var(--muted)"/>'][i]}</g>`).join('')}
+            <path d="M70 138l34 62H36z" fill="var(--p-green)"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="2.4s" repeatCount="indefinite" additive="sum"/></path>
+            <path d="M128 174H318" stroke="var(--p-green)" stroke-width="6" class="flow-dash"/>
             <text class="c5-s" x="70" y="240" text-anchor="middle">new problem</text><text class="c5-s" x="405" y="18" text-anchor="middle">prior knowledge</text>
           </svg>
           <h3>Experience helps</h3><p>Prior knowledge lets us solve <b style="color:var(--text)">familiar problems fast</b> and spot <b style="color:var(--text)">useful analogies</b>. Experts rely on this.</p>
@@ -541,17 +526,17 @@
         <div class="card hind" data-step="1">
           <svg viewBox="0 0 500 360" aria-hidden="true">
             <path id="c5old" d="M50 290 C 50 60, 190 40, 200 170 S 330 330, 350 180 S 420 60, 450 90" fill="none" stroke="var(--surface-2)" stroke-width="44" stroke-linecap="round"/>
-            <path d="M50 290 C 50 60, 190 40, 200 170 S 330 330, 350 180 S 420 60, 450 90" fill="none" stroke="var(--red)" stroke-width="3" opacity=".6"/>
-            <path d="M50 290 L450 90" stroke="var(--green)" stroke-width="5" stroke-dasharray="6 16" stroke-linecap="round"/>
+            <path d="M50 290 C 50 60, 190 40, 200 170 S 330 330, 350 180 S 420 60, 450 90" fill="none" stroke="var(--p-pink)" stroke-width="3" opacity=".6"/>
+            <path d="M50 290 L450 90" stroke="var(--p-green)" stroke-width="5" stroke-dasharray="6 16" stroke-linecap="round"/>
             <circle cx="50" cy="290" r="16" fill="var(--text)"/><circle cx="450" cy="90" r="16" fill="none" stroke="var(--text)" stroke-width="6"/>
-            ${[0, 1.5, 3].map(b => `<circle r="14" fill="var(--red)"><animateMotion dur="4.5s" begin="${-b}s" repeatCount="indefinite" path="M50 290 C 50 60, 190 40, 200 170 S 330 330, 350 180 S 420 60, 450 90"/></circle>`).join('')}
+            ${[0, 1.5, 3].map(b => `<circle r="14" fill="var(--p-pink)"><animateMotion dur="4.5s" begin="${-b}s" repeatCount="indefinite" path="M50 290 C 50 60, 190 40, 200 170 S 330 330, 350 180 S 420 60, 450 90"/></circle>`).join('')}
             <text class="c5-s" x="120" y="40" text-anchor="middle" style="fill:var(--red)">old method</text><text class="c5-s" x="130" y="330" style="fill:var(--green)">another route</text>
           </svg>
           <h3>Trap 1: mental set</h3><p>Repeating an <b style="color:var(--text)">old method</b> even when it is unsuitable.</p>
         </div>
         <div class="card hind" data-step="2">
           <svg viewBox="0 0 500 360" aria-hidden="true">
-            ${[0, 1, 2, 3, 4, 5].map(i => { const a = -Math.PI / 2 + i * Math.PI / 3, x = 250 + Math.cos(a) * 138, y = 184 + Math.sin(a) * 138; return `<g><line x1="${250 + Math.cos(a) * 56}" y1="${184 + Math.sin(a) * 56}" x2="${250 + Math.cos(a) * 108}" y2="${184 + Math.sin(a) * 108}" stroke="${i ? 'var(--line-2)' : 'var(--red)'}" stroke-width="${i ? 3 : 8}" ${i ? 'stroke-dasharray="5 10"' : ''} stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="26" fill="${i ? 'transparent' : 'var(--red)'}" stroke="${i ? 'var(--line-2)' : 'var(--red)'}" stroke-width="3" ${i ? 'stroke-dasharray="5 8"' : 'class="pulse"'}/></g>`; }).join('')}
+            ${[0, 1, 2, 3, 4, 5].map(i => { const a = -Math.PI / 2 + i * Math.PI / 3, x = 250 + Math.cos(a) * 138, y = 184 + Math.sin(a) * 138; return `<g><line x1="${250 + Math.cos(a) * 56}" y1="${184 + Math.sin(a) * 56}" x2="${250 + Math.cos(a) * 108}" y2="${184 + Math.sin(a) * 108}" stroke="${i ? 'var(--line-2)' : 'var(--p-pink)'}" stroke-width="${i ? 3 : 8}" ${i ? 'stroke-dasharray="5 10"' : ''} stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="26" fill="${i ? 'transparent' : 'var(--p-pink)'}" stroke="${i ? 'var(--line-2)' : 'var(--p-pink)'}" stroke-width="3" ${i ? 'stroke-dasharray="5 8"' : 'class="pulse"'}/></g>`; }).join('')}
             <g transform="translate(206 140) scale(3.7)" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.5" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></g>
             <text class="c5-s" x="290" y="38" style="fill:var(--red)">usual function</text><text class="c5-s" x="250" y="372" text-anchor="middle">other uses go unseen</text>
           </svg>
@@ -589,7 +574,7 @@
     // sorting a list, one fixed step after another
     (g, t, C) => {
       const T = 330, i = Math.min(SORT.length - 1, Math.floor((t % (T * (SORT.length + 7))) / T)), [a, j] = SORT[i], done = i === SORT.length - 1;
-      a.forEach((v, k) => { g.fillStyle = done ? C.green : k === j || k === j + 1 ? C.accent : C.surface3; rr(g, 120 + k * 136, 290 - v * 34, 104, v * 34, 12); g.fill(); g.fillStyle = done || k === j || k === j + 1 ? '#fff' : C.text; g.font = '700 26px InterVar, sans-serif'; g.textAlign = 'center'; g.fillText(v, 172 + k * 136, 280); });
+      a.forEach((v, k) => { g.fillStyle = done ? C.green : k === j || k === j + 1 ? C.accent : C.surface3; rr(g, 120 + k * 136, 290 - v * 34, 104, v * 34, 12); g.fill(); g.fillStyle = done || k === j || k === j + 1 ? '#fff' : C.text; g.font = '700 26px "Atkinson Next", sans-serif'; g.textAlign = 'center'; g.fillText(v, 172 + k * 136, 280); });
       return done ? 'Sorted, guaranteed' : 'Step ' + i + ': compare, swap if needed';
     },
     // shortcut: straight for the goal, most of the space unexplored
@@ -614,14 +599,14 @@
   slides.push({
     title: 'Problem-solving strategies', steps: 3,
     html: `
-      <div class="eyebrow">Four ways to solve <span class="pill neutral">Tap a row to watch it work</span></div>
+      <div class="tip">Tap a row to watch it work</div>
       <h2>Problem-solving strategies</h2>
       <table class="tbl clickrows c5-str" style="margin-top:28px"><thead><tr><th>Strategy</th><th>What it is</th><th>Strength</th><th>Weakness</th><th>Example</th></tr></thead>
         <tbody>${STR.map((r, i) => `<tr data-r="${i}">${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
       <div class="c5-demo">
         <div class="card"><canvas width="1180" height="320" aria-hidden="true"></canvas></div>
-        <div class="col" style="justify-content:center;gap:18px"><span class="c5-lab c5-dn"></span><div class="c5-dc" style="font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15;min-height:94px"></div>
-          <p style="font-size:26px;color:var(--muted)"><b class="accent">Algorithms</b> suit computers; <b class="accent">heuristics</b> suit people and many AI systems facing huge problem spaces.</p></div>
+        <div class="col" style="justify-content:center;gap:18px"><span class="c5-lab c5-dn" style="order:1"></span><div class="c5-dc" style="font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15;min-height:94px"></div>
+          <p style="order:2;font-size:26px;color:var(--muted)"><b class="accent">Algorithms</b> suit computers; <b class="accent">heuristics</b> suit people and many AI systems facing huge problem spaces.</p></div>
       </div>`,
     src: 'Ch5 · Problem-solving strategies',
     enter(c) {
@@ -632,7 +617,7 @@
       c.loop(t => {
         if (c.data.t0 == null) c.data.t0 = t;
         const s = getComputedStyle(c.el), v = n => s.getPropertyValue(n).trim(), light = document.documentElement.dataset.theme === 'light';
-        const C = { accent: v('--rose'), green: v('--green'), red: v('--red'), yellow: v('--yellow'), text: v('--text'), muted: v('--muted'), surface2: v('--surface-2'), surface3: light ? '#c9c9d1' : '#3a3a42', bg: v('--surface') };
+        const C = { accent: v('--rose'), green: v('--green'), red: v('--red'), yellow: v('--p-orange'), text: v('--text'), muted: v('--muted'), surface2: v('--ground'), surface3: light ? '#c9d2e6' : '#8a5570', bg: v('--surface') };
         g.clearRect(0, 0, 1180, 320);
         const txt = DEMO[c.data.k](g, SHOT ? 4400 : t - c.data.t0, C);
         if (txt !== last) cap.textContent = last = txt;
@@ -648,7 +633,6 @@
   slides.push({
     title: 'Analogical problem solving', steps: 3,
     html: `
-      <div class="eyebrow">Learning from a past solution</div>
       <h2>Analogical problem solving</h2>
       <p class="lead" style="max-width:1680px">Solves a <b>new problem (the target)</b> by using the solution to a <b>similar past problem (the source)</b>. The two share a <b>deep structure</b>, even if they look different.</p>
       <div class="card c5-ana">
@@ -657,7 +641,7 @@
           ${GS.map((e, i) => `<line class="so" pathLength="1" x1="${GA[e[0]][0]}" y1="${GA[e[0]][1]}" x2="${GA[e[1]][0]}" y2="${GA[e[1]][1]}"/><line class="so tg" style="transition-delay:${.3 + i * .5}s" pathLength="1" x1="${GB[e[0]][0]}" y1="${GB[e[0]][1]}" x2="${GB[e[1]][0]}" y2="${GB[e[1]][1]}"/>`).join('')}
           ${GA.map((p, i) => `<path class="mp" pathLength="1" style="transition-delay:${i * .14}s" d="M${p[0]} ${p[1]} C ${p[0] + 260} ${p[1] - 130}, ${GB[i][0] - 260} ${GB[i][1] - 130}, ${GB[i][0]} ${GB[i][1]}"/>`).join('')}
           ${GA.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="27" fill="var(--accent)"/>`).join('')}
-          ${GB.map((p, i) => `<rect x="${p[0] - 25}" y="${p[1] - 25}" width="50" height="50" rx="8" fill="var(--teal)" transform="rotate(${i * 17} ${p[0]} ${p[1]})"/>`).join('')}
+          ${GB.map((p, i) => `<rect x="${p[0] - 25}" y="${p[1] - 25}" width="50" height="50" rx="8" fill="var(--p-sky)" transform="rotate(${i * 17} ${p[0]} ${p[1]})"/>`).join('')}
           <text class="c5-t" x="320" y="376" text-anchor="middle" style="font-size:28px">Source problem: solved before</text><text class="c5-t" x="1360" y="376" text-anchor="middle" style="font-size:28px">Target problem: new, unsolved</text>
           <text class="c5-t nt" x="836" y="196" text-anchor="middle" style="font-size:30px;fill:var(--yellow)">same structure!</text>
         </svg>
@@ -676,20 +660,19 @@
   slides.push({
     title: 'Expertise in problem-solving',
     html: `
-      <div class="eyebrow">Definition</div>
       <h2>Expertise in problem-solving</h2>
       <p class="lead" style="max-width:1680px">A <b>high level of knowledge and skill</b> that lets a person solve problems in <b>one area</b> faster and more accurately than a novice.</p>
       <div class="grid-4 c5-ext stagger">
         <div class="card"><svg viewBox="0 0 300 270" aria-hidden="true">
-            <g class="da">${[[60, 70, 'var(--accent)'], [150, 50, 'var(--teal)'], [235, 90, 'var(--yellow)'], [80, 190, 'var(--green)'], [170, 150, 'var(--orange)'], [235, 205, 'var(--purple)']].map((p, i) => i % 2 ? `<rect x="${p[0] - 24}" y="${p[1] - 24}" width="48" height="48" rx="10" fill="${p[2]}" transform="rotate(${i * 13} ${p[0]} ${p[1]})"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${p[2]}"/>`).join('')}</g>
+            <g class="da">${[[60, 70, 'var(--accent)'], [150, 50, 'var(--p-sky)'], [235, 90, 'var(--p-yellow)'], [80, 190, 'var(--p-green)'], [170, 150, 'var(--p-orange)'], [235, 205, 'var(--p-lilac)']].map((p, i) => i % 2 ? `<rect x="${p[0] - 24}" y="${p[1] - 24}" width="48" height="48" rx="10" fill="${p[2]}" transform="rotate(${i * 13} ${p[0]} ${p[1]})"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${p[2]}"/>`).join('')}</g>
             <g class="ap"><path d="M60 70L150 50L235 90L235 205L170 150L80 190Z" fill="none" stroke="var(--text)" stroke-width="7" stroke-linejoin="round"/><path d="M60 70L170 150M150 50L170 150M235 90L170 150" stroke="var(--text)" stroke-width="7"/></g></svg>
           <h3>Better representation</h3><p>See deep principles, not surface features</p></div>
         <div class="card"><svg viewBox="0 0 300 270" aria-hidden="true">
             ${cl.map((p, k) => `<circle class="ap" cx="${p[0]}" cy="${p[1]}" r="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="4"/>${[[-18, -16], [18, -14], [-14, 18], [20, 18]].map((d, i) => { const n = k * 4 + i, gx = 45 + (n % 4) * 70, gy = 60 + Math.floor(n / 4) * 75; return `<circle class="mv" cx="${p[0] + d[0]}" cy="${p[1] + d[1]}" r="12" fill="${['var(--yellow)', 'var(--teal)', 'var(--green)'][k]}" style="--x:${gx - p[0] - d[0]}px;--y:${gy - p[1] - d[1]}px"/>`; }).join('')}`).join('')}</svg>
           <h3>Chunking</h3><p>Group information into large meaningful chunks</p></div>
         <div class="card"><svg viewBox="0 0 300 270" aria-hidden="true">
-            <g fill="none" stroke="var(--teal)" stroke-width="12"><circle cx="110" cy="92" r="42" stroke-dasharray="22 11"><animateTransform attributeName="transform" type="rotate" from="0 110 92" to="360 110 92" dur="5s" repeatCount="indefinite"/></circle><circle cx="196" cy="126" r="30" stroke-dasharray="15.7 7.85"><animateTransform attributeName="transform" type="rotate" from="360 196 126" to="0 196 126" dur="3.6s" repeatCount="indefinite"/></circle></g>
-            <text class="c5-s" x="30" y="204" style="font-size:20px">working memory load</text><rect x="30" y="216" width="240" height="22" rx="11" fill="var(--surface-2)"/><rect class="ld" x="30" y="216" width="240" height="22" rx="11" fill="var(--accent)"/></svg>
+            <g fill="none" stroke="var(--p-blue)" stroke-width="12"><circle cx="110" cy="92" r="42" stroke-dasharray="22 11"><animateTransform attributeName="transform" type="rotate" from="0 110 92" to="360 110 92" dur="5s" repeatCount="indefinite"/></circle><circle cx="196" cy="126" r="30" stroke-dasharray="15.7 7.85"><animateTransform attributeName="transform" type="rotate" from="360 196 126" to="0 196 126" dur="3.6s" repeatCount="indefinite"/></circle></g>
+            <text class="c5-s" x="30" y="204" style="font-size:25px">working memory load</text><rect x="30" y="216" width="240" height="22" rx="11" fill="var(--surface-2)"/><rect class="ld" x="30" y="216" width="240" height="22" rx="11" fill="var(--accent)"/></svg>
           <h3>Automaticity</h3><p>Routine steps run without effort, freeing working memory</p></div>
         <div class="card"><svg viewBox="0 0 300 270" aria-hidden="true">
             ${[58, 66, 200, 52, 62].map((h, i) => `<rect ${i === 2 ? 'class="gr"' : ''} x="${32 + i * 50}" y="${236 - h}" width="36" height="${h}" rx="9" fill="${i === 2 ? 'var(--accent)' : 'var(--line-2)'}"/>`).join('')}<path d="M22 238H278" stroke="var(--line-2)" stroke-width="3"/></svg>
@@ -706,10 +689,10 @@
       `<path d="M14 70L84 70L84 24Z" fill="${A}"/><path d="M118 70L196 70L196 34Z" fill="${A}" opacity=".6"/>`,
       `<circle cx="50" cy="42" r="26" fill="none" stroke="${G}" stroke-width="5"/><rect x="136" y="16" width="52" height="52" rx="8" fill="none" stroke="${G}" stroke-width="5"/><path d="M76 42H136" stroke="${G}" stroke-width="6" class="flow-dash"/>`],
     ['Time spent', 'Rushes into solving', 'Spends longer understanding the problem first',
-      `<rect x="6" y="28" width="26" height="28" rx="8" fill="var(--teal)"/><rect x="36" y="28" width="168" height="28" rx="8" fill="${A}"/><text x="120" y="49" text-anchor="middle" font-size="19" font-weight="750" fill="#111">solve</text>`,
-      `<rect x="6" y="28" width="120" height="28" rx="8" fill="var(--teal)"/><rect x="130" y="28" width="56" height="28" rx="8" fill="${G}"/><text x="66" y="49" text-anchor="middle" font-size="19" font-weight="750" fill="#111">understand</text><text x="158" y="49" text-anchor="middle" font-size="19" font-weight="750" fill="#111">solve</text>`],
+      `<rect x="4" y="23" width="26" height="38" rx="4" fill="var(--p-sky)"/><rect x="34" y="23" width="172" height="38" rx="4" fill="${A}"/><text x="120" y="50" text-anchor="middle" font-size="25" font-weight="750" fill="var(--on-accent)">solve</text>`,
+      `<rect x="0" y="23" width="138" height="38" rx="4" fill="var(--p-sky)"/><rect x="141" y="23" width="69" height="38" rx="4" fill="${G}"/><text x="69" y="50" text-anchor="middle" font-size="25" font-weight="750" fill="var(--ink)">understand</text><text x="175" y="50" text-anchor="middle" font-size="25" font-weight="750" fill="var(--on-accent)">solve</text>`],
     ['Direction', 'Works backward from the question', 'Works forward from known principles',
-      `<circle cx="188" cy="42" r="13" fill="var(--yellow)"/><path d="M166 42H30" stroke="${A}" stroke-width="7" class="flow-dash"/><path d="M42 24L22 42l20 18" fill="none" stroke="${A}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<circle cx="188" cy="42" r="13" fill="var(--p-yellow)"/><path d="M166 42H30" stroke="${A}" stroke-width="7" class="flow-dash"/><path d="M42 24L22 42l20 18" fill="none" stroke="${A}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
       `<circle cx="20" cy="42" r="13" fill="${G}"/><path d="M42 42H172" stroke="${G}" stroke-width="7" class="flow-dash"/><path d="M166 24l20 18-20 18" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
     ['Memory use', 'Holds many separate details', 'Holds a few large chunks',
       Array.from({ length: 21 }, (_, i) => `<circle cx="${18 + (i % 7) * 29}" cy="${18 + Math.floor(i / 7) * 25}" r="7" fill="${A}"/>`).join(''),
@@ -721,7 +704,6 @@
   slides.push({
     title: 'How experts and novices differ',
     html: `
-      <div class="eyebrow">Side by side</div>
       <h2>How experts and novices differ</h2>
       <table class="tbl c5-ne"><thead><tr><th></th><th>Novice</th><th class="ex">Expert</th></tr></thead><tbody>
         ${NE.map(r => `<tr><td>${r[0]}</td><td><div class="r"><svg viewBox="0 0 210 84" aria-hidden="true">${r[3]}</svg><span>${r[1]}</span></div></td><td class="ex"><div class="r"><svg viewBox="0 0 210 84" aria-hidden="true">${r[4]}</svg><span>${r[2]}</span></div></td></tr>`).join('')}
@@ -736,12 +718,12 @@
   .c5-rea { margin-top:26px; }
   .c5-rea .card { padding:20px 28px 22px; }
   .c5-rea .card p { line-height:1.35; }
-  .c5-rea svg { width:100%; height:190px; display:block; border-radius:18px; background:var(--bg-2); margin-bottom:16px; }
+  .c5-rea svg { width:100%; height:190px; display:block; border-radius:4px; background:var(--bg-2); margin-bottom:16px; }
   .c5-rea .card p b { color:var(--text); display:block; margin-bottom:6px; }
   .c5-syl { display:grid; grid-template-columns:auto 1fr 44px 1fr 44px 1fr; gap:16px; align-items:center; margin-top:18px; }
-  .c5-syl div { padding:12px 20px; border-radius:16px; background:var(--surface); border:1px solid var(--line); font-size:25px; line-height:1.3; }
-  .c5-syl div b { display:block; font-size:21px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-bottom:4px; }
-  .c5-syl div.end { background:var(--accent-soft); border-color:var(--accent); }
+  .c5-syl div { padding:12px 20px; border-radius:4px; background:var(--surface); font-size:25px; line-height:1.3; }
+  .c5-syl div b { display:block; font-size:25px;  color:var(--teal); margin-bottom:4px; }
+  .c5-syl div.end { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c5-syl div.end b { color:var(--accent); }
   .c5-syl svg { width:40px; height:40px; color:var(--teal); }
 
@@ -753,7 +735,7 @@
   .c5-arg .asks { display:flex; flex-direction:column; gap:10px; margin-top:22px; }
   .c5-arg .asks div { display:flex; gap:16px; align-items:center; font-size:29px; color:var(--text); }
   .c5-gauge { width:100%; height:230px; display:block; }
-  .c5-gauge .nee { transform-origin:200px 200px; transition:transform 1.1s cubic-bezier(.3, 1.3, .5, 1); }
+  .c5-gauge .nee { transform-origin:200px 200px; transition:transform 1.1s cubic-bezier(.16, 1, .3, 1); }
 
   /* hypothesis testing */
   .c5-chart { width:100%; height:100%; display:block; }
@@ -762,7 +744,7 @@
   .c5-lens { display:grid; grid-template-columns:560px 1fr; gap:32px; flex:1; margin-top:36px; min-height:0; }
   .c5-lens .card.err { --accent:var(--red); padding:26px 30px; cursor:pointer; flex:1; display:flex; flex-direction:column; justify-content:center; }
   .c5-lens .card.err h3 { font-size:38px; }
-  .c5-lens .card.err.lit { background:var(--accent-soft); border-color:var(--accent); }
+  .c5-lens .card.err.lit { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c5-verd { font-size:34px; font-weight:700; letter-spacing:-.015em; text-align:center; min-height:46px; }
 
   /* Popper */
@@ -777,6 +759,7 @@
 
   /* formal */
   .c5-hyp { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px; }
+  .c5-hyp .h0.out { box-shadow:none; } .c5-hyp .h0.out::before { opacity:.45; } .c5-hyp .h0.out h3 { text-decoration:line-through; text-decoration-thickness:4px; }
   .c5-hyp .card { padding:14px 30px; transition:opacity .5s, border-color .4s, background .4s; }
   .c5-hyp .card h3 { font-size:34px; margin-bottom:4px; }
   .c5-hyp .card p { font-size:28px; color:var(--text); }
@@ -785,7 +768,7 @@
   .c5-for .plot svg { width:100%; flex:1; min-height:0; }
   .c5-for input { width:100%; accent-color:var(--accent); height:30px; }
   .c5-for .stp { display:flex; flex-direction:column; gap:12px; justify-content:space-between; }
-  .c5-for .stp div { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6px 24px; border-radius:18px; background:var(--surface); border:1px solid var(--line); font-size:26px; line-height:1.3; color:var(--muted); transition:background .4s, border-color .4s; }
+  .c5-for .stp div { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6px 24px; border-radius:4px; background:var(--surface); font-size:26px; line-height:1.3; color:var(--muted); transition:background .4s, border-color .4s; }
   .c5-for .stp div b { font-size:30px; color:var(--text); }
 
   /* summary */
@@ -795,22 +778,20 @@
 
   /* true or false */
   .c5-tf-list { display:flex; flex-direction:column; gap:12px; }
-  .c5-tf { display:grid; grid-template-columns:1fr 480px; gap:24px; align-items:center; padding:17px 30px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); cursor:pointer; transition:border-color .45s var(--ease); }
+  .c5-tf { display:grid; grid-template-columns:1fr 480px; gap:24px; align-items:center; padding:17px 30px; border-radius:var(--r); background:var(--surface); cursor:pointer; transition:border-color .45s var(--ease); }
   .c5-tf p { font-size:31px; }
   .c5-tf .ans { font-size:30px; font-weight:750; text-align:right; opacity:0; transform:translateX(20px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
-  .c5-tf .ans div { font-size:23px; font-weight:500; color:var(--muted); margin-top:4px; }
+  .c5-tf .ans div { font-size:25px; font-weight:500; color:var(--muted); margin-top:4px; }
   .c5-tf.show .ans { opacity:1; transform:none; }
-  .c5-tf.show.t { border-color:var(--green); } .c5-tf.show.t .ans { color:var(--green); }
-  .c5-tf.show.f { border-color:var(--red); } .c5-tf.show.f .ans { color:var(--red); }
 
   /* review */
   .c5-rev { display:grid; grid-template-columns:1040px 1fr; gap:34px; flex:1; margin-top:34px; min-height:0; }
   .c5-qs { display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(6, 1fr); gap:12px 16px; }
-  .c5-qs button { appearance:none; font-family:inherit; text-align:left; display:flex; gap:16px; align-items:center; padding:6px 18px; border-radius:18px; border:1.5px solid var(--line); background:var(--surface); color:var(--text); font-size:24px; line-height:1.2; font-weight:520; cursor:pointer; transition:background .35s, border-color .35s; }
-  .c5-qs button:hover { border-color:var(--line-2); }
+  .c5-qs button { appearance:none; font-family:inherit; text-align:left; display:flex; gap:16px; align-items:center; padding:6px 18px; border-radius:4px; background:var(--surface); color:var(--text); font-size:26px; line-height:1.2; font-weight:520; cursor:pointer; transition:background .35s, border-color .35s; }
+  .c5-qs button:hover { transform:translateX(6px); }
   .c5-qs button i { font-style:normal; font-weight:800; color:var(--accent); width:34px; flex:none; font-variant-numeric:tabular-nums; }
   .c5-qs button.seen i { color:var(--green); }
-  .c5-qs button.sel { background:var(--accent-soft); border-color:var(--accent); }
+  .c5-qs button.sel { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c5-ansp { padding:40px 42px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
   .c5-ansp .q { font-size:38px; font-weight:700; line-height:1.18; letter-spacing:-.02em; color:var(--text); }
   .c5-ansp .a { font-size:32px; line-height:1.42; color:var(--text); }
@@ -822,12 +803,11 @@
   slides.push({
     title: 'What is reasoning?',
     html: `
-      <div class="eyebrow">Definition</div>
       <h2>What is reasoning?</h2>
       <p class="lead" style="max-width:1680px">The cognitive process of <b>drawing conclusions</b> and <b>making inferences</b> from available information.</p>
       <div class="grid-3 c5-rea stagger">
         <div class="card" style="--accent:var(--teal)">
-          <svg viewBox="0 0 480 240" aria-hidden="true"><rect x="60" y="24" width="360" height="56" rx="16" fill="var(--accent)"/><text x="240" y="60" text-anchor="middle" font-size="24" font-weight="750" fill="#06202b">general rule</text>
+          <svg viewBox="0 0 480 240" aria-hidden="true"><rect x="60" y="24" width="360" height="56" rx="16" fill="var(--p-sky)"/><text x="240" y="60" text-anchor="middle" font-size="24" font-weight="750" fill="var(--ink)">general rule</text>
             <path d="M80 88L222 178M400 88L258 178" stroke="var(--accent)" stroke-width="4" opacity=".5"/>${[0, 1, 2, 3, 4, 5].map(i => `<circle r="8" fill="var(--accent)"><animateMotion dur="2.4s" begin="${-i * .4}s" repeatCount="indefinite" path="M${110 + i * 52} 90L240 186"/></circle>`).join('')}
             <circle cx="240" cy="196" r="20" fill="var(--text)"/><text class="c5-s" x="276" y="204">specific conclusion</text></svg>
           <h3>Deductive reasoning</h3><p><b>From general rules to a specific conclusion</b>If the premises are true, the conclusion must be true</p>
@@ -839,7 +819,7 @@
         </div>
         <div class="card">
           <svg viewBox="0 0 480 240" aria-hidden="true"><path d="M240 60V206M190 208H290" stroke="var(--line-2)" stroke-width="8" stroke-linecap="round"/>
-            <g><animateTransform attributeName="transform" type="rotate" values="-9 240 62;7 240 62;-4 240 62;10 240 62;-9 240 62" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/><path d="M96 62H384" stroke="var(--text)" stroke-width="7" stroke-linecap="round"/><path d="M96 62l-44 70h88zM384 62l-44 70h88z" fill="none" stroke="var(--line-2)" stroke-width="3"/><path d="M50 132h92a46 34 0 0 1-92 0z" fill="var(--teal)"/><path d="M338 132h92a46 34 0 0 1-92 0z" fill="var(--accent)"/></g>
+            <g><animateTransform attributeName="transform" type="rotate" values="-9 240 62;7 240 62;-4 240 62;10 240 62;-9 240 62" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/><path d="M96 62H384" stroke="var(--text)" stroke-width="7" stroke-linecap="round"/><path d="M96 62l-44 70h88zM384 62l-44 70h88z" fill="none" stroke="var(--line-2)" stroke-width="3"/><path d="M50 132h92a46 34 0 0 1-92 0z" fill="var(--p-sky)"/><path d="M338 132h92a46 34 0 0 1-92 0z" fill="var(--accent)"/></g>
             <text class="c5-s" x="96" y="204" text-anchor="middle">evidence</text><text class="c5-s" x="384" y="204" text-anchor="middle">emotion, bias</text></svg>
           <h3>Informal reasoning</h3><p><b>Everyday reasoning with beliefs and experience</b>Open to emotion, bias and uncertainty</p>
         </div>
@@ -853,7 +833,6 @@
   slides.push({
     title: 'Informal reasoning', steps: 3,
     html: `
-      <div class="eyebrow">Everyday reasoning</div>
       <h2>Informal reasoning</h2>
       <p class="lead" style="max-width:1680px">The everyday reasoning we use to <b>judge arguments, make choices and form beliefs</b>. It rarely has certain answers, so we judge how <b>strong or weak</b> an argument is.</p>
       <div class="grid-2 c5-inf" style="margin-top:32px">
@@ -864,7 +843,7 @@
         <div><span class="c5-lab">Checking an argument</span><div class="quote" style="margin-top:12px">"My cousin got a great job after studying AI, so AI graduates always find jobs."</div>
           <div class="asks">${ASKS.map((a, i) => `<div data-step="${i + 1}">${ic('search', 'sm')}${a}</div>`).join('')}</div></div>
         <div><svg class="c5-gauge" viewBox="0 0 400 250" aria-hidden="true">
-          ${[['var(--red)', 180, 238], ['var(--yellow)', 242, 298], ['var(--green)', 302, 360]].map(a => { const p = d => [200 + 160 * Math.cos(d * Math.PI / 180), 200 + 160 * Math.sin(d * Math.PI / 180)], s = p(a[1]), e = p(a[2]); return `<path d="M${s[0]} ${s[1]}A160 160 0 0 1 ${e[0]} ${e[1]}" fill="none" stroke="${a[0]}" stroke-width="26"/>`; }).join('')}
+          ${[['var(--p-pink)', 180, 238], ['var(--p-yellow)', 242, 298], ['var(--p-green)', 302, 360]].map(a => { const p = d => [200 + 160 * Math.cos(d * Math.PI / 180), 200 + 160 * Math.sin(d * Math.PI / 180)], s = p(a[1]), e = p(a[2]); return `<path d="M${s[0]} ${s[1]}A160 160 0 0 1 ${e[0]} ${e[1]}" fill="none" stroke="${a[0]}" stroke-width="26"/>`; }).join('')}
           <g class="nee"><path d="M200 200V68" stroke="var(--text)" stroke-width="9" stroke-linecap="round"/></g><circle cx="200" cy="200" r="17" fill="var(--text)"/>
           <text class="c5-s" x="40" y="240" text-anchor="middle">weak</text><text class="c5-s" x="360" y="240" text-anchor="middle">strong</text></svg></div>
       </div>`,
@@ -880,17 +859,16 @@
   const chart = (dx = 108, H = 380) => { const hx = i => 130 + i * dx, R = hx(13) + 26, hy = v => H - 60 - (v - 54) * (H - 120) / 20; return `<svg class="c5-chart" viewBox="0 0 ${R + 104} ${H}" role="img" aria-label="Focus score on fourteen days, with and without tea">
       <path d="M80 30V${H - 40}H${R + 40}" fill="none" stroke="var(--line-2)" stroke-width="3"/>
       <text class="c5-s" x="46" y="${H / 2}" text-anchor="middle" transform="rotate(-90 46 ${H / 2})">focus score</text>
-      ${HT.map((v, i) => `<text class="c5-s" x="${hx(i)}" y="${H - 8}" text-anchor="middle" style="font-size:20px">${i + 1}</text>`).join('')}<text class="c5-s" x="${R + 52}" y="${H - 8}" style="font-size:20px">day</text>
-      <g class="av"><path d="M100 ${hy(avg(true))}H${R}" stroke="var(--green)" stroke-width="4"/><path d="M100 ${hy(avg(false))}H${R}" stroke="var(--teal)" stroke-width="4" stroke-dasharray="12 10"/><text class="c5-t" x="${R + 12}" y="${hy(avg(true)) - 2}" style="fill:var(--green)">tea</text><text class="c5-t" x="${R + 12}" y="${hy(avg(false)) + 20}" style="fill:var(--teal)">no tea</text></g>
-      ${HT.map((v, i) => `<g class="pt" data-p="${i}">${isTea(i) ? `<circle cx="${hx(i)}" cy="${hy(v)}" r="17" fill="var(--green)"/>` : `<rect x="${hx(i) - 14}" y="${hy(v) - 14}" width="28" height="28" rx="5" fill="var(--bg)" stroke="var(--teal)" stroke-width="6"/>`}<path class="cr" d="M${hx(i) - 25} ${hy(v) - 25}l50 50m0-50l-50 50" stroke="var(--red)" stroke-width="7" stroke-linecap="round" opacity="0"/></g>`).join('')}
+      ${HT.map((v, i) => `<text class="c5-s" x="${hx(i)}" y="${H - 8}" text-anchor="middle" style="font-size:25px">${i + 1}</text>`).join('')}<text class="c5-s" x="${R + 52}" y="${H - 8}" style="font-size:25px">day</text>
+      <g class="av"><path d="M100 ${hy(avg(true))}H${R}" stroke="var(--p-green)" stroke-width="4"/><path d="M100 ${hy(avg(false))}H${R}" stroke="var(--p-blue)" stroke-width="4" stroke-dasharray="12 10"/><text class="c5-t" x="${R + 12}" y="${hy(avg(true)) - 2}" style="fill:var(--green)">tea</text><text class="c5-t" x="${R + 12}" y="${hy(avg(false)) + 20}" style="fill:var(--teal)">no tea</text></g>
+      ${HT.map((v, i) => `<g class="pt" data-p="${i}">${isTea(i) ? `<circle cx="${hx(i)}" cy="${hy(v)}" r="17" fill="var(--p-green)"/>` : `<rect x="${hx(i) - 14}" y="${hy(v) - 14}" width="28" height="28" rx="5" fill="var(--bg)" stroke="var(--p-blue)" stroke-width="6"/>`}<path class="cr" d="M${hx(i) - 25} ${hy(v) - 25}l50 50m0-50l-50 50" stroke="var(--p-pink)" stroke-width="7" stroke-linecap="round" opacity="0"/></g>`).join('')}
     </svg>`; };
-  const key = `<div class="row" style="gap:34px;font-size:24px;color:var(--muted)"><span class="row" style="gap:12px"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="var(--green)"/></svg>tea day</span><span class="row" style="gap:12px"><svg width="26" height="26"><rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="var(--teal)" stroke-width="5"/></svg>no-tea day</span><span class="faint">illustrative scores</span></div>`;
+  const key = `<div class="row" style="gap:34px;font-size:26px;color:var(--muted)"><span class="row" style="gap:12px"><svg width="26" height="26"><circle cx="13" cy="13" r="12" fill="var(--p-green)"/></svg>tea day</span><span class="row" style="gap:12px"><svg width="26" height="26"><rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="var(--p-blue)" stroke-width="5"/></svg>no-tea day</span><span class="faint">illustrative scores</span></div>`;
 
   /* 15: hypothesis testing */
   slides.push({
     title: 'Hypothesis testing', steps: 4,
     html: `
-      <div class="eyebrow">Putting a belief to the test</div>
       <h2>Hypothesis testing</h2>
       <p class="lead" style="max-width:1680px"><b>Making a prediction, collecting data</b> and <b>deciding</b> whether the evidence supports or contradicts the prediction.</p>
       <div style="margin-top:32px">${flow([['Hypothesis', 'Green tea improves my concentration'], ['Predict', 'Focus scores will be higher on tea days'], ['Collect', 'Track focus for two weeks, tea and no-tea days'], ['Evaluate', 'Is it really better, or just belief?']])}</div>
@@ -917,7 +895,7 @@
   slides.push({
     title: 'Common errors in hypothesis testing', steps: 3,
     html: `
-      <div class="eyebrow">Hypothesis testing: common errors <span class="pill neutral">Tap an error to see through it</span></div>
+      <div class="tip">Tap an error to see through it</div>
       <h2>Same data, three ways to get it wrong</h2>
       <div class="c5-lens">
         <div class="col" style="gap:18px">${ERR.map((e, i) => `<div class="card err" data-x="${i}"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}</div>
@@ -947,11 +925,10 @@
   slides.push({
     title: 'Popper: try to prove it wrong', steps: 2,
     html: `
-      <div class="eyebrow">Hypothesis testing: Karl Popper's advice</div>
-      <h2 style="font-size:70px">A good test tries to prove your hypothesis wrong</h2>
+      <h2 style="font-size:70px">A good test tries to prove your hypothesis wrong</h2><p class="sub">Karl Popper’s advice</p>
       <div class="c5-pop">
         <svg viewBox="0 0 1080 560" aria-hidden="true">
-          ${Array.from({ length: PN2 }, (_, i) => `<g transform="translate(${45 + (i % 12) * 90} ${45 + Math.floor(i / 12) * 78})">${i === BAD ? '<g class="bad"><circle r="54" fill="var(--red)" class="ring" opacity=".5"/><circle r="46" fill="var(--red)"/><path d="M-17-17L17 17M17-17L-17 17" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>' : ''}<path class="tk" data-t="${i}" d="M-18 2L-5 15L20-14"/></g>`).join('')}
+          ${Array.from({ length: PN2 }, (_, i) => `<g transform="translate(${45 + (i % 12) * 90} ${45 + Math.floor(i / 12) * 78})">${i === BAD ? '<g class="bad"><circle r="54" fill="var(--p-pink)" class="ring" opacity=".5"/><circle r="46" fill="var(--p-pink)"/><path d="M-17-17L17 17M17-17L-17 17" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>' : ''}<path class="tk" data-t="${i}" d="M-18 2L-5 15L20-14"/></g>`).join('')}
         </svg>
         <div>
           <span class="c5-lab">Is the rule proven?</span>
@@ -983,7 +960,6 @@
   slides.push({
     title: 'Formal hypothesis testing', steps: 2,
     html: `
-      <div class="eyebrow">Research and data science</div>
       <h2>From everyday to formal hypothesis testing</h2>
       <p class="lead" style="max-width:1680px;font-size:34px;margin-top:20px">A formal procedure. Reasoning is used at <b>every stage</b>: forming the hypotheses, choosing a test and interpreting the result.</p>
       <div class="c5-hyp">
@@ -995,11 +971,11 @@
           <svg viewBox="0 0 1000 270" aria-hidden="true">
             <rect class="band" y="6" height="236" rx="14" fill="color-mix(in srgb, var(--teal) 18%, transparent)"/><text class="c5-s bt" y="266" text-anchor="middle" style="fill:var(--teal)">what chance could produce</text>
             <text class="c5-s" x="0" y="40">non-users</text><text class="c5-s" x="0" y="160">app users</text>
-            ${NOISE.map((v, i) => `<circle cx="${fx(50 + v)}" cy="${80 + (i % 3 - 1) * 20}" r="10" fill="var(--teal)" opacity=".75"/>`).join('')}
-            ${NOISE2.map((v, i) => `<circle class="au" cy="${196 + (i % 3 - 1) * 20}" r="10" fill="var(--green)" opacity=".75"/>`).join('')}
-            <path d="M${fx(50)} 48V112" stroke="var(--teal)" stroke-width="8" stroke-linecap="round"/><path class="am" stroke="var(--green)" stroke-width="8" stroke-linecap="round"/>
+            ${NOISE.map((v, i) => `<circle cx="${fx(50 + v)}" cy="${80 + (i % 3 - 1) * 20}" r="10" fill="var(--p-sky)" opacity=".75"/>`).join('')}
+            ${NOISE2.map((v, i) => `<circle class="au" cy="${196 + (i % 3 - 1) * 20}" r="10" fill="var(--p-green)" opacity=".75"/>`).join('')}
+            <path d="M${fx(50)} 48V112" stroke="var(--p-blue)" stroke-width="8" stroke-linecap="round"/><path class="am" stroke="var(--p-green)" stroke-width="8" stroke-linecap="round"/>
           </svg>
-          <label class="row" style="font-size:24px;color:var(--muted);gap:20px;white-space:nowrap">Difference in scores <input type="range" min="0" max="20" step="0.5" value="3"></label>
+          <label class="row" style="font-size:26px;color:var(--muted);gap:20px;white-space:nowrap">Difference in scores <input type="range" min="0" max="20" step="0.5" value="3"></label>
         </div>
         <div class="stp"><div><b>Collect sample data</b>Scores from app users and non-users</div><div><b>Test</b>Is the difference bigger than chance would produce?</div><div class="dec"><b>Decide</b><span>Reject H0 or fail to reject it</span></div></div>
       </div>
@@ -1015,8 +991,8 @@
         const r = d > CH;
         dec.querySelector('b').textContent = r ? 'Decide: reject H0' : 'Decide: fail to reject H0';
         dec.querySelector('span').textContent = r ? 'The difference is bigger than chance would produce' : 'Chance alone could produce this difference';
-        dec.style.background = r ? 'color-mix(in srgb, var(--green) 16%, transparent)' : 'color-mix(in srgb, var(--teal) 14%, transparent)'; dec.style.borderColor = r ? 'var(--green)' : 'var(--teal)';
-        c.$('.h0').style.opacity = r ? .4 : 1; c.$('.h1').classList.toggle('glow', r);
+        dec.style.background = r ? 'var(--t-mint)' : 'var(--t-sky)';
+        c.$('.h0').classList.toggle('out', r); c.$('.h1').classList.toggle('glow', r);
       };
       let stop = null;
       c.data.to = (d, jump) => {
@@ -1035,7 +1011,6 @@
   slides.push({
     title: 'Chapter 5 summary',
     html: `
-      <div class="eyebrow">Chapter 5 · Summary</div>
       <h2>Search, restructure, reason, test</h2>
       <div class="grid-3 c5-sum" style="margin-top:56px;flex:1">
         <div class="card" data-step="1">${ic('bulb', 'lg')}<h3>Thinking and problem-solving</h3><p>Thinking can be logical, creative or critical, divergent or convergent. Problem-solving searches from an initial state to a goal. Gestalt insight comes from restructuring; experience can help or cause functional fixedness and mental set.</p></div>
@@ -1054,7 +1029,7 @@
   ];
   qcs.forEach((q, i) => slides.push({
     title: 'Quick check ' + (i + 1),
-    html: `<div class="eyebrow">Quick check · ${i + 1} of ${qcs.length} <span class="pill neutral">Tap an answer</span></div><div class="qc-wrap">${Deck.qc(q[0], q[1], q[2], q[3])}</div>`,
+    html: `<div class="tip">Question ${i + 1} of ${qcs.length}. Tap an answer.</div><div class="qc-wrap">${Deck.qc(q[0], q[1], q[2], q[3])}</div>`,
     src: 'Ch5 · Review',
   }));
 
@@ -1070,7 +1045,7 @@
   slides.push({
     title: 'True or false',
     html: `
-      <div class="eyebrow">Quick check · True or false <span class="pill neutral">Tap each statement</span></div>
+      <div class="tip">Tap each statement</div>
       <h2>True or false?</h2>
       <div class="c5-tf-list mt">${tfs.map(t => `<div class="c5-tf ${t[1] ? 't' : 'f'}"><p>${t[0]}</p><div class="ans">${t[1] ? 'True' : 'False'}<div>${t[2]}</div></div></div>`).join('')}</div>`,
     src: 'Ch5 · Review',
@@ -1098,7 +1073,7 @@
   slides.push({
     title: 'Review questions: Part A',
     html: `
-      <div class="eyebrow">Short answer, 2 to 5 marks <span class="pill neutral">Answer aloud, then tap</span></div>
+      <div class="tip">Short answers, 2 to 5 marks. Answer aloud, then tap.</div>
       <h2>Review questions</h2>
       <div class="c5-rev">
         <div class="c5-qs">${REV.map((r, i) => `<button data-q="${i}"><i>${i + 1}</i><span>${r[0]}</span></button>`).join('')}</div>

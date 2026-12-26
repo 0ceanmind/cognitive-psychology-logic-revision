@@ -1,32 +1,28 @@
 /* =========================================================
-   Chapter 3 — Cognitive Psychology
+   Chapter 3: Cognitive Psychology
    Source: ATM00201 Chapter 3 lecture deck (Semester A 2026-27)
    ========================================================= */
 (function () {
   const I = Deck.icon;
   const css = document.createElement('style');
   css.textContent = `
-  .c3-opener { justify-content:center; }
-  .c3-opener .big-num { font-size:420px; font-weight:800; letter-spacing:-.06em; line-height:.8; color:transparent; -webkit-text-stroke:3px var(--accent); position:absolute; right:110px; top:150px; opacity:.9; }
-  .c3-opener h1 { font-size:128px; max-width:1300px; }
-  .c3-opener .topics { display:flex; flex-wrap:wrap; gap:14px; margin-top:54px; max-width:1300px; }
   .c3-ico { display:block; color:var(--accent); flex:none; }
   .c3-orbit { position:relative; width:640px; height:640px; flex:none; }
-  .c3-orbit .core { position:absolute; left:50%; top:50%; width:230px; height:230px; margin:-115px 0 0 -115px; border-radius:50%; display:grid; place-items:center; text-align:center; font-size:30px; font-weight:750; line-height:1.15; background:radial-gradient(circle at 35% 30%, color-mix(in srgb,var(--accent) 55%, transparent), color-mix(in srgb,var(--accent) 12%, transparent)); border:2px solid var(--accent); box-shadow:0 0 90px -10px var(--accent); }
+  .c3-orbit .core { position:absolute; left:50%; top:50%; width:230px; height:230px; margin:-115px 0 0 -115px; border-radius:50%; display:grid; place-items:center; text-align:center; font-size:30px; font-weight:750; line-height:1.15; background:var(--accent); color:var(--on-accent); font-family:var(--display); box-shadow:var(--shade-up); }
   .c3-orbit .ring { position:absolute; inset:60px; border-radius:50%; border:1.5px dashed var(--line-2); }
-  .c3-orbit .sat { position:absolute; width:170px; margin-left:-85px; margin-top:-48px; text-align:center; padding:16px 10px; border-radius:22px; background:var(--surface); border:1.5px solid var(--line); font-size:23px; font-weight:650; line-height:1.15; transition:border-color .4s, background .4s, box-shadow .4s; }
-  .c3-orbit .sat.lit { border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 40px -8px var(--accent); }
+  .c3-orbit .sat { position:absolute; width:170px; margin-left:-85px; margin-top:-48px; text-align:center; padding:16px 10px; border-radius:4px; background:var(--surface); font-size:25px; font-weight:650; line-height:1.15; transition:border-color .4s, background .4s, box-shadow .4s; }
+  .c3-orbit .sat.lit { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); box-shadow:var(--shade-up); }
   .c3-q { font-size:36px; font-weight:650; letter-spacing:-.01em; line-height:1.25; min-height:96px; transition:opacity .4s, transform .5s var(--ease); }
   .c3-q.swap { opacity:0; transform:translateY(14px); }
   .c3-dots { display:flex; gap:10px; margin-top:14px; }
   .c3-dots i { width:12px; height:12px; border-radius:50%; background:var(--line-2); transition:background .4s, width .4s; }
   .c3-dots i.on { background:var(--accent); width:34px; border-radius:6px; }
-  .c3-fig { position:relative; border-radius:28px; overflow:hidden; background:#fff; border:1px solid var(--line); }
+  .c3-fig { position:relative; border-radius:4px; overflow:hidden; background:#fff; }
   .c3-fig img { display:block; width:100%; height:100%; object-fit:cover; }
-  .c3-fig .tag { position:absolute; bottom:18px; padding:10px 20px; border-radius:999px; font-size:24px; font-weight:700; color:#fff; background:var(--accent); opacity:0; transform:translateY(10px); transition:all .5s var(--ease); }
+  .c3-fig .tag { position:absolute; bottom:18px; padding:10px 20px; border-radius:4px 7px 5px 8px; font-size:26px; font-weight:700; color:#fff; background:var(--accent); opacity:0; transform:translateY(10px); transition:all .5s var(--ease); }
   .c3-fig .tag.in { opacity:1; transform:none; }
   .c3-sp { display:flex; align-items:center; gap:18px; }
-  .c3-sp .box { flex:1; padding:22px 24px; border-radius:22px; background:var(--surface); border:1px solid var(--line); }
+  .c3-sp .box { flex:1; padding:22px 24px; border-radius:4px; background:var(--surface); }
   .c3-sp .box b { display:block; font-size:30px; }
   .c3-sp .box span { font-size:25px; color:var(--muted); line-height:1.35; display:block; margin-top:4px; }
   .c3-sp .arr { width:46px; height:46px; color:var(--accent); flex:none; }
@@ -43,7 +39,7 @@
   .c3-blinkB { animation: c3blink 1.4s steps(1) infinite; animation-delay:.7s; }
   @keyframes c3blink { 0% { opacity:1; } 50% { opacity:.25; } }
   .c3-chips { display:flex; flex-wrap:wrap; gap:12px; }
-  .c3-chips .pill { font-size:24px; }
+  .c3-chips .pill { font-size:26px; }
   .c3-rings svg { width:640px; height:640px; overflow:visible; }
   .c3-rings .rg { cursor:pointer; }
   .c3-rings .rg circle { transition: fill .5s, stroke .5s, stroke-width .5s; }
@@ -52,24 +48,24 @@
   .c3-big.swap, .c3-mean.swap { opacity:0; transform:translateY(14px); }
   .c3-mean { font-size:44px; font-weight:600; line-height:1.25; margin-top:18px; letter-spacing:-.01em; transition:opacity .35s, transform .45s var(--ease); }
   .c3-stores { display:grid; grid-template-columns:1fr 70px 1fr 70px 1fr; align-items:stretch; }
-  .c3-stores .st { padding:30px 30px; border-radius:var(--r); background:var(--surface); border:1.5px solid var(--line); transition:all .5s var(--ease); position:relative; }
-  .c3-stores .st.lit { border-color:var(--accent); background:var(--accent-soft); transform:translateY(-6px); }
+  .c3-stores .st { padding:30px 30px; border-radius:var(--r); background:var(--surface); transition:all .5s var(--ease); position:relative; }
+  .c3-stores .st.lit { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); transform:translateY(-6px); }
   .c3-stores .st h3 { font-size:38px; }
   .c3-stores .st p { font-size:27px; color:var(--text); margin-top:10px; }
   .c3-stores .st .ex { font-size:25px; color:var(--accent); margin-top:14px; font-weight:500; }
   .c3-stores .flow { position:relative; display:grid; place-items:center; }
   .c3-stores .flow svg { width:46px; height:46px; color:var(--accent); }
   .c3-cyc { display:flex; align-items:center; gap:16px; }
-  .c3-cyc .p { padding:14px 26px; border-radius:999px; border:1.5px solid var(--line-2); font-size:27px; font-weight:650; transition:all .5s; background:var(--surface); }
-  .c3-cyc .p.lit { border-color:var(--accent); background:var(--accent); color:#fff; }
-  .c3-cyc .p small { font-weight:450; color:inherit; opacity:.8; font-size:22px; margin-left:8px; }
+  .c3-cyc .p { padding:14px 26px; border-radius:4px 7px 5px 8px; font-size:27px; font-weight:650; transition:color .5s; }
+  .c3-cyc .p.lit { --surface:var(--accent); color:var(--on-accent); }
+  .c3-cyc .p small { font-weight:450; color:inherit; opacity:.8; font-size:25px; margin-left:8px; }
   .c3-tech { display:grid; grid-template-columns: 440px 1fr; gap:40px; flex:1; min-height:0; }
   .c3-tech .list { display:flex; flex-direction:column; gap:14px; }
-  .c3-tech .list button { appearance:none; text-align:left; cursor:pointer; display:flex; align-items:center; gap:18px; padding:22px 26px; border-radius:22px; background:var(--surface); border:1.5px solid var(--line); color:var(--text); font-size:32px; font-weight:650; transition:all .4s var(--ease); }
+  .c3-tech .list button { appearance:none; text-align:left; cursor:pointer; display:flex; align-items:center; gap:18px; padding:22px 26px; border-radius:4px; background:var(--surface); color:var(--text); font-size:32px; font-weight:650; transition:all .4s var(--ease); }
   .c3-tech .list button span.k { width:44px; height:44px; color:var(--accent); flex:none; }
-  .c3-tech .list button.on { border-color:var(--accent); background:var(--accent-soft); transform:translateX(8px); }
-  .c3-demo { position:relative; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); padding:42px 48px; display:flex; flex-direction:column; overflow:hidden; }
-  .c3-demo .hd { font-size:24px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--accent); }
+  .c3-tech .list button.on { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); transform:translateX(8px); }
+  .c3-demo { position:relative; border-radius:var(--r); background:var(--surface); padding:42px 48px; display:flex; flex-direction:column; overflow:hidden; }
+  .c3-demo .hd { display:none; } /* the lit tab already names the technique */
   .c3-demo .how { font-size:40px; font-weight:650; margin-top:12px; line-height:1.2; letter-spacing:-.01em; }
   .c3-demo .stagebox { flex:1; display:grid; place-items:center; min-height:0; }
   .c3-demo .foot { font-size:27px; color:var(--muted); }
@@ -78,39 +74,39 @@
   .c3-digits span.gap { margin-right:60px; }
   .c3-digits.chunked span { color:var(--accent); }
   .c3-house { display:grid; grid-template-columns:repeat(3, 210px); grid-template-rows:repeat(2, 150px); gap:14px; }
-  .c3-house div { border:2px solid var(--line-2); border-radius:18px; display:flex; flex-direction:column; justify-content:space-between; padding:14px 18px; font-size:22px; color:var(--muted); font-weight:600; opacity:.35; transition:all .5s; }
+  .c3-house div { border:2px solid var(--line-2); border-radius:4px; display:flex; flex-direction:column; justify-content:space-between; padding:14px 18px; font-size:25px; color:var(--muted); font-weight:600; opacity:.35; transition:all .5s; }
   .c3-house div b { font-size:28px; color:var(--text); }
-  .c3-house div.in { opacity:1; border-color:var(--accent); background:var(--accent-soft); }
+  .c3-house div.in { opacity:1; background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c3-rep { width:760px; }
-  .c3-rep .bar { height:34px; border-radius:17px; background:var(--surface-2); overflow:hidden; margin-top:18px; }
-  .c3-rep .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg, var(--accent), var(--teal)); border-radius:17px; transition:width .6s var(--ease); }
+  .c3-rep .bar { height:34px; border-radius:4px; background:var(--surface-2); overflow:hidden; margin-top:18px; }
+  .c3-rep .bar i { display:block; height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .6s var(--ease); }
   .c3-rep .line { font-size:38px; font-weight:600; transition: opacity .3s; }
   .c3-roy { display:flex; gap:14px; }
-  .c3-roy div { width:110px; height:200px; border-radius:22px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; font-size:62px; font-weight:800; color:#fff; transform:scaleY(.2); transform-origin:bottom; transition:transform .7s var(--ease); text-shadow:0 2px 10px rgba(0,0,0,.35); }
+  .c3-roy div { width:110px; height:200px; border-radius:4px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; font-size:62px; font-weight:800; color:#fff; transform:scaleY(.2); transform-origin:bottom; transition:transform .7s var(--ease); text-shadow:0 2px 10px rgba(0,0,0,.35); }
   .c3-roy div.in { transform:none; }
   .c3-assoc { display:flex; align-items:center; gap:36px; }
-  .c3-assoc .nd { width:280px; height:200px; border-radius:28px; display:grid; place-items:center; text-align:center; font-size:46px; font-weight:750; border:2px solid var(--line-2); background:var(--surface-2); }
-  .c3-assoc .nd small { display:block; font-size:22px; color:var(--muted); font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+  .c3-assoc .nd { width:280px; height:200px; border-radius:4px; display:grid; place-items:center; text-align:center; font-size:46px; font-weight:750; border:2px solid var(--line-2); background:var(--surface-2); }
+  .c3-assoc .nd small { display:block; font-size:25px; color:var(--muted); font-weight:600;  }
   .c3-assoc svg { width:240px; height:60px; overflow:visible; }
   .c3-wheel svg { width:540px; height:540px; overflow:visible; }
   .c3-wheel path { transition: opacity .4s, transform .5s var(--ease); transform-origin:270px 270px; cursor:pointer; }
-  .c3-wheel path.dim { opacity:.22; }
+  .c3-wheel path.dim { opacity:.5; }
   .c3-wheel path.hot { transform:scale(1.05); }
   .c3-glist { display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; }
-  .c3-glist .g { display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:18px; border:1.5px solid transparent; cursor:pointer; transition:all .35s; }
+  .c3-glist .g { display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:4px; border:1.5px solid transparent; cursor:pointer; transition:all .35s; }
   .c3-glist .g i { width:18px; height:18px; border-radius:50%; flex:none; }
   .c3-glist .g b { font-size:28px; display:block; }
-  .c3-glist .g span { font-size:23px; color:var(--muted); display:block; }
-  .c3-glist .g.hot { border-color:var(--accent); background:var(--accent-soft); }
+  .c3-glist .g span { font-size:25px; color:var(--muted); display:block; }
+  .c3-glist .g.hot { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c3-cycle { flex:none; } .c3-cycle svg { width:620px; height:620px; overflow:visible; display:block; }
   .c3-cycle .nd circle { transition: fill .5s, stroke .5s, r .5s; }
   .c3-cycle .nd text { transition: fill .5s; }
-  .c3-stepbig { font-size:30px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--accent); }
+  .c3-stepbig { font-size:30px;  font-weight:700; color:var(--accent); }
   .c3-strat .card { padding:28px 30px; display:flex; flex-direction:column; }
   .c3-strat svg { width:100%; height:120px; display:block; margin-bottom:12px; }
   .c3-strat h3 { font-size:34px; }
   .c3-strat p { font-size:26px; color:var(--text); margin-top:6px; }
-  .c3-strat .lim { margin-top:auto; padding-top:14px; font-size:24px; color:var(--orange); font-weight:600; }
+  .c3-strat .lim { margin-top:auto; padding-top:14px; font-size:26px; color:var(--orange); font-weight:600; }
   .c3-bar .card { --accent:var(--red); padding:24px 28px; }
   .c3-bar h3 { font-size:32px; display:flex; align-items:center; gap:14px; }
   .c3-bar p { font-size:25px; margin-top:6px; }
@@ -121,26 +117,26 @@
   .c3-tree .opt.win rect { fill:var(--accent-soft); stroke:var(--accent); }
   .c3-tree .opt text { font-size:26px; font-weight:650; fill:var(--text); }
   .c3-tree .sc { transition: width .8s var(--ease); }
-  .c3-dtypes .row { display:grid; grid-template-columns: 220px 1fr; gap:20px; align-items:start; padding:18px 22px; border-radius:20px; border:1.5px solid var(--line); background:var(--surface); cursor:pointer; transition:all .35s; }
+  .c3-dtypes .row { display:grid; grid-template-columns: 220px 1fr; gap:20px; align-items:start; padding:18px 22px; border-radius:4px; background:var(--surface); cursor:pointer; transition:all .35s; }
   .c3-dtypes .row b { font-size:30px; }
   .c3-dtypes .row p { font-size:25px; color:var(--muted); }
   .c3-dtypes .row p em { font-style:normal; color:var(--accent); }
-  .c3-dtypes .row.hot { border-color:var(--accent); background:var(--accent-soft); }
+  .c3-dtypes .row.hot { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
   .c3-rsteps { display:flex; gap:10px; flex-wrap:wrap; }
-  .c3-rsteps span { padding:10px 20px; border-radius:999px; font-size:24px; font-weight:650; border:1.5px solid var(--line-2); color:var(--muted); transition:all .45s; }
-  .c3-rsteps span.lit { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .c3-brain { position:relative; border-radius:28px; overflow:hidden; border:1px solid var(--line); flex:none; }
+  .c3-rsteps span { padding:10px 20px; border-radius:4px 7px 5px 8px; font-size:26px; font-weight:650; border:1.5px solid var(--line-2); color:var(--muted); transition:all .45s; }
+  .c3-rsteps span.lit { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .c3-brain { clip-path:inset(12px 14px); position:relative; border-radius:4px; overflow:hidden; flex:none; }
   .c3-brain img { display:block; width:100%; height:100%; }
   .c3-brain .hs { position:absolute; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%; border:5px solid #16a34a; background:rgba(22,163,74,.18); opacity:0; transition:opacity .4s; pointer-events:none; }
   .c3-brain .hs.on { opacity:1; animation: c3pulse 1.4s ease-in-out infinite; }
-  .c3-brain .lb { position:absolute; border-radius:14px; border:4px solid #16a34a; background:rgba(22,163,74,.10); opacity:0; transition:opacity .4s; pointer-events:none; }
+  .c3-brain .lb { position:absolute; border-radius:4px; border:4px solid #16a34a; background:rgba(22,163,74,.10); opacity:0; transition:opacity .4s; pointer-events:none; }
   .c3-brain .lb.on { opacity:1; }
   @keyframes c3pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.25); } }
   .c3-btbl td { font-size:27px; padding:16px 20px; }
-  .c3-topics .t { display:grid; grid-template-columns:56px 1fr; align-items:center; gap:16px; padding:17px 20px; border-radius:18px; border:1.5px solid transparent; font-size:31px; transition:all .25s; }
-  .c3-topics .t b { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); font-size:24px; color:var(--muted); transition:all .25s; }
-  .c3-topics .t.on { border-color:var(--accent); background:var(--accent-soft); }
-  .c3-topics .t.on b { background:var(--accent); color:#fff; }
+  .c3-topics .t { display:grid; grid-template-columns:56px 1fr; align-items:center; gap:16px; padding:17px 20px; border-radius:4px; border:1.5px solid transparent; font-size:31px; transition:all .25s; }
+  .c3-topics .t b { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); font-size:26px; color:var(--muted); transition:all .25s; }
+  .c3-topics .t.on { background:var(--lit); --surface:var(--lit); --text:var(--ink); --muted:var(--ink); --faint:var(--ink); --accent:var(--lit-key) !important; color:var(--ink); }
+  .c3-topics .t.on b { background:var(--accent); color:var(--on-accent); }
   .c3-ttask li { font-size:28px; line-height:1.4; margin-bottom:10px; color:var(--text); }
   .c3-ttask li::marker { color:var(--accent); font-weight:700; }
   .c3-mini-timer { font-size:72px; font-weight:750; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
@@ -148,25 +144,23 @@
   .c3-sum .card h3 { font-size:31px; display:flex; gap:14px; align-items:center; }
   .c3-sum .card p { font-size:27px; margin-top:10px; }
   .c3-lab { display:grid; grid-template-columns: 720px 1fr; gap:44px; flex:1; min-height:0; margin-top:40px; }
-  .c3-lab label { font-size:22px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--muted); display:block; margin-bottom:8px; }
-  .c3-lab input { width:100%; font:inherit; font-size:30px; padding:16px 22px; border-radius:16px; border:1.5px solid var(--line-2); background:var(--surface); color:var(--text); outline:none; }
+  .c3-lab label { font-size:25px;  font-weight:700; color:var(--muted); display:block; margin-bottom:8px; }
+  .c3-lab input { width:100%; font:inherit; font-size:30px; padding:16px 22px; border-radius:4px; border:1.5px solid var(--line-2); background:var(--surface); color:var(--text); outline:none; }
   .c3-lab input:focus { border-color:var(--accent); }
   .c3-lab .seg { flex-wrap:wrap; }
   .c3-lab .seg button { font-size:25px; padding:12px 22px; }
-  .c3-term { border-radius:var(--r); background:#0c0c0e; border:1px solid var(--line); padding:34px 40px; font-family:var(--mono); color:#e5e5e7; font-size:27px; line-height:1.55; overflow:hidden; }
-  .c3-term .k { color:#30d158; }
-  .c3-term .h { color:#ffd60a; font-weight:700; }
-  .c3-term .cd { color:#8e8e93; }
-  :root[data-theme="light"] .c3-term { background:#1d1d1f; }
+  .c3-term { border-radius:var(--r); background:var(--ink); padding:34px 40px; font-family:var(--mono); color:#e5e5e7; font-size:27px; line-height:1.55; overflow:hidden; }
+  .c3-term .k { color:var(--p-mint); }
+  .c3-term .h { color:var(--p-yellow); font-weight:700; }
+  .c3-term .cd { color:#a9b8db; }
+
   .c3-tf-list { display:flex; flex-direction:column; gap:16px; }
-  .c3-tf { display:grid; grid-template-columns: 1fr 200px; gap:24px; align-items:center; padding:26px 34px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); cursor:pointer; transition:all .45s var(--ease); }
+  .c3-tf { display:grid; grid-template-columns: 1fr 200px; gap:24px; align-items:center; padding:26px 34px; border-radius:var(--r); background:var(--surface); cursor:pointer; transition:all .45s var(--ease); }
   .c3-tf p { font-size:34px; }
-  .c3-tf .why { font-size:24px; color:var(--muted); max-height:0; overflow:hidden; transition:max-height .5s var(--ease), margin .5s; }
+  .c3-tf .why { font-size:26px; color:var(--muted); max-height:0; overflow:hidden; transition:max-height .5s var(--ease), margin .5s; }
   .c3-tf.show .why { max-height:60px; margin-top:6px; }
   .c3-tf .ans { font-size:30px; font-weight:750; text-align:right; opacity:0; transform:translateX(20px); transition:all .5s var(--ease); }
   .c3-tf.show .ans { opacity:1; transform:none; }
-  .c3-tf.show.t { border-color:var(--green); } .c3-tf.show.t .ans { color:var(--green); }
-  .c3-tf.show.f { border-color:var(--red); } .c3-tf.show.f .ans { color:var(--red); }
   `;
   document.head.appendChild(css);
 
@@ -175,24 +169,16 @@
 
   const slides = [];
 
-  /* 1 — opener */
-  slides.push({
-    title: 'Chapter 3 opener', cls: 'c3-opener',
-    html: `
-      <div class="big-num rise">03</div>
-      <div class="eyebrow rise">Chapter 3</div>
-      <h1 class="rise d1">Cognitive<br><span class="grad">Psychology</span></h1>
-      <p class="lead rise d2" style="max-width:1150px">Perception, attention, language, memory, intelligence, problem-solving, decision-making, cognitive neuroscience and computational cognitive science.</p>
-      <div class="topics rise d3">${['Perception', 'Attention', 'Language', 'Memory', 'Intelligence', 'Problem-solving', 'Decision-making', 'Neuroscience', 'Computer models'].map(t => `<span class="pill">${t}</span>`).join('')}</div>`
-  });
+  /* 1: opener */
+  slides.push(Deck.opener(3, 'Cognitive Psychology', 'Perception, attention, language, memory, intelligence, problem-solving, decision-making, cognitive neuroscience and computational cognitive science.',
+    ['Perception', 'Attention', 'Language', 'Memory', 'Intelligence', 'Problem-solving', 'Decision-making', 'Neuroscience', 'Computer models']));
 
-  /* 2 — introduction */
+  /* 2: introduction */
   const sats = ['Attention', 'Human intelligence', 'Perception', 'Language', 'Thinking & problem-solving', 'Memory'];
   const everyday = ['How do we remember a phone number?', 'How do we choose lunch?', 'How do we recognise a friend in a crowd?'];
   slides.push({
     title: 'Introduction to cognitive psychology',
     html: `
-      <div class="eyebrow">Introduction</div>
       <h2>Cognitive psychology</h2>
       <div class="body" style="align-items:center;gap:70px;margin-top:20px">
         <div class="c3-orbit" id="orb">
@@ -201,7 +187,7 @@
           ${sats.map(s => `<div class="sat">${s}</div>`).join('')}
         </div>
         <div class="col grow" style="gap:26px">
-          <p class="quote-big" style="font-size:44px">Studies <em>mental processes</em> — how people <em>think, perceive, remember</em> and <em>learn</em>.</p>
+          <p class="quote-big" style="font-size:44px">Studies <em>mental processes</em>: how people <em>think, perceive, remember</em> and <em>learn</em>.</p>
           <div class="col" style="gap:12px">
             ${[['layers', 'Examines language use, attention, memory, perception, problem-solving and decision-making.'], ['globe', 'Explores how people understand and interact with the world.'], ['flask', 'Uses scientific methods and experiments to study how people process information.']].map((x, i) => `<div class="row" data-step="${i + 1}" style="gap:18px;align-items:flex-start">${ic(x[0], 40)}<p style="font-size:29px">${x[1]}</p></div>`).join('')}
           </div>
@@ -210,7 +196,7 @@
             <div class="c3-q" id="evq">${everyday[0]}</div>
             <div class="c3-dots">${everyday.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
           </div>
-          <div class="row" data-step="4" style="gap:14px;flex-wrap:wrap"><span class="small muted" style="margin-right:6px">Applications</span>${[['book', 'Education'], ['cpu', 'Artificial intelligence'], ['heart', 'Mental health']].map(a => `<span class="pill" style="font-size:24px"><span style="width:26px;height:26px;display:inline-block">${I(a[0], 'ic')}</span>${a[1]}</span>`).join('')}</div>
+          <div class="row" data-step="4" style="gap:14px;flex-wrap:wrap"><span class="small muted" style="margin-right:6px">Applications</span>${[['book', 'Education'], ['cpu', 'Artificial intelligence'], ['heart', 'Mental health']].map(a => `<span class="pill" style="font-size:26px"><span style="width:26px;height:26px;display:inline-block">${I(a[0], 'ic')}</span>${a[1]}</span>`).join('')}</div>
         </div>
       </div>`,
     src: 'Ch3 · Introduction to cognitive psychology',
@@ -234,11 +220,10 @@
     },
   });
 
-  /* 3 — perception */
+  /* 3: perception */
   slides.push({
     title: 'Perception',
     html: `
-      <div class="eyebrow">Cognitive processes</div>
       <h2>Perception</h2>
       <p class="lead">The process of <b>recognising, organising and interpreting</b> sensory information.</p>
       <div class="body" style="gap:56px;margin-top:40px">
@@ -275,12 +260,11 @@
     },
   });
 
-  /* 4 — attention (three types in Ch3) */
+  /* 4: attention (three types in Ch3) */
   const noiseDots = Array.from({ length: 26 }, (_, i) => [30 + (i * 137) % 360, 30 + (i * 71) % 170]);
   slides.push({
     title: 'Attention',
     html: `
-      <div class="eyebrow">Cognitive processes</div>
       <h2>Attention</h2>
       <p class="lead">The mental process of <b>focusing awareness</b> on selected information while <b>ignoring</b> other information.</p>
       <div class="grid-3 c3-att stagger" style="margin-top:40px">
@@ -294,11 +278,11 @@
         </div>
         <div class="card">
           <svg viewBox="0 0 420 230">
-            <text x="30" y="58" font-size="22" font-weight="700" fill="var(--muted)">focus</text>
+            <text x="30" y="58" font-size="25" font-weight="700" fill="var(--muted)">focus</text>
             <line x1="30" y1="92" x2="390" y2="92" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
             <rect x="30" y="150" width="360" height="22" rx="11" fill="var(--surface-2)"/>
             <rect class="c3-fillbar" x="30" y="150" width="360" height="22" rx="11" fill="var(--accent)"/>
-            <text x="30" y="208" font-size="22" font-weight="700" fill="var(--muted)">time →</text>
+            <text x="30" y="208" font-size="25" font-weight="700" fill="var(--muted)">time</text>
           </svg>
           <div class="txt"><h3>Sustained</h3><p>Maintain focus for a period of time.</p><p class="ex">e.g. Watching a long lecture or film</p></div>
         </div>
@@ -317,7 +301,7 @@
     src: 'Ch3 · Attention',
   });
 
-  /* 5 — language */
+  /* 5: language */
   const lang = [
     ['Phonology', 'Sounds of language', 'ear'],
     ['Syntax', 'Sentence structure and grammar', 'layers'],
@@ -328,7 +312,6 @@
   slides.push({
     title: 'Language',
     html: `
-      <div class="eyebrow">Cognitive processes</div>
       <h2>Language</h2>
       <p class="lead">A <b>system of symbols and rules</b> used for meaningful communication. It supports cognitive development and social interaction.</p>
       <div class="body c3-rings" style="align-items:center;gap:70px;margin-top:10px">
@@ -352,12 +335,10 @@
       const set = i => {
         if (i === cur) return; cur = i;
         c.$$('.rg').forEach(g => {
-          const k = +g.dataset.i, on = k === i, inside = k < i;
-          g.querySelector('circle').setAttribute('fill', on ? 'var(--accent-soft)' : 'var(--surface)');
-          g.querySelector('circle').setAttribute('stroke', on ? 'var(--accent)' : 'var(--line-2)');
-          g.querySelector('circle').setAttribute('stroke-width', on ? 5 : 2);
-          g.querySelector('text').setAttribute('fill', on ? 'var(--accent)' : 'var(--muted)');
-          void inside;
+          const k = +g.dataset.i, on = k === i;
+          g.querySelector('circle').setAttribute('fill', on ? 'var(--p-yellow)' : ['var(--t-sky)', 'var(--t-peach)', 'var(--t-lilac)', 'var(--sheet)'][k]);
+          g.querySelector('circle').setAttribute('stroke', 'none');
+          g.querySelector('text').setAttribute('fill', on ? 'var(--ink)' : 'var(--text)');
         });
         c.$('#lnN').textContent = 'Component ' + (i + 1) + ' of 4';
         swapText(c, c.$('#lnT'), lang[i][0]);
@@ -369,7 +350,7 @@
     },
   });
 
-  /* 6 — memory */
+  /* 6: memory */
   const stores = [
     ['Sensory memory', 'Holds sensory input for a few seconds', 'A brief image after looking away'],
     ['Short-term memory', 'Temporarily holds limited information', 'Remembering a phone number briefly'],
@@ -378,7 +359,6 @@
   slides.push({
     title: 'Memory',
     html: `
-      <div class="eyebrow">Cognitive processes</div>
       <h2>Memory</h2>
       <p class="lead">Allows people to <b>encode, store and retrieve</b> information. It supports learning and helps past experience guide present behaviour.</p>
       <div class="c3-stores" style="margin-top:46px">
@@ -386,7 +366,7 @@
       </div>
       <div class="row" style="margin-top:44px;justify-content:space-between;align-items:center;gap:30px">
         <div class="col" style="gap:12px">
-          <div class="small" style="letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--faint);font-size:22px">Main processes</div>
+          <div class="small" style="font-weight:700;color:var(--faint);font-size:25px">Main processes</div>
           <div class="c3-cyc">
             <div class="p">Encoding<small>convert</small></div>${ic('arrowR', 30)}
             <div class="p">Storage<small>maintain</small></div>${ic('arrowR', 30)}
@@ -394,7 +374,7 @@
           </div>
         </div>
         <div class="col" data-step="1" style="gap:12px">
-          <div class="small" style="letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--faint);font-size:22px">Influences</div>
+          <div class="small" style="font-weight:700;color:var(--faint);font-size:25px">Influences</div>
           <div class="c3-chips">${['Sleep', 'Emotion', 'Practice', 'Attention'].map(x => `<span class="pill" style="--accent:var(--orange)">${x}</span>`).join('')}</div>
         </div>
       </div>`,
@@ -406,7 +386,7 @@
     },
   });
 
-  /* 7 — memory techniques */
+  /* 7: memory techniques */
   const techs = [
     ['chunk', 'Chunking', 'layers', 'Break information into smaller groups'],
     ['vis', 'Visualisation', 'image', 'Create a mental image or diagram'],
@@ -418,7 +398,6 @@
   slides.push({
     title: 'Memory techniques',
     html: `
-      <div class="eyebrow">Memory</div>
       <h2>Memory techniques</h2>
       <p class="lead">Techniques that improve how people <b>encode, store and retrieve</b> information. Tap one to try it.</p>
       <div class="c3-tech" style="margin-top:36px">
@@ -440,7 +419,7 @@
       const demos = {
         chunk() {
           stage.innerHTML = `<div class="c3-digits" id="dg">${'9876543210'.split('').map(d => `<span>${d}</span>`).join('')}</div>`;
-          foot.innerHTML = 'Example from the deck: <b style="color:var(--text)">987 654 3210</b> — ten digits become three groups.';
+          foot.innerHTML = 'Example from the deck: <b style="color:var(--text)">987 654 3210</b>: ten digits become three groups.';
           const run = () => {
             const dg = c.$('#dg'); if (!dg) return;
             dg.classList.remove('chunked'); dg.querySelectorAll('span').forEach(s => s.classList.remove('gap'));
@@ -463,7 +442,7 @@
         },
         mne() {
           stage.innerHTML = `<div class="col center-x" style="gap:34px"><div class="c3-roy">${'ROYGBIV'.split('').map((ch, i) => `<div style="background:${rainbow[i]}">${ch}</div>`).join('')}</div>
-            <div class="row" style="gap:16px"><span class="pill">Class mnemonic</span><span style="font-size:44px;font-weight:800;letter-spacing:.12em">APSTNDP</span><span class="small muted">the seven network-model layers taught in class</span></div></div>`;
+            <div class="row" style="gap:16px"><span class="pill">Class mnemonic</span><span style="font-size:44px;font-weight:800;">APSTNDP</span><span class="small muted">the seven network-model layers taught in class</span></div></div>`;
           foot.innerHTML = 'Example from the deck: <b style="color:var(--text)">ROYGBIV</b> for the rainbow colours.';
           const run = () => { const bs = stage.querySelectorAll('.c3-roy div'); bs.forEach(b => b.classList.remove('in')); bs.forEach((b, i) => later(() => b.classList.add('in'), 150 + i * 160)); };
           run(); every(run, 4000);
@@ -471,7 +450,7 @@
         asc() {
           stage.innerHTML = `<div class="c3-assoc"><div class="nd" style="border-color:var(--accent)"><div><small>New information</small>“Rose”</div></div>
             <svg viewBox="0 0 240 60"><line x1="0" y1="30" x2="240" y2="30" stroke="var(--accent)" stroke-width="5" class="flow-dash"/></svg>
-            <div class="nd" style="border-color:var(--pink)"><div><small>Known information</small><span style="font-size:90px;line-height:1">🌹</span></div></div></div>`;
+            <div class="nd" style="border-color:var(--pink)"><div><small>Known information</small><svg viewBox="0 0 100 100" width="104" height="104" aria-label="A red rose" style="display:block;margin:6px auto 0"><path fill="#c92a52" d="M50 6L72 14L86 34L80 58L60 70L38 69L20 56L15 32L29 13z"/><path fill="#ff5277" d="M51 15L68 24L73 42L60 57L41 56L28 42L33 22z"/><path fill="#ff9fb4" d="M50 27L61 34L58 46L45 47L39 36z"/><path fill="#0d7a4c" d="M47 69L54 69L55 98L48 98zM54 84L78 72L80 86L60 93z"/></svg></div></div></div>`;
           foot.innerHTML = 'Example from the deck: <b style="color:var(--text)">link the name Rose with the flower</b>.';
         },
       };
@@ -490,16 +469,16 @@
     leave(c) { c.data.clear && c.data.clear(); },
   });
 
-  /* 8 — intelligence */
+  /* 8: intelligence */
   const gard = [
-    ['Linguistic', 'Reading, writing and speaking', '#2997ff'],
-    ['Logical-mathematical', 'Reasoning and problem-solving', '#5e5ce6'],
-    ['Musical', 'Sounds and rhythms', '#bf5af2'],
-    ['Bodily-kinaesthetic', 'Control of body movement', '#ff375f'],
-    ['Spatial', 'Visualising and using space', '#ff9f0a'],
-    ['Interpersonal', 'Understanding other people', '#ffd60a'],
-    ['Intrapersonal', 'Self-awareness and reflection', '#64d2ff'],
-    ['Naturalistic', 'Understanding nature', '#30d158'],
+    ['Linguistic', 'Reading, writing and speaking', 'var(--p-yellow)'],
+    ['Logical-mathematical', 'Reasoning and problem-solving', 'var(--p-sky)'],
+    ['Musical', 'Sounds and rhythms', 'var(--p-lilac)'],
+    ['Bodily-kinaesthetic', 'Control of body movement', 'var(--p-orange)'],
+    ['Spatial', 'Visualising and using space', 'var(--p-mint)'],
+    ['Interpersonal', 'Understanding other people', 'var(--p-rose)'],
+    ['Intrapersonal', 'Self-awareness and reflection', 'var(--p-aqua)'],
+    ['Naturalistic', 'Understanding nature', 'var(--p-green)'],
   ];
   const seg = (i, n, r0, r1) => {
     const a0 = (i / n) * Math.PI * 2 - Math.PI / 2 + 0.012, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2 - 0.012;
@@ -509,7 +488,6 @@
   slides.push({
     title: 'Intelligence in cognitive psychology',
     html: `
-      <div class="eyebrow">Thinking and action</div>
       <h2>Intelligence</h2>
       <p class="lead">The ability to <b>acquire knowledge, reason, solve problems, adapt</b> to new situations and <b>learn from experience</b>.</p>
       <div class="body" style="gap:50px;align-items:center;margin-top:24px">
@@ -523,7 +501,7 @@
         <div class="col grow" style="gap:22px">
           <div class="c3-glist">${gard.map((g, i) => `<div class="g" data-i="${i}"><i style="background:${g[2]}"></i><div><b>${g[0]}</b><span>${g[1]}</span></div></div>`).join('')}</div>
           <div class="grid-3" data-step="1" style="gap:16px">
-            ${[['heart', 'Emotional', 'Recognising and managing emotions'], ['puzzle', 'Fluid', 'Solving unfamiliar problems'], ['book', 'Crystallised', 'Using learned knowledge']].map(x => `<div class="card" style="padding:20px 24px"><div class="row" style="gap:12px">${ic(x[0], 34)}<b style="font-size:28px">${x[1]}</b></div><p style="font-size:24px;margin-top:6px">${x[2]}</p></div>`).join('')}
+            ${[['heart', 'Emotional', 'Recognising and managing emotions'], ['puzzle', 'Fluid', 'Solving unfamiliar problems'], ['book', 'Crystallised', 'Using learned knowledge']].map(x => `<div class="card" style="padding:20px 24px"><div class="row" style="gap:12px">${ic(x[0], 34)}<b style="font-size:28px">${x[1]}</b></div><p style="font-size:26px;margin-top:6px">${x[2]}</p></div>`).join('')}
           </div>
           <div class="callout" data-step="2" style="font-size:26px">Intelligence influences <b>learning</b>, <b>adaptability</b> and <b>decision-making</b>.</div>
         </div>
@@ -542,7 +520,7 @@
     },
   });
 
-  /* 9 — problem-solving cycle */
+  /* 9: problem-solving cycle */
   const psS = [
     ['Identify', 'Recognise that a problem exists'],
     ['Define', 'Understand the details and boundaries'],
@@ -555,7 +533,6 @@
   slides.push({
     title: 'Problem-solving', steps: 7,
     html: `
-      <div class="eyebrow">Thinking and action</div>
       <h2>Problem-solving</h2>
       <p class="lead">The cognitive process of <b>finding solutions</b> to difficult or complex issues.</p>
       <div class="body" style="align-items:center;gap:60px;margin-top:10px">
@@ -563,14 +540,14 @@
           <svg viewBox="0 0 640 640">
             <circle cx="320" cy="320" r="240" fill="none" stroke="var(--line-2)" stroke-width="3"/>
             <circle cx="320" cy="320" r="240" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="1508" stroke-dashoffset="1508" id="arcP" transform="rotate(-90 320 320)" style="transition:stroke-dashoffset .9s var(--ease)"/>
-            <circle r="12" fill="var(--accent)" id="spk" style="filter:drop-shadow(0 0 12px var(--accent))"/>
-            ${cyc.map((p, i) => `<g class="nd" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="66" fill="var(--surface)" stroke="var(--line-2)" stroke-width="3"/><text x="${p[0]}" y="${p[1] - 6}" text-anchor="middle" font-size="36" font-weight="800" fill="var(--muted)">${i + 1}</text><text x="${p[0]}" y="${p[1] + 26}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--muted)">${psS[i][0]}</text></g>`).join('')}
+            <circle r="12" fill="var(--accent)" id="spk"/>
+            ${cyc.map((p, i) => `<g class="nd" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="76" fill="var(--surface)" stroke="var(--line-2)" stroke-width="3"/><text x="${p[0]}" y="${p[1] - 6}" text-anchor="middle" font-size="36" font-weight="800" fill="var(--muted)">${i + 1}</text><text x="${p[0]}" y="${p[1] + 26}" text-anchor="middle" font-size="25" font-weight="700" fill="var(--muted)">${psS[i][0]}</text></g>`).join('')}
             <text x="320" y="312" text-anchor="middle" font-size="28" font-weight="800" fill="var(--text)">6 steps</text>
-            <text x="320" y="346" text-anchor="middle" font-size="22" fill="var(--muted)">to a solution</text>
+            <text x="320" y="346" text-anchor="middle" font-size="25" fill="var(--muted)">to a solution</text>
           </svg>
         </div>
         <div class="col grow" style="gap:26px">
-          <div class="c3-stepbig" id="psN">Press → to walk the cycle</div>
+          <div class="c3-stepbig" id="psN">Press Next to walk the cycle</div>
           <div class="c3-big" id="psT" style="font-size:96px">Problem-solving</div>
           <div class="c3-mean" id="psM">Six steps from noticing a problem to checking the result.</div>
           <div class="grid-2" data-step="7" style="margin-top:20px">
@@ -590,28 +567,27 @@
         const on = i === k - 1, done = i < k;
         g.querySelector('circle').style.fill = on ? 'var(--accent)' : done ? 'color-mix(in srgb, var(--accent) 22%, var(--surface))' : 'var(--surface)';
         g.querySelector('circle').setAttribute('stroke', done ? 'var(--accent)' : 'var(--line-2)');
-        g.querySelectorAll('text').forEach(t => t.setAttribute('fill', on ? '#fff' : done ? 'var(--text)' : 'var(--muted)'));
+        g.querySelectorAll('text').forEach(t => t.setAttribute('fill', on ? 'var(--on-accent)' : done ? 'var(--text)' : 'var(--muted)'));
       });
       c.$('#arcP').setAttribute('stroke-dashoffset', 1508 * (1 - k / 6));
-      if (k === 0) { c.$('#psN').textContent = 'Press → to walk the cycle'; c.$('#psT').textContent = 'Problem-solving'; c.$('#psM').textContent = 'Six steps from noticing a problem to checking the result.'; }
+      if (k === 0) { c.$('#psN').textContent = 'Press Next to walk the cycle'; c.$('#psT').textContent = 'Problem-solving'; c.$('#psM').textContent = 'Six steps from noticing a problem to checking the result.'; }
       else if (n <= 6) { c.$('#psN').textContent = 'Step ' + k + ' of 6'; swapText(c, c.$('#psT'), psS[k - 1][0]); swapText(c, c.$('#psM'), psS[k - 1][1]); }
       else { c.$('#psN').textContent = 'Two kinds of problem'; c.$('#psT').textContent = 'Review'; c.$('#psM').textContent = psS[5][1]; }
     },
   });
 
-  /* 10 — strategies & barriers */
+  /* 10: strategies & barriers */
   slides.push({
     title: 'Strategies and barriers',
     html: `
-      <div class="eyebrow">Thinking and action</div>
       <h2>Problem-solving strategies and barriers</h2>
       <div class="grid-4 c3-strat stagger" style="margin-top:42px">
         <div class="card">
-          <svg viewBox="0 0 300 120">${[0, 1, 2, 3].map(i => `<g><rect x="${20 + i * 70}" y="35" width="50" height="50" rx="12" fill="${i === 3 ? 'var(--accent)' : 'var(--surface-2)'}" stroke="${i === 3 ? 'var(--accent)' : 'var(--red)'}" stroke-width="3"/><text x="${45 + i * 70}" y="70" text-anchor="middle" font-size="26" font-weight="800" fill="${i === 3 ? '#fff' : 'var(--red)'}">${i === 3 ? '✓' : '✕'}</text><animate attributeName="opacity" values="0;1;1" keyTimes="0;.2;1" dur="4s" begin="${i * .6}s" repeatCount="indefinite"/></g>`).join('')}</svg>
+          <svg viewBox="0 0 300 120">${[0, 1, 2, 3].map(i => `<g><rect x="${20 + i * 70}" y="35" width="50" height="50" rx="12" fill="${i === 3 ? 'var(--accent)' : 'var(--surface-2)'}" stroke="${i === 3 ? 'var(--accent)' : 'var(--red)'}" stroke-width="3"/><text x="${45 + i * 70}" y="70" text-anchor="middle" font-size="20" font-weight="700" fill="${i === 3 ? 'var(--on-accent)' : 'var(--red)'}">${i === 3 ? 'Yes' : 'No'}</text><animate attributeName="opacity" values="0;1;1" keyTimes="0;.2;1" dur="4s" begin="${i * .6}s" repeatCount="indefinite"/></g>`).join('')}</svg>
           <h3>Trial and error</h3><p>Test different options until one works</p><div class="lim">Limitation: may take time</div>
         </div>
         <div class="card">
-          <svg viewBox="0 0 300 120">${[0, 1, 2, 3, 4].map(i => `<rect x="${20 + i * 54}" y="${88 - i * 16}" width="46" height="${16 + i * 16}" rx="6" fill="var(--accent)" opacity="${.35 + i * .15}"/>`).join('')}<circle r="9" fill="var(--yellow)"><animateMotion dur="3s" repeatCount="indefinite" path="M43,70 L97,54 L151,38 L205,22 L259,6"/></circle></svg>
+          <svg viewBox="0 0 300 120">${[0, 1, 2, 3, 4].map(i => `<rect x="${20 + i * 54}" y="${88 - i * 16}" width="46" height="${16 + i * 16}" rx="6" fill="var(--accent)" opacity="${.35 + i * .15}"/>`).join('')}<circle r="9" fill="var(--p-yellow)"><animateMotion dur="3s" repeatCount="indefinite" path="M43,70 L97,54 L151,38 L205,22 L259,6"/></circle></svg>
           <h3>Algorithm</h3><p>Follow a step-by-step procedure</p><div class="lim">Limitation: needs a known procedure</div>
         </div>
         <div class="card">
@@ -619,11 +595,11 @@
           <h3>Heuristic</h3><p>Use a quick mental shortcut</p><div class="lim">Limitation: may produce an error</div>
         </div>
         <div class="card">
-          <svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="44" fill="var(--yellow)" opacity=".18"><animate attributeName="r" values="30;56;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".05;.45;.05" dur="2.4s" repeatCount="indefinite"/></circle><g transform="translate(120,30) scale(2.5)" color="var(--yellow)">${I('bulb').replace('class="icon"', 'width="24" height="24"')}</g></svg>
+          <svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="44" fill="var(--p-yellow)" opacity=".18"><animate attributeName="r" values="30;56;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".05;.45;.05" dur="2.4s" repeatCount="indefinite"/></circle><g transform="translate(120,30) scale(2.5)" color="var(--yellow)">${I('bulb').replace('class="icon"', 'width="24" height="24"')}</g></svg>
           <h3>Insight</h3><p>A solution appears suddenly</p><div class="lim">Limitation: cannot be forced</div>
         </div>
       </div>
-      <div class="small" data-step="1" style="margin-top:34px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--red);font-size:22px">Common barriers</div>
+      <div class="small" data-step="1" style="margin-top:34px;font-weight:700;color:var(--red);font-size:25px">Common barriers</div>
       <div class="grid-3 c3-bar" style="margin-top:14px">
         ${[['refresh', 'Mental set', 'Repeating an old method even when it is unsuitable'], ['lock', 'Functional fixedness', 'Seeing an object only in its usual function'], ['ban', 'Knowledge or motivation', 'Missing information or limited effort']].map((b, i) => `<div class="card" data-step="${i + 1}"><h3>${ic(b[0], 38)}${b[1]}</h3><p>${b[2]}</p></div>`).join('')}
       </div>
@@ -631,7 +607,7 @@
     src: 'Ch3 · Problem-solving strategies and barriers',
   });
 
-  /* 11 — decision-making */
+  /* 11: decision-making */
   const dtypes = [
     ['Rational', 'Logical, step-by-step use of information', 'Compare costs and benefits'],
     ['Intuitive', 'Uses experience, instinct or a quick feeling', 'Recognise a familiar situation'],
@@ -642,7 +618,6 @@
   slides.push({
     title: 'Decision-making', steps: 4,
     html: `
-      <div class="eyebrow">Thinking and action</div>
       <h2>Decision-making</h2>
       <p class="lead">The cognitive process of <b>selecting one course of action</b> from several alternatives.</p>
       <div class="body" style="gap:44px;margin-top:34px">
@@ -656,7 +631,7 @@
               <path class="br" data-b="0" d="M150,220 C 300,220 300,80 450,80"/>
               <path class="br" data-b="1" d="M150,220 L450,220"/>
               <path class="br" data-b="2" d="M150,220 C 300,220 300,360 450,360"/>
-              <g id="infos">${[0, 1, 2, 3, 4].map(i => `<circle r="9" fill="var(--teal)" opacity="0"><animateMotion dur="2.2s" begin="${i * .44}s" repeatCount="indefinite" path="M${10 + i * 10},${30 + i * 90} L150,220"/></circle>`).join('')}</g>
+              <g id="infos">${[0, 1, 2, 3, 4].map(i => `<circle r="9" fill="var(--p-sky)" opacity="0"><animateMotion dur="2.2s" begin="${i * .44}s" repeatCount="indefinite" path="M${10 + i * 10},${30 + i * 90} L150,220"/></circle>`).join('')}</g>
               <circle cx="150" cy="220" r="62" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="4" id="root"/>
               <text x="150" y="230" text-anchor="middle" font-size="25" font-weight="800" fill="var(--text)">Decide</text>
               ${['Option A', 'Option B', 'Option C'].map((o, i) => `<g class="opt" data-o="${i}"><rect x="450" y="${[45, 185, 325][i]}" width="270" height="70" rx="18"/><text x="475" y="${[89, 229, 369][i]}">${o}</text><rect class="sc" x="610" y="${[72, 212, 352][i]}" height="16" rx="8" width="0" fill="var(--accent)"/></g>`).join('')}
@@ -673,7 +648,7 @@
     },
     step(c, n) {
       c.$$('.c3-rsteps span').forEach((s, i) => s.classList.toggle('lit', i < n));
-      c.$('#root').setAttribute('stroke-width', n >= 1 ? 8 : 4); c.$('#root').style.filter = n >= 1 ? 'drop-shadow(0 0 16px var(--accent))' : '';
+      c.$('#root').setAttribute('stroke-width', n >= 1 ? 8 : 4);
       c.$$('#infos circle').forEach(ci => ci.setAttribute('opacity', n >= 2 ? 1 : 0));
       c.$$('.c3-tree .sc').forEach((r, i) => r.setAttribute('width', n >= 3 ? [60, 95, 40][i] : 0));
       c.$$('.c3-tree .br').forEach((b, i) => b.classList.toggle('win', n >= 4 && i === 1));
@@ -681,7 +656,7 @@
     },
   });
 
-  /* 12 — cognitive neuroscience */
+  /* 12: cognitive neuroscience */
   // positions in % of the 1205×803 image: hotspot on brain + label box
   const brain = [
     ['Frontal lobe', 'Decision-making, planning and problem-solving', [36, 30], [5.4, 17.4, 22, 20]],
@@ -694,7 +669,6 @@
   slides.push({
     title: 'Cognitive neuroscience',
     html: `
-      <div class="eyebrow">Brain and cognition</div>
       <h2>Cognitive neuroscience: the brain in action</h2>
       <p class="lead">Studies how <b>brain activity</b> supports perception, memory, attention, language and other mental processes.</p>
       <div class="body" style="gap:44px;margin-top:34px;align-items:flex-start">
@@ -722,7 +696,7 @@
     key(c, e) { if (/^[1-6]$/.test(e.key)) c.$$('.c3-btbl tbody tr')[+e.key - 1].click(); },
   });
 
-  /* 13 — computational cognitive science */
+  /* 13: computational cognitive science */
   const ccs = [
     ['Understanding cognition', 'Models represent how information may be processed'],
     ['Testing theories', 'Simulations help researchers compare predictions with behaviour'],
@@ -734,7 +708,6 @@
   slides.push({
     title: 'Computational cognitive science',
     html: `
-      <div class="eyebrow">Brain and computer models</div>
       <h2>Computational cognitive science</h2>
       <p class="lead">Creates <b>computer models</b> that simulate aspects of human thought and behaviour.</p>
       <div class="body" style="gap:44px;margin-top:30px">
@@ -758,7 +731,7 @@
         const acc = getComputedStyle(c.el).getPropertyValue('--green').trim() || '#30d158';
         g.clearRect(0, 0, W, H);
         for (let li = 0; li < nodes.length - 1; li++) for (const a of nodes[li]) for (const b of nodes[li + 1]) {
-          g.strokeStyle = light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.10)'; g.lineWidth = 1.5;
+          g.strokeStyle = light ? 'rgba(20,38,74,.16)' : 'rgba(255,255,255,.18)'; g.lineWidth = 1.5;
           g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
         }
         if (Math.random() < 0.18) {
@@ -773,21 +746,20 @@
         }
         nodes.forEach((L, li) => L.forEach((n, k) => {
           const act = 0.5 + 0.5 * Math.sin(t / 380 + li * 1.3 + k * 0.9);
-          g.fillStyle = light ? '#fff' : '#1c1c21'; g.beginPath(); g.arc(n[0], n[1], 20, 0, 7); g.fill();
+          g.fillStyle = light ? '#fff' : '#17503f'; g.beginPath(); g.arc(n[0], n[1], 20, 0, 7); g.fill();
           g.globalAlpha = 0.25 + act * 0.75; g.fillStyle = acc; g.beginPath(); g.arc(n[0], n[1], 14, 0, 7); g.fill(); g.globalAlpha = 1;
         }));
-        g.fillStyle = light ? '#55555b' : '#a1a1a6'; g.font = '600 20px InterVar, sans-serif'; g.textAlign = 'center';
+        g.fillStyle = light ? '#3d4c74' : '#c6d2ee'; g.font = '600 20px "Atkinson Next", sans-serif'; g.textAlign = 'center';
         g.fillText('input', nodes[0][0][0], 40); g.fillText('connected processing units', W / 2, 40); g.fillText('output', nodes[3][0][0], 40);
       });
     },
   });
 
-  /* 14 — team activity */
+  /* 14: team activity */
   const topics = ['Smartphone notifications and selective attention', 'Study strategies and memory recall', 'Sleep and memory performance', 'Multitasking and task switching', 'Emotional state and decision-making', 'Language context and ambiguous meaning', 'Mental set and problem-solving'];
   slides.push({
     title: 'Team activity: research design',
     html: `
-      <div class="eyebrow">Activity</div>
       <h2>Team activity: research question design</h2>
       <div class="body" style="gap:50px;margin-top:36px">
         <div class="col c3-topics" style="width:900px;gap:6px">
@@ -806,7 +778,7 @@
             </ol>
           </div>
           <div class="card row" style="padding:22px 30px;justify-content:space-between">
-            <div><span class="num" style="margin-bottom:4px">Present in two minutes</span><p style="font-size:24px">The team leader presents the plan to the class.</p></div>
+            <div><span class="num" style="margin-bottom:4px">Present in two minutes</span><p style="font-size:26px">The team leader presents the plan to the class.</p></div>
             <div class="row" style="gap:16px"><div class="c3-mini-timer" id="tm">2:00</div><button class="btn sm" id="tgo">Start</button></div>
           </div>
         </div>
@@ -839,7 +811,7 @@
     },
   });
 
-  /* 15 — summary */
+  /* 15: summary */
   const sum = [
     ['brain', 'Cognitive psychology', 'Studies how people think, perceive, remember, learn and decide'],
     ['eye', 'Perception and attention', 'Interpret sensory information and select what receives focus'],
@@ -853,7 +825,6 @@
   slides.push({
     title: 'Chapter 3 summary',
     html: `
-      <div class="eyebrow">Chapter 3 · Summary</div>
       <h2>Mind, brain and machine</h2>
       <div class="grid-4 c3-sum stagger" style="margin-top:46px;flex:1">
         ${sum.map(s => `<div class="card"><h3>${ic(s[0], 40)}${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
@@ -862,7 +833,7 @@
     src: 'Ch3 · Chapter 3 summary',
   });
 
-  /* 16–19 — quick checks (deck's review MCQs) */
+  /* 16–19: quick checks (deck's review MCQs) */
   const qcs = [
     ['Which process gives meaning to sensory information?', ['Sensation', 'Perception', 'Storage', 'Repetition'], 1, '<b>Perception</b> gives meaning; sensation only receives the data.'],
     ['Which memory temporarily holds limited information?', ['Sensory', 'Short-term', 'Long-term', 'Naturalistic'], 1, '<b>Short-term memory</b> temporarily holds limited information.'],
@@ -871,11 +842,11 @@
   ];
   qcs.forEach((q, i) => slides.push({
     title: 'Quick check ' + (i + 1),
-    html: `<div class="eyebrow">Quick check · ${i + 1} of ${qcs.length} <span class="pill neutral">Tap an answer</span></div><div class="qc-wrap">${Deck.qc(q[0], q[1], q[2], q[3])}</div>`,
+    html: `<div class="tip">Question ${i + 1} of ${qcs.length}. Tap an answer.</div><div class="qc-wrap">${Deck.qc(q[0], q[1], q[2], q[3])}</div>`,
     src: 'Ch3 · Review questions: multiple choice',
   }));
 
-  /* 20 — true or false (deck's six statements) */
+  /* 20: true or false (deck's six statements) */
   const tfs = [
     ['Selective attention ignores all information.', false, 'It focuses on one source and ignores distractions.'],
     ['Chunking groups information into smaller units.', true, ''],
@@ -887,14 +858,14 @@
   slides.push({
     title: 'True or false',
     html: `
-      <div class="eyebrow">Quick check · True or false <span class="pill neutral">Tap each statement</span></div>
+      <div class="tip">Tap each statement</div>
       <h2>True or false?</h2>
       <div class="c3-tf-list" style="margin-top:40px">${tfs.map(t => `<div class="c3-tf ${t[1] ? 't' : 'f'}"><div><p>${t[0]}</p>${t[2] ? `<div class="why">${t[2]}</div>` : ''}</div><div class="ans">${t[1] ? 'True' : 'False'}</div></div>`).join('')}</div>`,
     src: 'Ch3 · Review questions: true or false',
     enter(c) { c.$$('.c3-tf').forEach(t => { t.classList.remove('show'); c.on(t, 'click', () => t.classList.add('show')); }); },
   });
 
-  /* 21 — Lab 3 live simulator (rules exactly as the deck's sample program) */
+  /* 21: Lab 3 live simulator (rules exactly as the deck's sample program) */
   const lab = {
     time: ['Choose the most urgent task and schedule 30 minutes for it.', 'After 30 minutes, check whether that task is complete.'],
     information: ['Identify one missing piece of information and find a reliable source.', 'By tomorrow, record the information and its source.'],
@@ -906,15 +877,15 @@
   slides.push({
     title: 'Lab 3: Goal-directed problem solver',
     html: `
-      <div class="eyebrow">Python laboratory · Lab 3</div>
+      <div class="tip">Lab 3: Python laboratory</div>
       <h2>Goal-directed problem solver</h2>
-      <p class="lead" style="font-size:32px">A student has a clear project goal, but <b>one main barrier</b> is blocking progress. The program recommends the next action — try it live.</p>
+      <p class="lead" style="font-size:32px">A student has a clear project goal, but <b>one main barrier</b> is blocking progress. The program recommends the next action. Try it live.</p>
       <div class="c3-lab">
         <div class="col" style="gap:20px">
           <div><label for="c3n">Student name</label><input id="c3n" value="Aisha" autocomplete="off"></div>
           <div><label for="c3g">Project goal</label><input id="c3g" value="Finish the project report" autocomplete="off"></div>
           <div><label>Main barrier</label><div class="seg" id="c3b">${Object.keys(lab).map((k, i) => `<button data-b="${k}" class="${k === 'information' ? 'on' : ''}">${k}</button>`).join('')}</div></div>
-          <p class="small muted" style="font-size:24px">Input → standardise the barrier → compare with the rules (<span class="mono">if / elif / else</span>) → action + checkpoint.</p>
+          <p class="small muted" style="font-size:26px">Input, standardise the barrier, compare with the rules (<span class="mono">if / elif / else</span>) then give an action and a checkpoint.</p>
         </div>
         <div class="c3-term" id="c3out"></div>
       </div>`,
@@ -923,7 +894,7 @@
       let barrier = 'information';
       const render = () => {
         const r = lab[barrier];
-        c.$('#c3out').innerHTML = `<div class="cd"># barrier = input().strip().lower()  →  "${barrier}"</div>
+        c.$('#c3out').innerHTML = `<div class="cd"># barrier = input().strip().lower()  gives "${barrier}"</div>
           <div class="cd"># ${barrier === 'other' ? 'else' : (barrier === 'time' ? 'if' : 'elif') + ' barrier == "' + barrier + '"'}:</div><br>
           <div class="h">--- YOUR PROJECT ACTION PLAN ---</div>
           <div><span class="k">Student name:</span> ${esc(c.$('#c3n').value)}</div>

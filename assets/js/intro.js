@@ -1,115 +1,78 @@
 /* Opening sequence */
 (function () {
   const I = Deck.icon;
+  const CH = ['Cognition and AI', 'Human Intelligence', 'Cognitive Psychology', 'Memory', 'Thinking and Reasoning'];
 
-  // neural-network particle field, shared by title + closing slides
-  function neural(c, canvas, opts) {
-    opts = opts || {};
-    const g = canvas.getContext('2d');
-    const W = canvas.width = 1920, H = canvas.height = 1080;
-    const N = opts.n || 90;
-    const pts = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1.2 + Math.random() * 2.2 }));
-    const cols = ['#2997ff', '#bf5af2', '#30d158', '#ff9f0a'];
-    const signals = [];
-    c.loop(t => {
-      const light = document.documentElement.dataset.theme === 'light';
-      g.clearRect(0, 0, W, H);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-      }
-      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
-        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
-        if (d < 30000) {
-          g.strokeStyle = light ? 'rgba(0,0,0,' + (0.10 * (1 - d / 30000)) + ')' : 'rgba(255,255,255,' + (0.13 * (1 - d / 30000)) + ')';
-          g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-          if (Math.random() < 0.0009 && signals.length < 40) signals.push({ a, b, k: 0, c: cols[(Math.random() * 4) | 0] });
-        }
-      }
-      for (const p of pts) { g.fillStyle = light ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
-      for (let i = signals.length - 1; i >= 0; i--) {
-        const s = signals[i]; s.k += 0.02;
-        if (s.k >= 1) { signals.splice(i, 1); continue; }
-        const x = s.a.x + (s.b.x - s.a.x) * s.k, y = s.a.y + (s.b.y - s.a.y) * s.k;
-        g.shadowColor = s.c; g.shadowBlur = 18; g.fillStyle = s.c; g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill(); g.shadowBlur = 0;
-      }
-    });
+  /* the pieces inside the head keep finding new arrangements */
+  const SETS = [
+    {},
+    { m1: 'translate(60px,176px)', m2: 'translate(60px,176px)', m3: 'translate(40px,240px)', m4: 'translate(-150px,60px)', m5: 'translate(16px,-402px)', m6: 'translate(56px,-292px)', m7: 'translate(-60px,-182px)' },
+    { m1: 'translate(170px,-70px) rotate(180deg)', m2: 'translate(170px,-40px)', m3: 'translate(-210px,150px)', m4: 'translate(-26px,266px)', m5: 'translate(-20px,60px)', m6: 'translate(140px,58px)', m7: 'translate(170px,60px)' },
+  ];
+  function think(c) {
+    const mv = c.$$('.head .mv'); let k = 0;
+    mv.forEach((g, i) => { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; g.style.transitionDelay = i * .05 + 's'; g.style.transform = ''; });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    c.interval(() => { k = (k + 1) % SETS.length; mv.forEach(g => { g.style.transform = SETS[k][g.classList[1]] || ''; }); }, 3600);
   }
-  Deck.neural = neural;
+  const strips = '<nav class="strips" aria-label="Chapters">' + CH.map((t, i) => '<button data-jump="' + (i + 1) + '" style="--c:var(--ch' + (i + 1) + ')">' + t + '<span>Chapter ' + (i + 1) + '</span></button>').join('') + '</nav>';
+  function jumps(c) {
+    c.$$('[data-jump]').forEach(b => c.on(b, 'click', () => { const s = Deck.slides.find(x => x.chapter.id === 'ch' + b.dataset.jump); if (s) Deck.go(s.index, 0); }));
+  }
+  Deck.cover = { think, strips, jumps };
 
   Deck.chapter({
     id: 'intro', label: 'Welcome', title: 'Cognitive Psychology and Logic',
     slides: [
       {
-        title: 'Title', cls: 'center',
-        html: `
-          <canvas class="neural" style="position:absolute;inset:0;width:1920px;height:1080px;z-index:0"></canvas>
-          <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
-            <div class="eyebrow rise" style="justify-content:center">ATM00201 · Semester A 2026–27</div>
-            <h1 class="rise d1" style="font-size:150px;line-height:.98">Cognitive Psychology<br><span class="grad-2">and Logic</span></h1>
-            <p class="lead rise d2" style="text-align:center;margin-top:40px;max-width:1300px">How humans <b>think, learn, remember, decide</b> and <b>solve problems</b> — and how artificial intelligence compares.</p>
-            <div class="row rise d3" style="margin-top:56px;gap:18px">
-              <span class="pill" style="--accent:var(--blue)">Ch 1 · Cognition &amp; AI</span>
-              <span class="pill" style="--accent:var(--purple)">Ch 2 · Intelligence</span>
-              <span class="pill" style="--accent:var(--green)">Ch 3 · Cognitive Psychology</span>
-              <span class="pill" style="--accent:var(--orange)">Ch 4 · Memory</span>
-              <span class="pill" style="--accent:var(--rose)">Ch 5 · Reasoning</span>
-            </div>
-            <p class="rise d4" style="margin-top:56px;font-size:30px;color:var(--muted)">Developed by <b style="color:var(--text);font-weight:650">Faisal Albusaidi</b></p>
-            <p class="small faint rise d4" style="margin-top:14px">Interactive revision · press <b class="accent">→</b> to begin · <b class="accent">M</b> for contents</p>
-          </div>`,
-        enter(c) { neural(c, c.$('canvas.neural')); },
+        title: 'Title', cls: 'cover',
+        html: `${Paper.head()}
+          <h1>Cognitive Psychology and Logic</h1>
+          <p class="lead">How humans think, learn, remember, decide and solve problems, and how artificial intelligence compares.</p>
+          <div class="go"><button class="btn" data-begin>Begin</button><p>ATM00201, Semester A 2026-27<br>Developed by <b>Faisal Albusaidi</b></p></div>
+          ${strips}`,
+        enter(c) { think(c); jumps(c); c.on(c.$('[data-begin]'), 'click', () => Deck.next()); },
       },
       {
-        title: 'The big idea', cls: 'center',
+        title: 'The big idea',
         html: `
-          <div class="eyebrow" style="justify-content:center">The module in one sentence</div>
-          <p class="quote-big rise d1" style="text-align:center">The study of how the human brain <em>processes</em>, <em>structures</em> and <em>applies</em> formal rules and models — to develop AI models and tools that solve problems and make decisions.</p>
-          <div class="grid-5 mt-l" style="width:1600px">
-            ${[['eye', 'How the mind processes information'], ['book', 'How knowledge and experience influence decisions'], ['scale', 'How logical reasoning helps solve problems'], ['zap', 'Why people make biased or incorrect decisions'], ['robot', 'How human thinking can inspire AI']].map((x, i) => `<div class="card" data-step="${i + 1}" style="text-align:left;padding:28px">${I(x[0], 'icon')}<p style="font-size:25px;color:var(--text);line-height:1.3">${x[1]}</p></div>`).join('')}
+          <p class="quote-big" style="max-width:1500px">The study of how the human brain <em>processes</em>, <em>structures</em> and <em>applies</em> formal rules and models, to develop AI models and tools that solve problems and make decisions.</p>
+          <div class="grid-5" style="flex:1;margin:64px 0 40px">
+            ${[['eye', 'How the mind processes information'], ['book', 'How knowledge and experience influence decisions'], ['scale', 'How logical reasoning helps solve problems'], ['zap', 'Why people make biased or incorrect decisions'], ['robot', 'How human thinking can inspire AI']].map((x, i) => `<div class="card" data-step="${i + 1}" style="padding:38px 32px;display:flex;flex-direction:column;justify-content:space-between">${I(x[0], 'icon big')}<h3 style="font-size:39px;margin:0">${x[1]}</h3></div>`).join('')}
           </div>`,
         src: 'Ch1 · Cognitive Psychology and Logic',
       },
       {
         title: 'Roadmap',
         html: `
-          <div class="eyebrow">Roadmap</div>
-          <h2>Five chapters. One question: <span class="grad-2">how do we think?</span></h2>
-          <div class="grid-5 stagger" style="margin-top:64px;flex:1">
+          <h2>Five chapters. One question: how do we think?</h2>
+          <div class="roadmap stagger">
             ${[
-            ['01', 'var(--blue)', 'Cognition and AI', 'How humans and computers process information.', ['Perception', 'Attention', 'Memory & learning', 'Problem-solving', 'History of AI']],
-            ['02', 'var(--purple)', 'Human Intelligence', 'Forms of intelligence and four approaches to AI.', ['Gardner’s 8 intelligences', 'Emotional & social', 'Turing test', 'Rational agent']],
-            ['03', 'var(--green)', 'Cognitive Psychology', 'The processes, the brain and computer models.', ['Language', 'Memory techniques', 'Decision-making', 'Neuroscience']],
-            ['04', 'var(--orange)', 'Memory', 'How memory is built, kept — and lost.', ['Multi-store model', 'Working memory', 'Levels of processing', 'Forgetting']],
-            ['05', 'var(--rose)', 'Thinking and Reasoning', 'How we solve problems, reason and test beliefs.', ['Insight', 'Strategies', 'Analogy', 'Expertise', 'Hypothesis testing']],
+            ['How humans and computers process information.', ['Perception', 'Attention', 'Memory and learning', 'Problem-solving', 'History of AI']],
+            ['Forms of intelligence and four approaches to AI.', ['Gardner’s 8 intelligences', 'Emotional and social', 'Turing test', 'Rational agent']],
+            ['The processes, the brain and computer models.', ['Language', 'Memory techniques', 'Decision-making', 'Neuroscience']],
+            ['How memory is built, kept, and lost.', ['Multi-store model', 'Working memory', 'Levels of processing', 'Forgetting']],
+            ['How we solve problems, reason and test beliefs.', ['Insight', 'Strategies', 'Analogy', 'Expertise', 'Hypothesis testing']],
           ].map((c, i) => `
-              <div class="card clickable" data-jump="${i}" style="--accent:${c[1]};display:flex;flex-direction:column;padding:34px 30px">
-                <div style="font-size:110px;font-weight:800;letter-spacing:-.05em;color:var(--accent);line-height:1">${c[0]}</div>
-                <h3 style="margin-top:26px;font-size:38px">${c[2]}</h3>
-                <p style="margin-top:10px">${c[3]}</p>
-                <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:28px">${c[4].map(t => `<span class="pill" style="font-size:18px;padding:7px 13px;white-space:nowrap">${t}</span>`).join('')}</div>
-              </div>`).join('')}
+              <button class="paper lane" data-jump="${i + 1}" style="--surface:var(--ch${i + 1})">
+                <span class="n">${i + 1}</span>
+                <span class="t">${CH[i]}</span>
+                <span class="d">${c[0]}</span>
+                <span class="l">${c[1].map(t => `<span>${t}</span>`).join('')}</span>
+              </button>`).join('')}
           </div>`,
-        enter(c) {
-          c.$$('[data-jump]').forEach(card => c.on(card, 'click', () => {
-            const id = 'ch' + (+card.dataset.jump + 1);
-            const s = Deck.slides.find(x => x.chapter.id === id);
-            if (s) Deck.go(s.index, 0);
-          }));
-        },
+        enter: jumps,
       },
       {
         title: 'Learning outcomes',
         html: `
-          <div class="eyebrow">Course learning outcomes</div>
           <h2>By the end, you should be able to…</h2>
-          <div class="col" style="margin-top:64px;gap:28px">
+          <div class="col mix" style="margin:64px 0 40px;gap:30px;flex:1">
             ${[['Analyse', 'human psychology and thinking processes and patterns.', 'brain'], ['Describe', 'human intelligence from a computational point of view.', 'cpu'], ['Compare', 'human and computer thinking and acting models.', 'scale']].map((x, i) => `
-              <div class="card" data-step="${i + 1}" style="display:flex;align-items:center;gap:40px;padding:36px 44px">
-                <div style="font-size:30px;font-weight:700;color:var(--faint);width:90px">CLO ${i + 1}</div>
-                <div style="width:84px;height:84px;color:var(--accent)">${I(x[2], 'icon')}</div>
-                <p style="font-size:44px;font-weight:500;letter-spacing:-.01em"><b class="accent">${x[0]}</b> ${x[1]}</p>
+              <div class="card" data-step="${i + 1}" style="display:flex;align-items:center;gap:52px;padding:26px 56px;flex:1">
+                <div style="width:132px;height:132px;color:var(--accent);flex:none">${I(x[2], 'ic')}</div>
+                <p style="font-size:44px;line-height:1.2;flex:1"><b style="font-family:var(--display);font-size:76px;font-weight:900;display:block;line-height:1">${x[0]}</b>${x[1]}</p>
+                <span style="font-size:28px;font-weight:600">CLO ${i + 1}</span>
               </div>`).join('')}
           </div>`,
         src: 'Ch1 · Course learning outcomes',
